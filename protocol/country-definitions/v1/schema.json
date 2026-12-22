@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/country-definitions/v1/schema.json",
+  "title": "Country definitions managed-resource descriptor v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resourceId", "importId", "kind", "format", "fileNames"],
+  "properties": {
+    "resourceId": { "const": "project-country-definitions" },
+    "importId": { "const": "project-country-definitions" },
+    "kind": { "const": "country-definitions" },
+    "format": { "const": "country-definitions-v1" },
+    "fileNames": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "armydef.xml" },
+        { "const": "carddef.xml" }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

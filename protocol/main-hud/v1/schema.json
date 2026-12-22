@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/main-hud/v1/schema.json",
+  "title": "Canonical Main HUD layout v1",
+  "$ref": "#/$defs/layout",
+  "$defs": {
+    "assetPath": {
+      "oneOf": [
+        { "const": "" },
+        {
+          "type": "string",
+          "maxLength": 169,
+          "pattern": "^main_hud/(?!\\.)(?![^/]*\\.\\.)[^/\\\\:]{1,160}\\.(?:png|jpg|jpeg|webp)$"
+        }
+      ]
+    },
+    "normalRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 464 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 304 },
+        "width": { "type": "integer", "minimum": 16, "maximum": 480 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 320 }
+      }
+    },
+    "wideRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 1008 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 752 },
+        "width": { "type": "integer", "minimum": 16, "maximum": 1024 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 768 }
+      }
+    },
+    "loadingNormalRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 479 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 319 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 480 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 320 }
+      }
+    },
+    "loadingWideRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 1023 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 767 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 1024 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 768 }
+      }
+    },
+    "screenRect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 624 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 344 },
+        "width": { "type": "integer", "minimum": 16, "maximum": 640 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 360 }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visible", "asset", "layouts"],
+      "properties": {
+        "visible": { "type": "boolean" },
+        "asset": { "$ref": "#/$defs/assetPath" },
+        "layouts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["normal", "wide"],
+          "properties": {
+            "normal": { "$ref": "#/$defs/normalRect" },
+            "wide": { "$ref": "#/$defs/wideRect" }
+          }
+        }
+      }
+    },
+    "screenElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visible", "asset", "layouts"],
+      "properties": {
+        "visible": { "type": "boolean" },
+        "asset": { "$ref": "#/$defs/assetPath" },
+        "layouts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["normal", "wide"],
+          "properties": {
+            "normal": {
+              "anyOf": [
+                { "$ref": "#/$defs/screenRect" },
+                { "$ref": "#/$defs/normalRect" },
+                { "$ref": "#/$defs/loadingNormalRect" }
+              ]
+            },
+            "wide": {
+              "anyOf": [
+                { "$ref": "#/$defs/screenRect" },
+                { "$ref": "#/$defs/wideRect" },
+                { "$ref": "#/$defs/loadingWideRect" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "countrySelectNewPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["starCount", "descriptionText", "descriptionVisible"],
+      "properties": {
+        "starCount": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "descriptionText": { "type": "string", "maxLength": 4096 },
+        "descriptionVisible": { "type": "boolean" },
+        "countries": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/countrySelectContent" } }
+      }
+    },
+    "countrySelectContentTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conquestIndex", "countryId"],
+      "properties": {
+        "conquestIndex": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "countryId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" }
+      }
+    },
+    "countrySelectContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conquestIndex", "countryId"],
+      "properties": {
+        "conquestIndex": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "countryId": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$" },
+        "title": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 4096 },
+        "portrait": { "type": "string", "maxLength": 169, "pattern": "^(?:|main_hud/[^/\\\\:]+\\.(?:png|jpg|jpeg|webp))$" },
+        "descriptionImage": { "type": "string", "maxLength": 169, "pattern": "^(?:|main_hud/[^/\\\\:]+\\.(?:png|jpg|jpeg|webp))$" }
+      }
+    },
+    "floatingOverlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["autoPlay", "diplomacy", "warEvent", "situation"],
+      "properties": {
+        "autoPlay": { "type": "boolean", "default": true },
+        "diplomacy": { "type": "boolean", "default": true },
+        "warEvent": { "type": "boolean", "default": true },
+        "situation": { "type": "boolean", "default": true }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "elements"],
+      "properties": {
+        "version": { "const": 1 },
+        "elements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["round", "card", "pause", "resources", "tileInfo", "armySelector"],
+          "properties": {
+            "round": { "$ref": "#/$defs/element" },
+            "card": { "$ref": "#/$defs/element" },
+            "pause": { "$ref": "#/$defs/element" },
+            "resources": { "$ref": "#/$defs/element" },
+            "tileInfo": { "$ref": "#/$defs/element" },
+            "armySelector": { "$ref": "#/$defs/element" }
+          }
+        },
+        "interfaceScreens": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/screenElement"
+          }
+        },
+        "countrySelectNewPage": { "$ref": "#/$defs/countrySelectNewPage" },
+        "floatingOverlay": { "$ref": "#/$defs/floatingOverlay" }
+      }
+    }
+  }
+}

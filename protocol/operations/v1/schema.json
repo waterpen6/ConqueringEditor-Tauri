@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/operations/v1/schema.json",
+  "title": "ConqueringEditor OperationProgress v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operationId",
+    "state",
+    "phase",
+    "completed",
+    "total",
+    "message",
+    "cancelable",
+    "outputPath",
+    "errorCode"
+  ],
+  "properties": {
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "state": {
+      "enum": ["queued", "running", "succeeded", "failed", "canceled"]
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "completed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "messageKey": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+    },
+    "messageParams": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1024
+      }
+    },
+    "cancelable": {
+      "type": "boolean"
+    },
+    "outputPath": {
+      "type": ["string", "null"]
+    },
+    "errorCode": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "buildReport": { "$ref": "#/$defs/buildSlimmingReport" }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "apkEntry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32767,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\u0000]+$"
+    },
+    "buildSlimmingReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselinePath",
+        "baselineBytes",
+        "slimBytes",
+        "savedBytes",
+        "savedBasisPoints",
+        "baselineSha256",
+        "slimSha256",
+        "baselineEntryCount",
+        "slimEntryCount",
+        "removedEntryCount",
+        "addedEntryCount",
+        "removedEntries",
+        "addedEntries",
+        "removedEntriesTruncated",
+        "addedEntriesTruncated"
+      ],
+      "properties": {
+        "baselinePath": { "type": "string", "minLength": 1, "maxLength": 32767 },
+        "baselineBytes": { "type": "integer", "minimum": 0 },
+        "slimBytes": { "type": "integer", "minimum": 0 },
+        "savedBytes": { "type": "integer" },
+        "savedBasisPoints": { "type": "integer" },
+        "baselineSha256": { "$ref": "#/$defs/sha256" },
+        "slimSha256": { "$ref": "#/$defs/sha256" },
+        "baselineEntryCount": { "type": "integer", "minimum": 0 },
+        "slimEntryCount": { "type": "integer", "minimum": 0 },
+        "removedEntryCount": { "type": "integer", "minimum": 0 },
+        "addedEntryCount": { "type": "integer", "minimum": 0 },
+        "removedEntries": {
+          "type": "array",
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/apkEntry" }
+        },
+        "addedEntries": {
+          "type": "array",
+          "maxItems": 512,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/apkEntry" }
+        },
+        "removedEntriesTruncated": { "type": "boolean" },
+        "addedEntriesTruncated": { "type": "boolean" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": { "enum": ["succeeded", "failed", "canceled"] }
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "cancelable": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": { "const": "succeeded" }
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "outputPath": { "type": "string", "minLength": 1 },
+          "errorCode": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": { "enum": ["failed", "canceled"] }
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "errorCode": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

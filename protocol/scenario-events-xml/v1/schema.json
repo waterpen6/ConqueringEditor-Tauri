@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-events-xml/v1/schema.json",
+  "title": "Canonical Remake Scenario Events XML Projection v1",
+  "$ref": "#/$defs/document",
+  "$defs": {
+    "attributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z_:][A-Za-z0-9_.:-]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 65536
+      }
+    },
+    "attributeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attributes"],
+      "properties": {
+        "attributes": { "$ref": "#/$defs/attributes" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attributes", "actionsAttributes", "actions"],
+      "properties": {
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "actionsAttributes": { "$ref": "#/$defs/attributes" },
+        "actions": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/attributeNode" }
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attributes", "imagesAttributes", "images"],
+      "properties": {
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "imagesAttributes": { "$ref": "#/$defs/attributes" },
+        "images": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/attributeNode" }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceIndex",
+        "attributes",
+        "triggerAttributes",
+        "notice",
+        "conditionsAttributes",
+        "conditions",
+        "actionsAttributes",
+        "actions",
+        "choicesAttributes",
+        "choices",
+        "extensionLocked"
+      ],
+      "properties": {
+        "sourceIndex": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+          ]
+        },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "triggerAttributes": { "$ref": "#/$defs/attributes" },
+        "notice": { "$ref": "#/$defs/notice" },
+        "conditionsAttributes": { "$ref": "#/$defs/attributes" },
+        "conditions": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/attributeNode" }
+        },
+        "actionsAttributes": { "$ref": "#/$defs/attributes" },
+        "actions": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/attributeNode" }
+        },
+        "choicesAttributes": { "$ref": "#/$defs/attributes" },
+        "choices": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "extensionLocked": { "type": "boolean" }
+      }
+    },
+    "eventScenarioState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attributes", "events"],
+      "properties": {
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "events": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": { "$ref": "#/$defs/event" }
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceIndex", "attributes", "events", "extensionsPresent"],
+      "properties": {
+        "sourceIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "events": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": { "$ref": "#/$defs/event" }
+        },
+        "extensionsPresent": { "type": "boolean" }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "scenarios"],
+      "properties": {
+        "fileName": { "const": "scenario_events.xml" },
+        "scenarios": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/scenario" }
+        }
+      }
+    }
+  }
+}

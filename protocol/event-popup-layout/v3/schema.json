@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/event-popup-layout/v3/schema.json",
+  "title": "Remake event_popup/layout.json v3",
+  "$ref": "#/$defs/persistedLayout",
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "styleId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z](?:[a-z0-9]|-(?!-))*[a-z0-9]$|^[a-z]$"
+    },
+    "styleName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "popupImagePath": {
+      "type": "string",
+      "minLength": 17,
+      "maxLength": 240,
+      "pattern": "^(?!.*\\.\\.)event_popup/(?!layout\\.json$)[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,7}\\.(?:png|jpg|jpeg|webp)$"
+    },
+    "optionalPopupImagePath": {
+      "oneOf": [
+        { "const": "" },
+        { "$ref": "#/$defs/popupImagePath" }
+      ]
+    },
+    "textRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "fontSize"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 920 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "width": { "type": "integer", "minimum": 40, "maximum": 960 },
+        "height": { "type": "integer", "minimum": 40, "maximum": 640 },
+        "fontSize": { "type": "integer", "minimum": 12, "maximum": 64 }
+      }
+    },
+    "nonTextRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 920 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "width": { "type": "integer", "minimum": 40, "maximum": 960 },
+        "height": { "type": "integer", "minimum": 40, "maximum": 640 },
+        "fontSize": { "type": "null" }
+      }
+    },
+    "canonicalNonTextRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "fontSize"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 920 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "width": { "type": "integer", "minimum": 40, "maximum": 960 },
+        "height": { "type": "integer", "minimum": 40, "maximum": 640 },
+        "fontSize": { "type": "null" }
+      }
+    },
+    "modeLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "title", "body", "effect", "choices", "confirm"],
+      "properties": {
+        "image": { "$ref": "#/$defs/nonTextRegion" },
+        "title": { "$ref": "#/$defs/textRegion" },
+        "body": { "$ref": "#/$defs/textRegion" },
+        "effect": { "$ref": "#/$defs/textRegion" },
+        "choices": { "$ref": "#/$defs/nonTextRegion" },
+        "confirm": { "$ref": "#/$defs/nonTextRegion" }
+      }
+    },
+    "canonicalModeLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "title", "body", "effect", "choices", "confirm"],
+      "properties": {
+        "image": { "$ref": "#/$defs/canonicalNonTextRegion" },
+        "title": { "$ref": "#/$defs/textRegion" },
+        "body": { "$ref": "#/$defs/textRegion" },
+        "effect": { "$ref": "#/$defs/textRegion" },
+        "choices": { "$ref": "#/$defs/canonicalNonTextRegion" },
+        "confirm": { "$ref": "#/$defs/canonicalNonTextRegion" }
+      }
+    },
+    "layouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["withImage", "withoutImage"],
+      "properties": {
+        "withImage": { "$ref": "#/$defs/modeLayout" },
+        "withoutImage": { "$ref": "#/$defs/modeLayout" }
+      }
+    },
+    "canonicalLayouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["withImage", "withoutImage"],
+      "properties": {
+        "withImage": { "$ref": "#/$defs/canonicalModeLayout" },
+        "withoutImage": { "$ref": "#/$defs/canonicalModeLayout" }
+      }
+    },
+    "elementAssets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "title", "body", "effect", "choices", "confirm"],
+      "properties": {
+        "image": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "title": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "body": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "effect": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "choices": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "confirm": { "$ref": "#/$defs/optionalPopupImagePath" }
+      }
+    },
+    "choiceStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "selectedBackground", "border", "selectedBorder", "text", "selectedText"],
+      "properties": {
+        "fillMode": { "enum": ["color", "image"] },
+        "asset": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "background": { "$ref": "#/$defs/color" },
+        "selectedBackground": { "$ref": "#/$defs/color" },
+        "border": { "$ref": "#/$defs/color" },
+        "selectedBorder": { "$ref": "#/$defs/color" },
+        "text": { "$ref": "#/$defs/color" },
+        "selectedText": { "$ref": "#/$defs/color" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "fillMode": { "const": "image" } },
+            "required": ["fillMode"]
+          },
+          "then": {
+            "required": ["asset"],
+            "properties": { "asset": { "$ref": "#/$defs/popupImagePath" } }
+          },
+          "else": { "properties": { "asset": { "const": "" } } }
+        }
+      ]
+    },
+    "canonicalChoiceStyle": {
+      "allOf": [
+        { "$ref": "#/$defs/choiceStyle" },
+        { "type": "object", "required": ["fillMode", "asset"] }
+      ]
+    },
+    "confirmStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "asset", "background", "pressedBackground", "border", "icon"],
+      "properties": {
+        "mode": { "enum": ["original", "custom", "image"] },
+        "asset": { "type": "string" },
+        "background": { "$ref": "#/$defs/color" },
+        "pressedBackground": { "$ref": "#/$defs/color" },
+        "border": { "$ref": "#/$defs/color" },
+        "icon": { "$ref": "#/$defs/color" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "image" } }, "required": ["mode"] },
+          "then": { "properties": { "asset": { "$ref": "#/$defs/popupImagePath" } } },
+          "else": { "properties": { "asset": { "const": "" } } }
+        }
+      ]
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "background", "elementAssets", "layouts", "choiceStyle", "confirmStyle"],
+      "properties": {
+        "id": { "$ref": "#/$defs/styleId" },
+        "name": { "$ref": "#/$defs/styleName" },
+        "background": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "elementAssets": { "$ref": "#/$defs/elementAssets" },
+        "layouts": { "$ref": "#/$defs/layouts" },
+        "choiceStyle": { "$ref": "#/$defs/choiceStyle" },
+        "confirmStyle": { "$ref": "#/$defs/confirmStyle" }
+      }
+    },
+    "canonicalStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "background", "elementAssets", "layouts", "choiceStyle", "confirmStyle"],
+      "properties": {
+        "id": { "$ref": "#/$defs/styleId" },
+        "name": { "$ref": "#/$defs/styleName" },
+        "background": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "elementAssets": { "$ref": "#/$defs/elementAssets" },
+        "layouts": { "$ref": "#/$defs/canonicalLayouts" },
+        "choiceStyle": { "$ref": "#/$defs/canonicalChoiceStyle" },
+        "confirmStyle": { "$ref": "#/$defs/confirmStyle" }
+      }
+    },
+    "persistedLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "width", "height", "id", "name", "background", "elementAssets", "layouts", "choiceStyle", "confirmStyle", "styles"],
+      "properties": {
+        "version": { "const": 3 },
+        "width": { "const": 960 },
+        "height": { "const": 640 },
+        "id": { "const": "system" },
+        "name": { "$ref": "#/$defs/styleName" },
+        "background": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "elementAssets": { "$ref": "#/$defs/elementAssets" },
+        "layouts": { "$ref": "#/$defs/layouts" },
+        "choiceStyle": { "$ref": "#/$defs/choiceStyle" },
+        "confirmStyle": { "$ref": "#/$defs/confirmStyle" },
+        "styles": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/style" } }
+      }
+    },
+    "canonicalLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "migratedFrom", "width", "height", "id", "name", "background", "elementAssets", "layouts", "choiceStyle", "confirmStyle", "styles"],
+      "properties": {
+        "version": { "const": 3 },
+        "migratedFrom": { "enum": [null, 1, 2] },
+        "width": { "const": 960 },
+        "height": { "const": 640 },
+        "id": { "const": "system" },
+        "name": { "$ref": "#/$defs/styleName" },
+        "background": { "$ref": "#/$defs/optionalPopupImagePath" },
+        "elementAssets": { "$ref": "#/$defs/elementAssets" },
+        "layouts": { "$ref": "#/$defs/canonicalLayouts" },
+        "choiceStyle": { "$ref": "#/$defs/canonicalChoiceStyle" },
+        "confirmStyle": { "$ref": "#/$defs/confirmStyle" },
+        "styles": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/canonicalStyle" } }
+      }
+    }
+  }
+}

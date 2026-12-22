@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/app-names/v1/schema.json",
+  "title": "Canonical app name project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "complete", "synchronized", "localizations", "missingLocales"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "complete": { "type": "boolean" },
+    "synchronized": { "type": "boolean" },
+    "localizations": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/localization" }
+    },
+    "missingLocales": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/locale" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "complete": { "const": true } }, "required": ["complete"] },
+      "then": {
+        "properties": {
+          "initialized": { "const": true },
+          "localizations": { "type": "array", "minItems": 6, "maxItems": 6 },
+          "missingLocales": { "type": "array", "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "initialized": { "const": false } }, "required": ["initialized"] },
+      "then": {
+        "properties": {
+          "complete": { "const": false },
+          "synchronized": { "const": false },
+          "localizations": { "type": "array", "maxItems": 0 },
+          "missingLocales": { "type": "array", "minItems": 6, "maxItems": 6 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "initialized": { "const": true },
+          "complete": { "const": false }
+        },
+        "required": ["initialized", "complete"]
+      },
+      "then": {
+        "properties": {
+          "synchronized": { "const": false },
+          "localizations": { "type": "array", "minItems": 1, "maxItems": 5 },
+          "missingLocales": { "type": "array", "minItems": 1, "maxItems": 5 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "locale": { "enum": ["default", "zhCn", "zhTw", "ja", "ko", "ru"] },
+    "path": {
+      "enum": [
+        "res/values/strings.xml",
+        "res/values-zh-rCN/strings.xml",
+        "res/values-zh-rTW/strings.xml",
+        "res/values-ja/strings.xml",
+        "res/values-ko/strings.xml",
+        "res/values-ru/strings.xml"
+      ]
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locale", "path", "value", "byteLength", "sha256"],
+      "properties": {
+        "locale": { "$ref": "#/$defs/locale" },
+        "path": { "$ref": "#/$defs/path" },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "allOf": [
+        { "if": { "properties": { "locale": { "const": "default" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values/strings.xml" } } } },
+        { "if": { "properties": { "locale": { "const": "zhCn" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values-zh-rCN/strings.xml" } } } },
+        { "if": { "properties": { "locale": { "const": "zhTw" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values-zh-rTW/strings.xml" } } } },
+        { "if": { "properties": { "locale": { "const": "ja" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values-ja/strings.xml" } } } },
+        { "if": { "properties": { "locale": { "const": "ko" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values-ko/strings.xml" } } } },
+        { "if": { "properties": { "locale": { "const": "ru" } }, "required": ["locale"] }, "then": { "properties": { "path": { "const": "res/values-ru/strings.xml" } } } }
+      ]
+    }
+  }
+}

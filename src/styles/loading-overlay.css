@@ -1,0 +1,706 @@
+.global-loading-backdrop {
+  position: fixed;
+  z-index: 170;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-page) 38%, var(--overlay-backdrop));
+  backdrop-filter: blur(20px) saturate(0.72);
+}
+
+.global-loading-backdrop.is-presentation-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.global-loading-dialog {
+  --loading-dialog-width: min(420px, calc(100vw - 32px));
+  --loading-dialog-height: min(456px, calc(100dvh - 32px));
+  width: var(--loading-dialog-width);
+  min-width: var(--loading-dialog-width);
+  max-width: var(--loading-dialog-width);
+  height: var(--loading-dialog-height);
+  min-height: var(--loading-dialog-height);
+  max-height: var(--loading-dialog-height);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 112px 18px 44px 58px 6px 30px 38px;
+  row-gap: 10px;
+  justify-items: center;
+  align-items: center;
+  padding: 26px 30px 24px;
+  overflow: hidden;
+  contain: layout paint;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-subtle));
+  border-radius: var(--radius-modal);
+  background: color-mix(in srgb, var(--glass-modal) 94%, var(--surface-solid));
+  box-shadow:
+    var(--shadow-modal),
+    0 0 0 1px color-mix(in srgb, var(--accent-metal) 9%, transparent);
+  text-align: center;
+}
+
+.global-loading-chart {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+.global-loading-progress {
+  position: absolute;
+  inset: 8px;
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.global-loading-progress__track,
+.global-loading-progress__value {
+  fill: none;
+  stroke-width: 3;
+}
+
+.global-loading-progress__track {
+  stroke: color-mix(in srgb, var(--border-strong) 76%, transparent);
+}
+
+.global-loading-progress__value {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 263.894;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 42%, transparent));
+  transition: stroke-dashoffset var(--motion-normal) ease;
+  transform-origin: center;
+}
+
+.global-loading-progress__value.is-indeterminate {
+  stroke-dasharray: 78 186;
+  animation: global-loading-ring 1.15s linear infinite;
+}
+
+.global-loading-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--accent-metal) 42%, transparent);
+  border-radius: 50%;
+}
+
+.global-loading-orbit::before,
+.global-loading-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent-metal);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-metal) 48%, transparent);
+}
+
+.global-loading-orbit::before {
+  left: -3px;
+}
+
+.global-loading-orbit::after {
+  right: -3px;
+}
+
+.global-loading-orbit--outer {
+  animation: global-loading-orbit 3.4s linear infinite;
+}
+
+.global-loading-core {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border-subtle));
+  border-radius: 50%;
+  background: var(--surface-solid);
+  color: var(--accent);
+  box-shadow:
+    var(--shadow-contact),
+    inset 0 0 0 7px var(--accent-soft);
+}
+
+.global-loading-core img {
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  object-fit: contain;
+}
+
+.global-loading-dialog h2 {
+  max-width: 100%;
+  min-height: 0;
+  max-height: 2.7em;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.global-loading-dialog > .eyebrow {
+  align-self: end;
+  margin: 0;
+  line-height: 18px;
+}
+
+.global-loading-description {
+  max-width: 340px;
+  min-height: 0;
+  max-height: 4.95em;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.global-loading-meter {
+  position: relative;
+  width: min(320px, 100%);
+  height: 6px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border-subtle));
+  border-radius: 8px;
+  background: var(--surface-inset);
+}
+
+.global-loading-meter__value {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 44%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms ease;
+}
+
+.global-loading-meter.is-indeterminate .global-loading-meter__value {
+  width: 32%;
+  transform: translateX(-140%);
+  animation: global-loading-meter 1.25s ease-in-out infinite;
+}
+
+.global-loading-caption {
+  min-height: 30px;
+  max-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-inset);
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.global-loading-actions {
+  width: 100%;
+  height: 38px;
+  display: grid;
+  place-items: end center;
+}
+
+.global-loading-cancel {
+  max-height: 38px;
+  margin: 0;
+}
+
+.global-loading-dialog--build {
+  --build-dialog-fixed-width: 760px;
+  --build-dialog-fixed-height: 640px;
+  --loading-dialog-width: min(var(--build-dialog-fixed-width), calc(100vw - 48px));
+  --loading-dialog-height: min(var(--build-dialog-fixed-height), calc(100dvh - 48px));
+  width: var(--loading-dialog-width);
+  min-width: var(--loading-dialog-width);
+  max-width: var(--loading-dialog-width);
+  height: var(--loading-dialog-height);
+  min-height: var(--loading-dialog-height);
+  max-height: var(--loading-dialog-height);
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  contain: layout paint;
+  text-align: left;
+}
+
+.build-dialog-content {
+  --build-content-inset: 28px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.build-dialog-content > * {
+  flex-shrink: 0;
+}
+
+.build-dialog-header {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 36px;
+  gap: 16px;
+  align-items: start;
+  padding: 26px 28px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-inset) 42%, var(--surface-solid));
+}
+
+.build-dialog-status-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border-subtle));
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.build-dialog-status-mark.is-succeeded {
+  border-color: color-mix(in srgb, var(--success) 42%, var(--border-subtle));
+  background: color-mix(in srgb, var(--success) 12%, var(--surface-solid));
+  color: var(--success);
+}
+
+.build-dialog-status-mark.is-failed,
+.build-dialog-status-mark.is-canceled {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border-subtle));
+  background: color-mix(in srgb, var(--danger) 11%, var(--surface-solid));
+  color: var(--danger);
+}
+
+.build-dialog-heading {
+  min-width: 0;
+}
+
+.build-dialog-heading > .eyebrow {
+  margin: 0 0 5px;
+}
+
+.global-loading-dialog--build .build-dialog-heading h2 {
+  max-height: none;
+  display: block;
+  margin: 0;
+  overflow: visible;
+  color: var(--text-primary);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.build-dialog-heading > p:last-child {
+  height: 3em;
+  margin: 6px 0 0;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  scrollbar-gutter: stable;
+}
+
+.build-dialog-dismiss {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+.build-dialog-stages {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 20px 28px;
+  list-style: none;
+}
+
+.build-dialog-stages li {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.build-dialog-stages li::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  left: calc(50% + 20px);
+  width: calc(100% - 40px);
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.build-dialog-stages li:last-child::after {
+  display: none;
+}
+
+.build-stage-index {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.build-dialog-stages li.is-current,
+.build-dialog-stages li.is-done {
+  color: var(--text-primary);
+}
+
+.build-dialog-stages li.is-current .build-stage-index {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.build-dialog-stages li.is-done .build-stage-index {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.build-dialog-stages li.is-error,
+.build-dialog-stages li.is-error .build-stage-index {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.build-current-action {
+  min-width: 0;
+  display: grid;
+  gap: 13px;
+  margin: 0 var(--build-content-inset);
+  padding: 17px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-inset);
+}
+
+.build-current-action > header {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  color: var(--accent);
+}
+
+.build-current-action > header > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.build-current-action > header span,
+.build-artifact-location span {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.build-current-action > header strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.build-state-badge {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-subtle));
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--accent) !important;
+  white-space: nowrap;
+}
+
+.build-state-badge.is-succeeded {
+  border-color: color-mix(in srgb, var(--success) 36%, var(--border-subtle));
+  color: var(--success) !important;
+}
+
+.build-state-badge.is-failed,
+.build-state-badge.is-canceled {
+  border-color: color-mix(in srgb, var(--danger) 36%, var(--border-subtle));
+  color: var(--danger) !important;
+}
+
+.build-current-action > p {
+  height: 3em;
+  margin: 0;
+  overflow-y: auto;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+
+.build-dialog-meter {
+  height: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface-solid);
+}
+
+.build-dialog-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.build-dialog-progress-caption {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+}
+
+.build-dialog-progress-caption > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.build-dialog-progress-caption > strong {
+  color: var(--text-primary);
+}
+
+.build-artifact-location {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--accent-metal);
+}
+
+.build-artifact-location > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.build-artifact-location code {
+  color: var(--text-primary);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.build-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 28px 22px;
+}
+
+.build-dialog-actions .button {
+  min-width: 126px;
+}
+
+.global-loading-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 42%, transparent);
+  animation: global-loading-pulse 1.4s ease-out infinite;
+}
+
+.loading-overlay-fade-enter-active,
+.loading-overlay-fade-leave-active {
+  transition: opacity var(--motion-normal) ease;
+}
+
+.loading-overlay-fade-enter-from,
+.loading-overlay-fade-leave-to {
+  opacity: 0;
+}
+
+@keyframes global-loading-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes global-loading-orbit {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes global-loading-pulse {
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@keyframes global-loading-meter {
+  55%,
+  100% {
+    transform: translateX(410%);
+  }
+}
+
+:root[data-reduce-transparency="true"] .global-loading-backdrop,
+:root[data-auto-reduce-transparency="true"] .global-loading-backdrop {
+  background: color-mix(in srgb, var(--surface-page) 86%, var(--overlay-backdrop));
+  backdrop-filter: none;
+}
+
+@media (max-width: 520px) {
+  .global-loading-backdrop {
+    padding: 16px;
+  }
+
+  .global-loading-dialog {
+    padding-inline: 20px;
+  }
+
+  .global-loading-dialog--build {
+    --loading-dialog-width: calc(100vw - 32px);
+    padding: 0;
+  }
+
+  .build-dialog-header {
+    grid-template-columns: 44px minmax(0, 1fr) 34px;
+    gap: 10px;
+    padding: 20px 18px;
+  }
+
+  .build-dialog-status-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .build-dialog-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+    padding-inline: 18px;
+  }
+
+  .build-dialog-stages li::after {
+    display: none;
+  }
+
+  .build-current-action {
+    margin-inline: var(--build-content-inset);
+  }
+
+  .build-dialog-content {
+    --build-content-inset: 18px;
+  }
+
+  .build-artifact-location {
+    grid-template-columns: 22px minmax(0, 1fr);
+    padding-inline: 18px;
+  }
+
+  .build-artifact-location .button {
+    grid-column: 1 / -1;
+  }
+
+  .build-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-inline: 18px;
+  }
+}
+
+@media (max-height: 520px) {
+  .global-loading-dialog {
+    --loading-dialog-height: calc(100dvh - 24px);
+    grid-template-rows: 88px 16px 38px 48px 6px 28px 34px;
+    row-gap: 7px;
+    padding-block: 16px;
+  }
+
+  .global-loading-dialog--build {
+    padding: 0;
+  }
+
+  .global-loading-chart {
+    width: 88px;
+    height: 88px;
+  }
+
+  .global-loading-progress {
+    inset: 4px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .global-loading-core {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-dialog-content .operation-spinner,
+  .build-dialog-meter > span {
+    animation: none;
+    transition: none;
+  }
+}

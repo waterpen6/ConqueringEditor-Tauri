@@ -1,0 +1,9 @@
+{
+  "sdkSha256": "20f5a8a250403a96e87d89149a63dade1a8707014ee952704922a7769939be13",
+  "jarSha256": "4f75eacdb21d77de283415d00acd1fb49c0864a198eb6345bed106c7f95a3500",
+  "sources": {
+    "ApkVerifier.java": "36bd5ba234a911f1ae58401494d3ab37c9f725c8dcd1561ecdd53b62ac631b17",
+    "FastApkVerifier.java": "bc667882d287202ed5975422da61c8b9d385c4d79d04476d7f533379429d608e",
+    "V1SchemeVerifier.java": "5bfb93434df1e5816c5a918dc611256ec0b0aa41886c3b252c8b67cf2c504a86"
+  }
+}

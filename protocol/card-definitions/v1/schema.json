@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/card-definitions/v1/schema.json",
+  "title": "Canonical card definition projection v1",
+  "$ref": "#/$defs/catalog",
+  "$defs": {
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^<>&\\u0000-\\u001F\\u007F]+$"
+    },
+    "optionalKey": {
+      "oneOf": [
+        { "const": "" },
+        { "$ref": "#/$defs/key" }
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F\\uFFFE\\uFFFF]*$"
+    },
+    "xmlAttributeName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_:][A-Za-z0-9_.:-]*$"
+    },
+    "attributeValue": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000\\uFFFE\\uFFFF]*$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "id", "relatedArmyId", "name"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "id": { "$ref": "#/$defs/key" },
+        "relatedArmyId": { "$ref": "#/$defs/optionalKey" },
+        "name": { "$ref": "#/$defs/text" }
+      }
+    },
+    "definitionAttributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "allOf": [
+          { "$ref": "#/$defs/xmlAttributeName" },
+          {
+            "not": {
+              "enum": [
+                "id",
+                "name",
+                "title",
+                "type",
+                "price",
+                "industry",
+                "round",
+                "tech",
+                "relatedArmyId",
+                "maxTimes",
+                "intro",
+                "image",
+                "baseimage",
+                "introImage"
+              ]
+            }
+          }
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/attributeValue" }
+    },
+    "moneyLexeme": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,5})$"
+    },
+    "turnLexeme": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,3})$"
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "title",
+        "cardType",
+        "price",
+        "industry",
+        "round",
+        "tech",
+        "relatedArmyId",
+        "maxTimes",
+        "intro",
+        "image",
+        "baseImage",
+        "introImage",
+        "attributes",
+        "extensionsPresent"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/key" },
+        "name": { "$ref": "#/$defs/text" },
+        "title": { "$ref": "#/$defs/text" },
+        "cardType": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]*$"
+        },
+        "price": { "$ref": "#/$defs/moneyLexeme" },
+        "industry": { "$ref": "#/$defs/moneyLexeme" },
+        "round": { "$ref": "#/$defs/turnLexeme" },
+        "tech": { "type": "string", "pattern": "^[0-5]$" },
+        "relatedArmyId": { "$ref": "#/$defs/optionalKey" },
+        "maxTimes": { "$ref": "#/$defs/turnLexeme" },
+        "intro": { "$ref": "#/$defs/text" },
+        "image": { "$ref": "#/$defs/text" },
+        "baseImage": { "$ref": "#/$defs/text" },
+        "introImage": { "$ref": "#/$defs/text" },
+        "attributes": { "$ref": "#/$defs/definitionAttributes" },
+        "extensionsPresent": { "type": "boolean" }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "definition"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "definition": { "$ref": "#/$defs/definition" }
+      }
+    },
+    "groupAttributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "allOf": [
+          { "$ref": "#/$defs/xmlAttributeName" },
+          { "not": { "const": "call" } }
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/attributeValue" }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "attributes", "definitions", "extensionsPresent"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "attributes": { "$ref": "#/$defs/groupAttributes" },
+        "definitions": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": { "$ref": "#/$defs/definition" }
+        },
+        "extensionsPresent": { "type": "boolean" }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "groups"],
+      "properties": {
+        "fileName": { "const": "carddef.xml" },
+        "groups": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": { "$ref": "#/$defs/group" }
+        }
+      }
+    }
+  }
+}

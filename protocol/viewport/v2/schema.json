@@ -1,0 +1,96 @@
+{
+  "format": "CEVP",
+  "version": 2,
+  "endianness": "little",
+  "headerBytes": 80,
+  "limits": {
+    "maxOperationIdBytes": 72,
+    "maxCells": 8388608,
+    "maxPayloadBytes": 67108864,
+    "chunkWorldSize": 512,
+    "gridSizes": [4, 8]
+  },
+  "layerFlags": {
+    "areas": 1,
+    "boundaries": 2,
+    "anchors": 4,
+    "labels": 8
+  },
+  "header": [
+    { "offset": 0, "name": "magic", "type": "bytes[4]", "constant": "CEVP" },
+    { "offset": 4, "name": "version", "type": "u16", "constant": 2 },
+    { "offset": 6, "name": "headerBytes", "type": "u16", "constant": 80 },
+    { "offset": 8, "name": "flags", "type": "u32" },
+    { "offset": 12, "name": "reserved", "type": "u32", "constant": 0 },
+    { "offset": 16, "name": "revision", "type": "u64", "semantics": "request identity and stale-response rejection" },
+    { "offset": 24, "name": "mapId", "type": "u32" },
+    { "offset": 28, "name": "mapWidth", "type": "u32" },
+    { "offset": 32, "name": "mapHeight", "type": "u32" },
+    { "offset": 36, "name": "chunkSize", "type": "u16", "constant": 512 },
+    { "offset": 38, "name": "gridSize", "type": "u16", "allowed": [4, 8] },
+    { "offset": 40, "name": "clipLeft", "type": "u32" },
+    { "offset": 44, "name": "clipTop", "type": "u32" },
+    { "offset": 48, "name": "clipRight", "type": "u32" },
+    { "offset": 52, "name": "clipBottom", "type": "u32" },
+    { "offset": 56, "name": "paletteCount", "type": "u32" },
+    { "offset": 60, "name": "chunkCount", "type": "u32" },
+    { "offset": 64, "name": "labelCount", "type": "u32" },
+    { "offset": 68, "name": "totalCellCount", "type": "u32" },
+    { "offset": 72, "name": "operationIdLength", "type": "u16" },
+    { "offset": 74, "name": "payloadReserved", "type": "u16", "constant": 0 },
+    { "offset": 76, "name": "payloadLength", "type": "u32" }
+  ],
+  "payloadOrder": ["operationId", "paletteRecords", "chunkRecords", "labelRecords"],
+  "paletteRecord": {
+    "fixedBytes": 64,
+    "fields": [
+      { "offset": 0, "name": "areaId", "type": "i32" },
+      { "offset": 4, "name": "rgba", "type": "u32", "packing": "RRGGBBAA" },
+      { "offset": 8, "name": "terrain", "type": "u8", "enum": { "land": 0, "sea": 1 } },
+      { "offset": 9, "name": "areaType", "type": "u8", "enum": { "normal": 0, "capital": 1, "port": 2, "largeCity": 3, "normalCity": 4 } },
+      { "offset": 10, "name": "flags", "type": "u16", "bits": { "usesGlobalColor": 1 } },
+      { "offset": 12, "name": "tax", "type": "u32" },
+      { "offset": 16, "name": "industry", "type": "u32" },
+      { "offset": 20, "name": "bounds", "type": "f32[4]", "order": ["x", "y", "width", "height"] },
+      { "offset": 36, "name": "anchors", "type": "f32[6]", "order": ["armyX", "armyY", "constructionX", "constructionY", "installationX", "installationY"] },
+      { "offset": 60, "name": "adjacencyCount", "type": "u16" },
+      { "offset": 62, "name": "nameLength", "type": "u16" },
+      { "offset": 64, "name": "name", "type": "utf8[nameLength]" }
+    ]
+  },
+  "chunkRecord": {
+    "fixedBytes": 40,
+    "fields": [
+      { "offset": 0, "name": "chunkX", "type": "i32" },
+      { "offset": 4, "name": "chunkY", "type": "i32" },
+      { "offset": 8, "name": "worldX", "type": "u32" },
+      { "offset": 12, "name": "worldY", "type": "u32" },
+      { "offset": 16, "name": "worldWidth", "type": "u16" },
+      { "offset": 18, "name": "worldHeight", "type": "u16" },
+      { "offset": 20, "name": "cellWidth", "type": "u16" },
+      { "offset": 22, "name": "cellHeight", "type": "u16" },
+      { "offset": 24, "name": "version", "type": "u64", "semantics": "last project revision that changed this chunk" },
+      { "offset": 32, "name": "byteLength", "type": "u32" },
+      { "offset": 36, "name": "reserved", "type": "u32", "constant": 0 },
+      { "offset": 40, "name": "areaIds", "type": "i16[cellWidth*cellHeight]", "emptyValue": -1 }
+    ]
+  },
+  "labelRecord": {
+    "fixedBytes": 64,
+    "fields": [
+      { "offset": 0, "name": "position", "type": "f32[2]" },
+      { "offset": 8, "name": "fontSize", "type": "f32" },
+      { "offset": 12, "name": "rgba", "type": "u32", "packing": "RRGGBBAA" },
+      { "offset": 16, "name": "strokeRgba", "type": "u32", "packing": "RRGGBBAA" },
+      { "offset": 20, "name": "transform", "type": "f32[8]", "order": ["strokeWidth", "rotation", "scaleX", "scaleY", "skewX", "skewY", "bend", "opacity"] },
+      { "offset": 52, "name": "align", "type": "u8", "enum": { "left": 0, "center": 1, "right": 2 } },
+      { "offset": 53, "name": "boundaryPlacement", "type": "u8", "enum": { "above": 0, "below": 1, "inherit": 2 } },
+      { "offset": 54, "name": "flags", "type": "u16", "bits": { "visible": 1 } },
+      { "offset": 56, "name": "idLength", "type": "u16" },
+      { "offset": 58, "name": "textLength", "type": "u16" },
+      { "offset": 60, "name": "fontFamilyLength", "type": "u16" },
+      { "offset": 62, "name": "reserved", "type": "u16", "constant": 0 },
+      { "offset": 64, "name": "strings", "type": "utf8[idLength+textLength+fontFamilyLength]", "order": ["id", "text", "fontFamily"] }
+    ]
+  }
+}

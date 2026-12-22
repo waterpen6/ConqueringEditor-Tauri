@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-tax-table/v1/schema.json",
+  "title": "ConqueringEditor scenario income table v1",
+  "oneOf": [
+    { "$ref": "#/$defs/query" },
+    { "$ref": "#/$defs/page" },
+    { "$ref": "#/$defs/selector" },
+    { "$ref": "#/$defs/operation" }
+  ],
+  "$defs": {
+    "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+    "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "u32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "areaId": { "type": "integer", "minimum": 0, "maximum": 32766 },
+    "areaType": { "enum": ["normal", "capital", "port", "large city", "normal city"] },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioImportId", "scenarioId", "mapImportId", "mapId", "offset", "limit", "overrideFilter"],
+      "properties": {
+        "scenarioImportId": { "$ref": "#/$defs/importId" },
+        "scenarioId": { "$ref": "#/$defs/scenarioId" },
+        "mapImportId": { "$ref": "#/$defs/importId" },
+        "mapId": { "$ref": "#/$defs/u32" },
+        "offset": { "$ref": "#/$defs/u32" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "search": { "type": "string", "maxLength": 200 },
+        "sharedAreaType": { "$ref": "#/$defs/areaType" },
+        "overrideFilter": { "enum": ["all", "overridden", "inherited"] }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areaId", "name", "sharedAreaType", "sharedTax", "sharedIndustry", "scenarioOverride", "effectiveAreaType", "effectiveTax", "effectiveIndustry"],
+      "properties": {
+        "areaId": { "$ref": "#/$defs/areaId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sharedAreaType": { "$ref": "#/$defs/areaType" },
+        "sharedTax": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+        "sharedIndustry": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+        "scenarioOverride": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../scenario-xml/v6/schema.json#/$defs/taxOverride" }
+          ]
+        },
+        "effectiveAreaType": { "$ref": "#/$defs/areaType" },
+        "effectiveTax": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+        "effectiveIndustry": { "type": "integer", "minimum": -9999, "maximum": 9999 }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioImportId", "scenarioId", "mapImportId", "mapId", "mapAreaSha256", "areaCount", "filteredCount", "offset", "limit", "nextOffset", "rows"],
+      "properties": {
+        "scenarioImportId": { "$ref": "#/$defs/importId" },
+        "scenarioId": { "$ref": "#/$defs/scenarioId" },
+        "mapImportId": { "$ref": "#/$defs/importId" },
+        "mapId": { "$ref": "#/$defs/u32" },
+        "mapAreaSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "areaCount": { "type": "integer", "minimum": 1, "maximum": 32767 },
+        "filteredCount": { "type": "integer", "minimum": 0, "maximum": 32767 },
+        "offset": { "$ref": "#/$defs/u32" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "nextOffset": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/u32" }
+          ]
+        },
+        "rows": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": { "type": { "const": "all" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "areaIds"],
+          "properties": {
+            "type": { "const": "areaIds" },
+            "areaIds": { "type": "array", "minItems": 1, "maxItems": 32767, "uniqueItems": true, "items": { "$ref": "#/$defs/areaId" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "areaType"],
+          "properties": {
+            "type": { "const": "sharedAreaType" },
+            "areaType": { "$ref": "#/$defs/areaType" }
+          }
+        }
+      ]
+    },
+    "areaTypeMutation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "keep" } } },
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "inherit" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "value"],
+          "properties": { "action": { "const": "set" }, "value": { "$ref": "#/$defs/areaType" } }
+        }
+      ]
+    },
+    "numberMutation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "keep" } } },
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "inherit" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "value"],
+          "properties": { "action": { "const": "set" }, "value": { "type": "integer", "minimum": -9999, "maximum": 9999 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "percent"],
+          "properties": { "action": { "const": "multiply" }, "percent": { "type": "integer", "minimum": 0, "maximum": 1000 } }
+        }
+      ]
+    },
+    "operation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "replaceFromShared" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "clearOverrides" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "areaType", "tax", "industry"],
+          "properties": {
+            "type": { "const": "patch" },
+            "areaType": { "$ref": "#/$defs/areaTypeMutation" },
+            "tax": { "$ref": "#/$defs/numberMutation" },
+            "industry": { "$ref": "#/$defs/numberMutation" }
+          }
+        }
+      ]
+    },
+    "mapAreaTypeMutation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "keep" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "value"],
+          "properties": { "action": { "const": "set" }, "value": { "$ref": "#/$defs/areaType" } }
+        }
+      ]
+    },
+    "mapNumberMutation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "const": "keep" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "value"],
+          "properties": { "action": { "const": "set" }, "value": { "type": "integer", "minimum": -9999, "maximum": 9999 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "percent"],
+          "properties": { "action": { "const": "multiply" }, "percent": { "type": "integer", "minimum": 0, "maximum": 1000 } }
+        }
+      ]
+    },
+    "mapOperation": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type", "terrain"], "properties": { "type": { "const": "setTerrain" }, "terrain": { "enum": ["land", "sea"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "movementCost"], "properties": { "type": { "const": "setMovementCost" }, "movementCost": { "type": "integer", "minimum": 1, "maximum": 99 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "unitCapacity"], "properties": { "type": { "const": "setUnitCapacity" }, "unitCapacity": { "type": "integer", "minimum": 1, "maximum": 4 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "copyScenarioEffective" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "areaType", "tax", "industry"],
+          "properties": {
+            "type": { "const": "patch" },
+            "areaType": { "$ref": "#/$defs/mapAreaTypeMutation" },
+            "tax": { "$ref": "#/$defs/mapNumberMutation" },
+            "industry": { "$ref": "#/$defs/mapNumberMutation" }
+          }
+        }
+      ]
+    }
+  }
+}

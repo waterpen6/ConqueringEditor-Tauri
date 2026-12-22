@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/medal-rules/v1/schema.json",
+  "title": "Canonical medal rules project v1",
+  "$ref": "#/$defs/project",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "extensionAttributes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^\\S+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 4096,
+        "pattern": "^[^\\u0000-\\u001F\\u007F]*$"
+      }
+    },
+    "rootAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": { "enum": ["initialMedals"] }
+      }
+    },
+    "medalAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": { "enum": ["id"] }
+      }
+    },
+    "infantryLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": ["value", "infantryUpgrade", "infantryAssault", "infantryDefence"]
+        }
+      }
+    },
+    "airForceLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": ["value", "airAttackBonus", "airRangeBonus", "airNoCooldown"]
+        }
+      }
+    },
+    "artilleryLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": ["value", "artilleryUpgrade", "rocketUpgrade", "artilleryDefence"]
+        }
+      }
+    },
+    "armourLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": ["value", "armourUpgrade", "tankUpgrade", "heavyTankUpgrade"]
+        }
+      }
+    },
+    "navyLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "value",
+            "navyLandTransport",
+            "destroyerUpgrade",
+            "cruiserUpgrade",
+            "battleshipUpgrade",
+            "carrierUpgrade"
+          ]
+        }
+      }
+    },
+    "commerceLevelAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": { "enum": ["value", "moneyPercent", "industryPercent"] }
+      }
+    },
+    "rankAttributes": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/extensionAttributes" }],
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "level",
+            "attack",
+            "defence",
+            "turnRecovery",
+            "instantRecovery",
+            "maxHpPercentage",
+            "coolDown"
+          ]
+        }
+      }
+    },
+    "infantryLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "infantryUpgrade", "infantryAssault", "infantryDefence"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "infantryUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "infantryAssault": { "type": "boolean" },
+        "infantryDefence": { "type": "boolean" },
+        "sourceAttributes": { "$ref": "#/$defs/infantryLevelAttributes" }
+      }
+    },
+    "airForceLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "airAttackBonus", "airRangeBonus", "airNoCooldown"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "airAttackBonus": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "airRangeBonus": { "type": "integer", "minimum": 0, "maximum": 2000 },
+        "airNoCooldown": { "type": "boolean" },
+        "sourceAttributes": { "$ref": "#/$defs/airForceLevelAttributes" }
+      }
+    },
+    "artilleryLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "artilleryUpgrade", "rocketUpgrade", "artilleryDefence"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "artilleryUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "rocketUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "artilleryDefence": { "type": "boolean" },
+        "sourceAttributes": { "$ref": "#/$defs/artilleryLevelAttributes" }
+      }
+    },
+    "armourLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "armourUpgrade", "tankUpgrade", "heavyTankUpgrade"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "armourUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "tankUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "heavyTankUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "sourceAttributes": { "$ref": "#/$defs/armourLevelAttributes" }
+      }
+    },
+    "navyLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "navyLandTransport",
+        "destroyerUpgrade",
+        "cruiserUpgrade",
+        "battleshipUpgrade",
+        "carrierUpgrade"
+      ],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "navyLandTransport": { "type": "boolean" },
+        "destroyerUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "cruiserUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "battleshipUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "carrierUpgrade": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "sourceAttributes": { "$ref": "#/$defs/navyLevelAttributes" }
+      }
+    },
+    "commerceLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "moneyPercent", "industryPercent"],
+      "properties": {
+        "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "moneyPercent": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "industryPercent": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "sourceAttributes": { "$ref": "#/$defs/commerceLevelAttributes" }
+      }
+    },
+    "infantryMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "infantry" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/infantryLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/infantryLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/infantryLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "airForceMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "airForce" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/airForceLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/airForceLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/airForceLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "artilleryMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "artillery" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/artilleryLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/artilleryLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/artilleryLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "armourMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "armour" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/armourLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/armourLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/armourLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "navyMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "navy" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/navyLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/navyLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/navyLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "commerceMedal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levels"],
+      "properties": {
+        "id": { "const": "commerce" },
+        "levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commerceLevel" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commerceLevel" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commerceLevel" }], "properties": { "level": { "const": 3 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/medalAttributes" }
+      }
+    },
+    "commanderRank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "attack",
+        "defence",
+        "turnRecovery",
+        "instantRecovery",
+        "maxHpPercentage",
+        "coolDown"
+      ],
+      "properties": {
+        "level": { "type": "integer", "minimum": 0, "maximum": 14 },
+        "attack": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "defence": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "turnRecovery": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "instantRecovery": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "maxHpPercentage": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "coolDown": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "sourceAttributes": { "$ref": "#/$defs/rankAttributes" }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialMedals", "medals", "commanderRanks"],
+      "properties": {
+        "initialMedals": { "type": "integer", "minimum": 0, "maximum": 999999 },
+        "medals": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            { "$ref": "#/$defs/infantryMedal" },
+            { "$ref": "#/$defs/airForceMedal" },
+            { "$ref": "#/$defs/artilleryMedal" },
+            { "$ref": "#/$defs/armourMedal" },
+            { "$ref": "#/$defs/navyMedal" },
+            { "$ref": "#/$defs/commerceMedal" }
+          ],
+          "items": false
+        },
+        "commanderRanks": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "prefixItems": [
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 0 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 1 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 2 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 3 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 4 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 5 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 6 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 7 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 8 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 9 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 10 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 11 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 12 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 13 } }, "required": ["level"] },
+            { "type": "object", "allOf": [{ "$ref": "#/$defs/commanderRank" }], "properties": { "level": { "const": 14 } }, "required": ["level"] }
+          ],
+          "items": false
+        },
+        "sourceAttributes": { "$ref": "#/$defs/rootAttributes" }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "const": "medalrules.xml" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialized", "rules"],
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "file": { "$ref": "#/$defs/file" },
+        "rules": { "$ref": "#/$defs/rules" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "initialized": { "const": true } },
+            "required": ["initialized"]
+          },
+          "then": {
+            "properties": { "file": { "$ref": "#/$defs/file" } },
+            "required": ["file"]
+          },
+          "else": { "properties": { "file": false } }
+        }
+      ]
+    }
+  }
+}

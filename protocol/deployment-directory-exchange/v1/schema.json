@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/deployment-directory-exchange/v1/schema.json",
+  "title": "ConqueringEditor deployment directory exchange manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "state", "targetRoot", "previous", "next"],
+  "properties": {
+    "version": { "const": 1 },
+    "state": {
+      "enum": [
+        "prepared",
+        "targetMoved",
+        "recoveryRequired",
+        "recovering",
+        "committed",
+        "rolledBack",
+        "recovered"
+      ]
+    },
+    "targetRoot": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32767
+    },
+    "previous": { "$ref": "#/$defs/treeContract" },
+    "next": { "$ref": "#/$defs/treeContract" }
+  },
+  "$defs": {
+    "treeContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileCount", "directoryCount", "totalBytes", "sha256"],
+      "properties": {
+        "fileCount": { "type": "integer", "minimum": 0, "maximum": 200000 },
+        "directoryCount": { "type": "integer", "minimum": 1, "maximum": 200001 },
+        "totalBytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

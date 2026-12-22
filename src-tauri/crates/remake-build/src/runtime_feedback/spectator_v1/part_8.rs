@@ -1,0 +1,16 @@
+use super::super::SourcePatch;
+
+pub(super) const PATCHES: &[SourcePatch] = &[
+    SourcePatch { path: "app/src/main/cpp/code/LlmObservation.cpp", before: &[r############"        std::string commander,portrait;ResolveLlmCommanderIdentity(country,commander,portrait);
+        out<<",\"role\":{\"scenario\":"<<J(s->llm.role.background)<<",\"countryBackground\":"<<J(local.background)<<",\"commanderName\":"<<J(commander)<<",\"persona\":"<<J(local.persona.empty()?s->llm.role.persona:local.persona)<<'}';
+        out<<",\"playerObjectives\":{\"country\":"<<J(Gameplay::runtime.player)<<",\"normal\":"<<J(Gameplay::GroupDescription(s->victory))<<",\"great\":"<<J(Gameplay::GroupDescription(s->great))<<'}';
+    }
+    out<<",\"mechanics\":"<<J("目标是让本国及盟友获胜，阻止敌方玩家达成playerObjectives；若本国为玩家盟友则协助其目标。传统征服以消灭敌对阵营为主，剧本事件和玩家组合目标另有约束。defeat:0失去全部陆地,1失去全部部队,2失去首都/普通城市/大城市,3失去非城市关键地块,4旧制失去所有非普通陆地。地区kind:0普通,1首都,2港口,3大城市,4普通城市；building:0无,1城市,2工业,3机场；fort:0无,1要塞,2战壕,3防空,4雷达。兵种targeting:0邻接,1图距离射程,2空袭,3半径交战,4空降；attackClass:0直射,1炮,2火箭,3空军，counterMask按1<<class。单位攻击消耗attackCost行动力，反击、克制、士气、等级、工事和事件修正影响战果，不能仅比较基础攻击。移动按links有向费用，地形与容量限制生效。单位表:[uid,def,hp,maxHp,movement,active,level,morale,cards,dice,eventAttack,eventDefence,restReplenishment,metadata]；传输层将def转换为definitions中的稳定内容标识。招募/建设/补给/科研/空袭均是card；价格可能随地块建筑等级和资源改变，执行时以实际费用为准。production:[rule,city,industry] rule=0旧制,1城市,2工业,3任一,4两者,5任意。旧制步兵需城市3，装甲/炮需工业1，坦克需工业2，火箭/重坦需工业3，精英步兵城市4或工业1。研究科技最多5级；收入和维护按本国实际规则结算。事件脚本独立裁定，不得越权。全部主动行动由你逐条决定，本地只校验和执行，不会替未指定的部队行动。战场摘要及各分页的省略不代表不存在；可查询全部本国地块、叠兵、连接和合法目标，按nextAfter继续，直到-1。指令执行后会再次提供最新战况和执行反馈，由你继续下令或明确end。")
+"############], after: r############"        std::string commander,portrait;ResolveLlmCommanderIdentity(country,commander,portrait);
+        out<<",\"role\":{\"scenario\":"<<J(s->llm.role.background)<<",\"countryBackground\":"<<J(local.background)<<",\"commanderName\":"<<J(commander)<<",\"persona\":"<<J(local.persona.empty()?s->llm.role.persona:local.persona)<<'}';
+        if(IsGameplaySpectator())out<<",\"spectator\":true,\"playerObjectives\":null,\"spectatorObjective\":"<<J("本局没有玩家国家，所有国家均由AI指挥。让本国及盟友消灭其它阵营，直到只剩互为盟友的存活国家；忽略玩家胜利目标和玩家回合期限。");
+        else out<<",\"playerObjectives\":{\"country\":"<<J(Gameplay::runtime.player)<<",\"normal\":"<<J(Gameplay::GroupDescription(s->victory))<<",\"great\":"<<J(Gameplay::GroupDescription(s->great))<<'}';
+    }
+    out<<",\"mechanics\":"<<J("目标是让本国及盟友获胜，阻止敌方玩家达成playerObjectives；若本国为玩家盟友则协助其目标。传统征服以消灭敌对阵营为主，剧本事件和玩家组合目标另有约束。defeat:0失去全部陆地,1失去全部部队,2失去首都/普通城市/大城市,3失去非城市关键地块,4旧制失去所有非普通陆地。地区kind:0普通,1首都,2港口,3大城市,4普通城市；building:0无,1城市,2工业,3机场；fort:0无,1要塞,2战壕,3防空,4雷达。兵种targeting:0邻接,1图距离射程,2空袭,3半径交战,4空降；attackClass:0直射,1炮,2火箭,3空军，counterMask按1<<class。单位攻击消耗attackCost行动力，反击、克制、士气、等级、工事和事件修正影响战果，不能仅比较基础攻击。移动按links有向费用，地形与容量限制生效。单位表:[uid,def,hp,maxHp,movement,active,level,morale,cards,dice,eventAttack,eventDefence,restReplenishment,metadata]；传输层将def转换为definitions中的稳定内容标识。招募/建设/补给/科研/空袭均是card；价格可能随地块建筑等级和资源改变，执行时以实际费用为准。production:[rule,city,industry] rule=0旧制,1城市,2工业,3任一,4两者,5任意。旧制步兵需城市3，装甲/炮需工业1，坦克需工业2，火箭/重坦需工业3，精英步兵城市4或工业1。研究科技最多5级；收入和维护按本国实际规则结算。事件脚本独立裁定，不得越权。全部主动行动由你逐条决定，本地只校验和执行，不会替未指定的部队行动。战场摘要及各分页的省略不代表不存在；可查询全部本国地块、叠兵、连接和合法目标，按nextAfter继续，直到-1。指令执行后会再次提供最新战况和执行反馈，由你继续下令或明确end。")
+"############ },
+];

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/app-build-identity/v1/schema.json",
+  "title": "Canonical Android application build identity v1",
+  "$ref": "#/$defs/project",
+  "$defs": {
+    "packageName": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "pattern": "^(?:[A-Za-z][A-Za-z0-9_]*\\.)+[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "versionCode": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "versionName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001F\\u007F&<>\"'\\\\]+$"
+    },
+    "conflict": {
+      "enum": [
+        "manifest.missing",
+        "manifest.invalid",
+        "gradle.missing",
+        "gradle.invalid",
+        "packageName",
+        "versionCode",
+        "versionName"
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialized",
+        "complete",
+        "synchronized",
+        "packageName",
+        "versionCode",
+        "versionName",
+        "manifestPackageName",
+        "manifestVersionCode",
+        "manifestVersionName",
+        "gradleApplicationId",
+        "gradleVersionCode",
+        "gradleVersionName",
+        "conflicts"
+      ],
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "complete": { "type": "boolean" },
+        "synchronized": { "type": "boolean" },
+        "packageName": { "type": "string", "maxLength": 255 },
+        "versionCode": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "versionName": { "type": "string", "maxLength": 128 },
+        "manifestPackageName": { "type": "string", "maxLength": 255 },
+        "manifestVersionCode": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "manifestVersionName": { "type": "string", "maxLength": 128 },
+        "gradleApplicationId": { "type": "string", "maxLength": 255 },
+        "gradleVersionCode": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "gradleVersionName": { "type": "string", "maxLength": 128 },
+        "coexistApplicationId": { "$ref": "#/$defs/packageName" },
+        "conflicts": {
+          "type": "array",
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/conflict" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "complete": { "const": true } }, "required": ["complete"] },
+          "then": {
+            "properties": {
+              "initialized": { "const": true },
+              "packageName": { "$ref": "#/$defs/packageName" },
+              "versionCode": { "$ref": "#/$defs/versionCode" },
+              "versionName": { "$ref": "#/$defs/versionName" },
+              "manifestPackageName": { "$ref": "#/$defs/packageName" },
+              "manifestVersionCode": { "$ref": "#/$defs/versionCode" },
+              "manifestVersionName": { "$ref": "#/$defs/versionName" },
+              "gradleApplicationId": { "$ref": "#/$defs/packageName" },
+              "gradleVersionCode": { "$ref": "#/$defs/versionCode" },
+              "gradleVersionName": { "$ref": "#/$defs/versionName" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "synchronized": { "const": true } }, "required": ["synchronized"] },
+          "then": {
+            "properties": {
+              "initialized": { "const": true },
+              "complete": { "const": true },
+              "conflicts": { "type": "array", "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "initialized": { "const": false } }, "required": ["initialized"] },
+          "then": {
+            "properties": {
+              "complete": { "const": false },
+              "synchronized": { "const": false }
+            }
+          }
+        }
+      ]
+    },
+    "fileContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "enum": ["src/main/AndroidManifest.xml", "build.gradle"] },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "fileContracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src/main/AndroidManifest.xml", "build.gradle"],
+      "properties": {
+        "src/main/AndroidManifest.xml": { "$ref": "#/$defs/fileContract" },
+        "build.gradle": { "$ref": "#/$defs/fileContract" }
+      }
+    }
+  }
+}

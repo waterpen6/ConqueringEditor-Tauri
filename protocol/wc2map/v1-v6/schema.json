@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/wc2map/v1-v6/schema.json",
+  "title": "WC2 Map Editor project archive metadata v1-v6",
+  "type": "object",
+  "required": ["formatVersion", "maps"],
+  "properties": {
+    "formatVersion": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "id": { "type": "string", "maxLength": 100 },
+    "name": { "type": "string", "maxLength": 200 },
+    "activeMapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+    "createdAt": { "type": "string", "maxLength": 64 },
+    "updatedAt": { "type": "string", "maxLength": 64 },
+    "maps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/map" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "safePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?!.*//).+$"
+    },
+    "finiteNumber": { "type": "number" },
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": { "$ref": "#/$defs/finiteNumber" },
+        "y": { "$ref": "#/$defs/finiteNumber" }
+      },
+      "additionalProperties": true
+    },
+    "rect": {
+      "type": "object",
+      "properties": {
+        "x": { "$ref": "#/$defs/finiteNumber" },
+        "y": { "$ref": "#/$defs/finiteNumber" },
+        "width": { "$ref": "#/$defs/finiteNumber" },
+        "height": { "$ref": "#/$defs/finiteNumber" }
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "required": ["file", "mimeType"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": {
+          "enum": [
+            "image/png",
+            "image/apng",
+            "image/jpeg",
+            "image/webp",
+            "image/gif",
+            "image/bmp",
+            "image/avif"
+          ]
+        },
+        "file": { "$ref": "#/$defs/safePath" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 4096 }
+      },
+      "additionalProperties": true
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer", "minimum": 0, "maximum": 32766 },
+        "name": { "type": "string", "maxLength": 200 },
+        "color": { "type": "string", "maxLength": 32 },
+        "usesGlobalColor": { "type": "boolean" },
+        "terrain": { "enum": ["land", "sea"] },
+        "visualTerrain": { "enum": ["land", "sea"] },
+        "movementCost": { "type": "integer", "minimum": 1, "maximum": 99, "default": 1 },
+        "entryCosts": { "type": "object", "propertyNames": { "pattern": "^[0-9]+$" }, "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 99 } },
+        "unitCapacity": { "type": "integer", "minimum": 1, "maximum": 4, "default": 4 },
+        "type": { "enum": ["normal", "capital", "port", "large city", "normal city"] },
+        "tax": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "industry": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "bounds": { "$ref": "#/$defs/rect" },
+        "anchors": {
+          "type": "object",
+          "properties": {
+            "army": { "$ref": "#/$defs/point" },
+            "construction": { "$ref": "#/$defs/point" },
+            "installation": { "$ref": "#/$defs/point" }
+          },
+          "additionalProperties": true
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "type": "string", "maxLength": 200 }
+        },
+        "effects": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "map": {
+      "type": "object",
+      "required": ["mapId", "width", "height", "areas", "adjacency", "areaIdsFile"],
+      "properties": {
+        "uid": { "type": "string", "maxLength": 100 },
+        "mapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "width": { "type": "integer", "minimum": 8, "maximum": 32000, "multipleOf": 8 },
+        "height": { "type": "integer", "minimum": 8, "maximum": 14000, "multipleOf": 8 },
+        "gridSize": { "const": 8 },
+        "wrapX": { "type": "boolean" },
+        "areaIdsFile": { "$ref": "#/$defs/safePath" },
+        "areas": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32767,
+          "propertyNames": { "pattern": "^(?:0|[1-9][0-9]{0,4})$" },
+          "additionalProperties": { "$ref": "#/$defs/area" }
+        },
+        "adjacency": {
+          "type": "object",
+          "propertyNames": { "pattern": "^(?:0|[1-9][0-9]{0,4})$" },
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0, "maximum": 32766 }
+          }
+        },
+        "blockedEdges": {
+          "type": "array",
+          "maxItems": 200000,
+          "items": { "type": "string" }
+        },
+        "labels": { "type": "array" },
+        "labelGroups": { "type": "array", "maxItems": 256 },
+        "annotations": { "type": "array" },
+        "annotationGroups": { "type": "array", "maxItems": 256 },
+        "annotationAssets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/asset" }
+        },
+        "background": { "$ref": "#/$defs/asset" },
+        "sourceMask": { "$ref": "#/$defs/asset" },
+        "sourceColorGrid": { "$ref": "#/$defs/asset" },
+        "areaTexture": { "$ref": "#/$defs/asset" },
+        "oceanTexture": { "$ref": "#/$defs/asset" },
+        "textureLibrary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/asset" }
+        },
+        "visualLayers": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "type": "object" }
+        },
+        "layers": { "type": "object" },
+        "style": { "type": "object" },
+        "imageImport": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

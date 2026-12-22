@@ -1,0 +1,22 @@
+.workbench-shell {
+  transition:
+    top var(--motion-normal) ease-in-out,
+    right var(--motion-normal) ease-in-out,
+    bottom var(--motion-normal) ease-in-out,
+    left var(--motion-normal) ease-in-out,
+    gap var(--motion-normal) ease-in-out,
+    grid-template-columns var(--motion-normal) ease-in-out;
+}
+
+.top-toolbar,
+.status-dock,
+.resource-rail,
+.module-inspector-layer {
+  transition:
+    transform var(--motion-normal) ease-in-out,
+    opacity var(--motion-fast) ease-in-out;
+}
+
+.shell-region-trigger {
+  transition: opacity var(--motion-fast) ease-in-out;
+}

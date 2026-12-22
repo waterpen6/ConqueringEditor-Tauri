@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/portable-project-checkpoint/v2/schema.json",
+  "title": "Compact portable project checkpoint v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "checkpoint", "versions", "fileReferences"],
+  "properties": {
+    "version": { "const": 2 },
+    "checkpoint": {
+      "type": "object",
+      "required": ["version", "kind", "sessionId", "ownerPid", "projectRoot", "workingCopyRoot", "revision", "updatedAtUnixMs", "resources"],
+      "properties": {
+        "version": { "enum": [1, 2, 3, 4, 5, 6] },
+        "kind": { "const": "project-session-checkpoint" },
+        "resources": { "type": "array", "maxItems": 512 }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "maxProperties": 1536,
+      "additionalProperties": { "$ref": "#/$defs/sha256" }
+    },
+    "fileReferences": {
+      "type": "object",
+      "propertyNames": { "type": "string", "pattern": "^[0-9a-f]{64}/.+$", "maxLength": 4096 },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "bytes", "sha256"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1, "maxLength": 4096 },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

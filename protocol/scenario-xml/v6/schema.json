@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-xml/v6/schema.json",
+  "title": "Canonical Remake Scenario XML Projection v6",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "fileName",
+    "mode",
+    "mapId",
+    "areasEnable",
+    "worldWrap",
+    "ruleInheritance",
+    "maintenance",
+    "taxRules",
+    "dialogues",
+    "countries",
+    "areas"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "fileName": {
+      "type": "string",
+      "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)\\.[Xx][Mm][Ll]$"
+    },
+    "mode": { "enum": ["conquest", "battle"] },
+    "mapId": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/u32Id" },
+    "areasEnable": { "type": ["string", "null"] },
+    "worldWrap": { "type": "boolean" },
+    "ruleInheritance": { "$ref": "#/$defs/ruleInheritance" },
+    "maintenance": { "$ref": "../../scenario-xml/v5/schema.json#/$defs/maintenance" },
+    "taxRules": { "$ref": "#/$defs/taxRules" },
+    "dialogues": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "../../scenario-xml/v3/schema.json#/$defs/dialogue" }
+    },
+    "diplomacy": { "$ref": "../../scenario-xml/v4/schema.json#/$defs/diplomacy" },
+    "countries": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/country" }
+    },
+    "areas": {
+      "type": "object",
+      "maxProperties": 32767,
+      "patternProperties": {
+        "^[0-9]+$": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/area" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "mode": { "const": "conquest" } },
+        "required": ["mode"]
+      },
+      "then": {
+        "properties": { "dialogues": { "type": "array", "maxItems": 0 } }
+      }
+    }
+  ],
+  "$defs": {
+    "ruleInheritance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worldWrap", "maintenanceMoney", "maintenanceIndustry"],
+      "properties": {
+        "worldWrap": { "type": "boolean" },
+        "maintenanceMoney": { "type": "boolean" },
+        "maintenanceIndustry": { "type": "boolean" }
+      }
+    },
+    "taxRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "overrides"],
+      "properties": {
+        "mode": { "enum": ["shared", "independent"] },
+        "overrides": {
+          "type": "object",
+          "maxProperties": 32767,
+          "propertyNames": {
+            "pattern": "^(?:0|[1-9][0-9]{0,4})$"
+          },
+          "additionalProperties": { "$ref": "#/$defs/taxOverride" }
+        }
+      }
+    },
+    "taxOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areaType", "tax", "industry", "sourceAttributes"],
+      "properties": {
+        "areaType": {
+          "oneOf": [
+            { "type": "null" },
+            { "enum": ["normal", "capital", "port", "large city", "normal city"] }
+          ]
+        },
+        "tax": { "type": ["integer", "null"], "minimum": -9999, "maximum": 9999 },
+        "industry": { "type": ["integer", "null"], "minimum": -9999, "maximum": 9999 },
+        "sourceAttributes": {
+          "type": "object",
+          "propertyNames": {
+            "allOf": [
+              { "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$" },
+              { "not": { "enum": ["id", "type", "tax", "industry"] } }
+            ]
+          },
+          "additionalProperties": { "type": "string", "maxLength": 4096 }
+        }
+      }
+    }
+  }
+}

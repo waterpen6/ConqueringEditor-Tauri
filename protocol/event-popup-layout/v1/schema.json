@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/event-popup-layout/v1/schema.json",
+  "title": "Remake event_popup/layout.json v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "width", "height", "background", "image", "title", "body", "effect"],
+  "properties": {
+    "version": { "const": 1 },
+    "width": { "const": 960 },
+    "height": { "const": 640 },
+    "background": {
+      "oneOf": [
+        { "const": "" },
+        {
+          "type": "string",
+          "minLength": 17,
+          "maxLength": 240,
+          "pattern": "^(?!.*\\.\\.)event_popup/(?!layout\\.json$)[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,7}\\.(?:png|jpg|jpeg|webp)$"
+        }
+      ]
+    },
+    "image": { "$ref": "#/$defs/nonTextRegion" },
+    "title": { "$ref": "#/$defs/textRegion" },
+    "body": { "$ref": "#/$defs/textRegion" },
+    "effect": { "$ref": "#/$defs/textRegion" }
+  },
+  "$defs": {
+    "textRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "fontSize"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 920 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "width": { "type": "integer", "minimum": 40, "maximum": 960 },
+        "height": { "type": "integer", "minimum": 40, "maximum": 640 },
+        "fontSize": { "type": "integer", "minimum": 12, "maximum": 64 }
+      }
+    },
+    "nonTextRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 920 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "width": { "type": "integer", "minimum": 40, "maximum": 960 },
+        "height": { "type": "integer", "minimum": 40, "maximum": 640 },
+        "fontSize": { "type": "null" }
+      }
+    }
+  }
+}

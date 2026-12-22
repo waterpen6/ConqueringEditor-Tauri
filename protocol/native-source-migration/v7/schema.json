@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/native-source-migration/v7/schema.json",
+  "title": "ConqueringEditor native source migration report v7",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "sourceKind", "sourceRoot", "sourceFingerprint", "selectedFiles", "generatedFiles", "convertedFiles", "ignoredFileCount", "ignoredFiles"],
+  "properties": {
+    "protocol": { "const": "native-source-migration/v7" },
+    "sourceKind": { "enum": ["archive", "apk", "directory", "loose-file"] },
+    "sourceRoot": { "$ref": "#/$defs/pathText" },
+    "sourceFingerprint": { "$ref": "#/$defs/fingerprint" },
+    "selectedFiles": { "type": "array", "minItems": 1, "maxItems": 50000, "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+    "generatedFiles": { "type": "array", "minItems": 1, "maxItems": 50000, "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+    "convertedFiles": { "type": "array", "maxItems": 50000, "items": { "$ref": "#/$defs/fileMigration" } },
+    "ignoredFileCount": { "type": "integer", "minimum": 0, "maximum": 50000 },
+    "ignoredFiles": { "type": "array", "maxItems": 128, "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } }
+  },
+  "$defs": {
+    "pathText": { "type": "string", "minLength": 1, "maxLength": 32768, "pattern": "^[^\\u0000]+$" },
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fileMigration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourcePath", "targetPath", "operation"],
+      "properties": {
+        "sourcePath": { "$ref": "#/$defs/pathText" },
+        "targetPath": { "$ref": "#/$defs/pathText" },
+        "operation": { "enum": ["canonical-name", "etc1-pkm-to-lossless-webp", "downsample-2x-webp-to-lossless-webp", "downsample-2x-png-to-lossless-webp", "preserve-2x-webp", "preserve-2x-png-to-lossless-webp", "png-to-lossless-webp", "rename-webp", "legacy-tail-row-split", "repack-legacy-atlas-to-zone-webp", "extract-atlas-area-mask-png", "canonical-map-list", "normalize-legacy-adjacency", "normalize-area-economy", "zero-area-economy-fallback", "repair-incompatible-area-records", "rebuild-area-visuals-from-verified-grid", "exclude-stale-area-atlas-declarations"] }
+      }
+    }
+  }
+}

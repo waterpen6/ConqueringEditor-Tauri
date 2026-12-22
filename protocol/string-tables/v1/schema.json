@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/string-tables/v1/schema.json",
+  "title": "Canonical Remake string table project v1",
+  "$ref": "#/$defs/project",
+  "$defs": {
+    "locale": { "enum": ["cn", "en", "ja", "kr", "ru", "tw"] },
+    "device": { "enum": ["desktop", "ipad"] },
+    "fileName": {
+      "enum": [
+        "stringtable_cn.xml",
+        "stringtable_cn_iPad.xml",
+        "stringtable_en.xml",
+        "stringtable_en_iPad.xml",
+        "stringtable_ja.xml",
+        "stringtable_ja_iPad.xml",
+        "stringtable_kr.xml",
+        "stringtable_kr_iPad.xml",
+        "stringtable_ru.xml",
+        "stringtable_ru_iPad.xml",
+        "stringtable_tw.xml",
+        "stringtable_tw_iPad.xml"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9A-F]{64}$"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "value"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^\\u0000]+$"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 65536,
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "documentBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "locale", "device", "byteLength", "sha256", "entries"],
+      "properties": {
+        "fileName": { "$ref": "#/$defs/fileName" },
+        "locale": { "$ref": "#/$defs/locale" },
+        "device": { "$ref": "#/$defs/device" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "entries": {
+          "type": "array",
+          "maxItems": 10000,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/entry" }
+        }
+      }
+    },
+    "document": {
+      "oneOf": [
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_cn.xml" }, "locale": { "const": "cn" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_cn_iPad.xml" }, "locale": { "const": "cn" }, "device": { "const": "ipad" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_en.xml" }, "locale": { "const": "en" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_en_iPad.xml" }, "locale": { "const": "en" }, "device": { "const": "ipad" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_ja.xml" }, "locale": { "const": "ja" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_ja_iPad.xml" }, "locale": { "const": "ja" }, "device": { "const": "ipad" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_kr.xml" }, "locale": { "const": "kr" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_kr_iPad.xml" }, "locale": { "const": "kr" }, "device": { "const": "ipad" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_ru.xml" }, "locale": { "const": "ru" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_ru_iPad.xml" }, "locale": { "const": "ru" }, "device": { "const": "ipad" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_tw.xml" }, "locale": { "const": "tw" }, "device": { "const": "desktop" } } }] },
+        { "allOf": [{ "$ref": "#/$defs/documentBase" }, { "type": "object", "properties": { "fileName": { "const": "stringtable_tw_iPad.xml" }, "locale": { "const": "tw" }, "device": { "const": "ipad" } } }] }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["complete", "documents", "missingFileNames"],
+      "properties": {
+        "complete": { "type": "boolean" },
+        "documents": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/document" }
+        },
+        "missingFileNames": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/fileName" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "complete": { "const": true } }, "required": ["complete"] },
+          "then": {
+            "properties": {
+              "documents": { "type": "array", "minItems": 12, "maxItems": 12 },
+              "missingFileNames": { "type": "array", "maxItems": 0 }
+            }
+          },
+          "else": {
+            "properties": {
+              "documents": { "type": "array", "maxItems": 11 },
+              "missingFileNames": { "type": "array", "minItems": 1 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

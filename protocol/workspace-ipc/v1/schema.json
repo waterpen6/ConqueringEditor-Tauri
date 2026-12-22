@@ -1,0 +1,720 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/workspace-ipc/v1/schema.json",
+  "title": "ConqueringEditor workspace IPC projections v1",
+  "oneOf": [
+    { "$ref": "#/$defs/projectOpenResult" },
+    { "$ref": "#/$defs/projectSessionRestoreResult" },
+    { "$ref": "#/$defs/changeSet" },
+    { "$ref": "#/$defs/deployPlan" },
+    { "$ref": "#/$defs/deployResult" },
+    { "$ref": "../../scenario-tax-table/v1/schema.json#/$defs/page" }
+  ],
+  "$defs": {
+    "revision": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "pathText": { "type": "string", "minLength": 1, "maxLength": 32767 },
+    "stableId": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "projectSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "name", "rootPath", "mode", "activeScenario", "activeMapId", "mapCount", "areaCount", "countryCount", "armyCount", "dirty", "dirtyImportIds", "canUndo", "canRedo"],
+      "properties": {
+        "revision": { "$ref": "#/$defs/revision" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "rootPath": { "$ref": "#/$defs/pathText" },
+        "mode": { "enum": ["conquest", "campaign"] },
+        "activeScenario": { "type": "string", "maxLength": 512 },
+        "activeMapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "mapCount": { "type": "integer", "minimum": 0 },
+        "areaCount": { "type": "integer", "minimum": 0 },
+        "countryCount": { "type": "integer", "minimum": 0 },
+        "armyCount": { "type": "integer", "minimum": 0 },
+        "dirty": { "type": "boolean" },
+        "dirtyImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "pendingDeploymentImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "canUndo": { "type": "boolean" },
+        "canRedo": { "type": "boolean" }
+      }
+    },
+    "scenarioResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "relativePath", "artifactPath", "fileName", "mode"],
+      "properties": {
+        "resourceId": { "$ref": "#/$defs/stableId" },
+        "relativePath": { "$ref": "#/$defs/pathText" },
+        "artifactPath": { "$ref": "#/$defs/pathText" },
+        "fileName": { "$ref": "#/$defs/pathText" },
+        "mode": { "enum": ["conquest", "battle"] }
+      }
+    },
+    "managedResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "importId", "kind", "format", "fileNames", "exportable"],
+      "properties": {
+        "resourceId": { "$ref": "#/$defs/stableId" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "format": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "fileNames": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+        "exportable": { "type": "boolean" },
+        "exportBlockedReason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "exportBlockedReasonKey": { "type": "string", "minLength": 3, "maxLength": 160 }
+      }
+    },
+    "messageParams": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": {
+        "oneOf": [{ "type": "string" }, { "type": "number" }]
+      }
+    },
+    "validationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "level", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "enum": ["info", "warning", "error"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "messageKey": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "messageParams": { "$ref": "#/$defs/messageParams" },
+        "field": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "status", "message"],
+      "properties": {
+        "capability": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "enum": ["supported", "migrated", "preserved", "blocked"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 }
+      }
+    },
+    "recoveryOverview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "items", "checkpointIssues"],
+      "properties": {
+        "revision": { "$ref": "#/$defs/revision" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "checkpointIssues": { "type": "array", "items": { "$ref": "#/$defs/validationIssue" } }
+      }
+    },
+    "projectOpenResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "scenarioResources", "managedResources", "recovery", "deploymentRecovery", "capabilities", "warnings"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/projectSummary" },
+        "scenarioResources": { "type": "array", "items": { "$ref": "#/$defs/scenarioResource" } },
+        "managedResources": { "type": "array", "items": { "$ref": "#/$defs/managedResource" } },
+        "armyDefinitions": { "$ref": "../../army-definitions/v1/schema.json" },
+        "cardDefinitions": { "$ref": "../../card-definitions/v1/schema.json" },
+        "cardUi": { "$ref": "../../card-ui/v1/schema.json#/$defs/project" },
+        "mainHud": { "$ref": "../../main-hud/v1/schema.json" },
+        "mainMenuBackgrounds": { "$ref": "../../main-menu-backgrounds/v1/schema.json" },
+        "mainMenuTitleAtlases": { "$ref": "../../main-menu-title-atlases/v1/schema.json" },
+        "generalPortraits": { "$ref": "../../general-portraits/v1/schema.json" },
+        "commanderDefinitions": { "$ref": "../../commander-definitions/v1/schema.json" },
+        "commanderReferenceIndex": { "$ref": "../../commander-reference-index/v1/schema.json" },
+        "campaignCardAtlases": { "$ref": "../../campaign-card-atlases/v1/schema.json" },
+        "battleEntryAtlases": { "$ref": "../../battle-entry-atlases/v1/schema.json" },
+        "battlePresentation": { "$ref": "../../battle-presentation/v1/schema.json" },
+        "conquestList": { "$ref": "../../conquest-list/v1/schema.json" },
+        "scenarioRuntimeIdentity": { "$ref": "../../scenario-runtime-identity/v1/schema.json" },
+        "battleMusic": { "$ref": "../../battle-music/v2/schema.json" },
+        "mapDisplay": { "$ref": "../../map-display/v1/schema.json" },
+        "mapObjectScale": { "$ref": "../../map-object-scale/v1/schema.json" },
+        "assetLibrary": { "$ref": "../../asset-library/v1/schema.json" },
+        "appIcons": { "$ref": "../../app-icons/v1/schema.json" },
+        "appNames": { "$ref": "../../app-names/v1/schema.json" },
+        "appBuildIdentity": { "$ref": "../../app-build-identity/v1/schema.json" },
+        "medalRules": { "$ref": "../../medal-rules/v1/schema.json" },
+        "stringTables": { "$ref": "../../string-tables/v1/schema.json" },
+        "recovery": { "$ref": "#/$defs/recoveryOverview" },
+        "deploymentRecovery": { "$ref": "../../deployment-recovery/v1/schema.json#/$defs/overview" },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/validationIssue" } }
+      }
+    },
+    "projectSessionRestoreResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "importedArtifacts", "managedResources", "recoveredUndoCount", "recoveredRedoCount"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/projectSummary" },
+        "importedArtifacts": { "type": "array", "items": { "type": "object" } },
+        "managedResources": { "type": "array", "items": { "$ref": "#/$defs/managedResource" } },
+        "armyDefinitions": { "$ref": "../../army-definitions/v1/schema.json" },
+        "cardDefinitions": { "$ref": "../../card-definitions/v1/schema.json" },
+        "cardUi": { "$ref": "../../card-ui/v1/schema.json#/$defs/project" },
+        "mainHud": { "$ref": "../../main-hud/v1/schema.json" },
+        "mainMenuBackgrounds": { "$ref": "../../main-menu-backgrounds/v1/schema.json" },
+        "mainMenuTitleAtlases": { "$ref": "../../main-menu-title-atlases/v1/schema.json" },
+        "generalPortraits": { "$ref": "../../general-portraits/v1/schema.json" },
+        "commanderDefinitions": { "$ref": "../../commander-definitions/v1/schema.json" },
+        "commanderReferenceIndex": { "$ref": "../../commander-reference-index/v1/schema.json" },
+        "campaignCardAtlases": { "$ref": "../../campaign-card-atlases/v1/schema.json" },
+        "battleEntryAtlases": { "$ref": "../../battle-entry-atlases/v1/schema.json" },
+        "battlePresentation": { "$ref": "../../battle-presentation/v1/schema.json" },
+        "conquestList": { "$ref": "../../conquest-list/v1/schema.json" },
+        "scenarioRuntimeIdentity": { "$ref": "../../scenario-runtime-identity/v1/schema.json" },
+        "battleMusic": { "$ref": "../../battle-music/v2/schema.json" },
+        "mapDisplay": { "$ref": "../../map-display/v1/schema.json" },
+        "mapObjectScale": { "$ref": "../../map-object-scale/v1/schema.json" },
+        "assetLibrary": { "$ref": "../../asset-library/v1/schema.json" },
+        "appIcons": { "$ref": "../../app-icons/v1/schema.json" },
+        "appNames": { "$ref": "../../app-names/v1/schema.json" },
+        "appBuildIdentity": { "$ref": "../../app-build-identity/v1/schema.json" },
+        "medalRules": { "$ref": "../../medal-rules/v1/schema.json" },
+        "stringTables": { "$ref": "../../string-tables/v1/schema.json" },
+        "recoveredUndoCount": { "type": "integer", "minimum": 0 },
+        "recoveredRedoCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "dirtyChunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapId", "chunkX", "chunkY"],
+      "properties": {
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "chunkX": { "type": "integer", "minimum": 0 },
+        "chunkY": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "scenarioDialogueUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioId", "dialogues"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dialogues": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "../../scenario-xml/v3/schema.json#/$defs/dialogue" }
+        }
+      }
+    },
+    "scenarioWorldWrapUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioId", "enabled", "eligibility"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "enabled": { "type": "boolean" },
+        "eligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        }
+      }
+    },
+    "scenarioLifecycleUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "importId", "scenarioId", "fileName", "mode", "mapId", "present"],
+      "properties": {
+        "action": { "enum": ["created", "deleted", "restored"] },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileName": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)\\.[Xx][Mm][Ll]$"
+        },
+        "mode": { "enum": ["conquest", "battle"] },
+        "mapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+        "present": { "type": "boolean" },
+        "sourcePath": { "$ref": "#/$defs/pathText" },
+        "workingCopyPath": { "$ref": "#/$defs/pathText" },
+        "resource": { "$ref": "#/$defs/scenarioResource" },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capability" }
+        },
+        "scenario": { "$ref": "../../scenario-xml/v6/schema.json" },
+        "worldWrapEligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        },
+        "areaEnableState": {
+          "$ref": "../../scenario-area-enable/v1/schema.json#/$defs/state"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "action": { "enum": ["created", "restored"] },
+            "present": { "const": true },
+            "sourcePath": true,
+            "workingCopyPath": true,
+            "resource": true,
+            "capabilities": true,
+            "scenario": true,
+            "worldWrapEligibility": true
+          },
+          "required": [
+            "sourcePath",
+            "workingCopyPath",
+            "resource",
+            "capabilities",
+            "scenario",
+            "worldWrapEligibility"
+          ]
+        },
+        {
+          "properties": {
+            "action": { "const": "deleted" },
+            "present": { "const": false },
+            "sourcePath": false,
+            "workingCopyPath": false,
+            "resource": false,
+            "capabilities": false,
+            "scenario": false,
+            "worldWrapEligibility": false,
+            "areaEnableState": false
+          }
+        }
+      ]
+    },
+    "scenarioAreaEnableUpdate": {
+      "$ref": "../../scenario-area-enable/v1/schema.json#/$defs/update"
+    },
+    "scenarioAreaRemoval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioId", "areaId"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "eventTriggerUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioIndex", "eventIndex", "rules"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioIndex": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "eventIndex": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "rules": { "$ref": "../../editor-command/v1/schema.json#/$defs/eventTriggerRules" }
+      }
+    },
+    "scenarioMaintenanceUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioId", "maintenance"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "maintenance": {
+          "$ref": "../../scenario-xml/v5/schema.json#/$defs/maintenance"
+        }
+      }
+    },
+    "scenarioTaxUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "scenarioId", "taxRules"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "taxRules": { "$ref": "../../scenario-xml/v6/schema.json#/$defs/taxRules" }
+      }
+    },
+    "battleMusicUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-battle-music" },
+        "project": { "$ref": "../../battle-music/v2/schema.json" }
+      }
+    },
+    "mapDisplayUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-map-display" },
+        "project": { "$ref": "../../map-display/v1/schema.json" }
+      }
+    },
+    "mapObjectScaleUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-map-object-scale" },
+        "project": { "$ref": "../../map-object-scale/v1/schema.json" }
+      }
+    },
+    "assetLibraryUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-asset-library" },
+        "project": { "$ref": "../../asset-library/v1/schema.json" }
+      }
+    },
+    "appIconUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-app-icons" },
+        "project": { "$ref": "../../app-icons/v1/schema.json" }
+      }
+    },
+    "appNameUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-app-names" },
+        "project": { "$ref": "../../app-names/v1/schema.json" }
+      }
+    },
+    "appBuildIdentityUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-app-build-identity" },
+        "project": { "$ref": "../../app-build-identity/v1/schema.json" }
+      }
+    },
+    "medalRuleUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-medal-rules" },
+        "project": { "$ref": "../../medal-rules/v1/schema.json" }
+      }
+    },
+    "stringTableUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-string-tables" },
+        "project": { "$ref": "../../string-tables/v1/schema.json" }
+      }
+    },
+    "mainMenuTitleAtlasUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-main-menu-title-atlases" },
+        "project": { "$ref": "../../main-menu-title-atlases/v1/schema.json" }
+      }
+    },
+    "generalPortraitUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-general-portraits" },
+        "project": { "$ref": "../../general-portraits/v1/schema.json" }
+      }
+    },
+    "commanderDefinitionUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-commander-definitions" },
+        "project": { "$ref": "../../commander-definitions/v1/schema.json" }
+      }
+    },
+    "campaignCardAtlasUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-campaign-card-atlases" },
+        "project": { "$ref": "../../campaign-card-atlases/v1/schema.json" }
+      }
+    },
+    "battleEntryAtlasUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-battle-entry-atlases" },
+        "project": { "$ref": "../../battle-entry-atlases/v1/schema.json" }
+      }
+    },
+    "battlePresentationUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-battle-presentation" },
+        "project": { "$ref": "../../battle-presentation/v1/schema.json" }
+      }
+    },
+    "conquestListUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "project"],
+      "properties": {
+        "importId": { "const": "project-conquest-list" },
+        "project": { "$ref": "../../conquest-list/v1/schema.json" }
+      }
+    },
+    "mapPresentationUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "mapId", "presentation"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "presentation": { "$ref": "../../map-presentation/v1/schema.json" }
+      }
+    },
+    "mapWrapXUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "mapId", "wrapX"],
+      "properties": {
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "wrapX": { "type": "boolean" }
+      }
+    },
+    "changeSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "dirty", "dirtyImportIds", "canUndo", "canRedo", "affectedEntities", "dirtyChunks", "invalidatedValidationScopes"],
+      "properties": {
+        "revision": { "$ref": "#/$defs/revision" },
+        "dirty": { "type": "boolean" },
+        "dirtyImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "pendingDeploymentImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+        "canUndo": { "type": "boolean" },
+        "canRedo": { "type": "boolean" },
+        "affectedEntities": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "dirtyChunks": { "type": "array", "items": { "$ref": "#/$defs/dirtyChunk" } },
+        "invalidatedValidationScopes": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "managedResources": { "type": "array", "items": { "$ref": "#/$defs/managedResource" } },
+        "scenarioAreaUpdates": { "type": "array", "items": { "type": "object" } },
+        "scenarioAreaRemovals": {
+          "type": "array",
+          "maxItems": 32767,
+          "items": { "$ref": "#/$defs/scenarioAreaRemoval" }
+        },
+        "scenarioAreaEnableUpdates": {
+          "type": "array",
+          "maxItems": 32767,
+          "items": { "$ref": "#/$defs/scenarioAreaEnableUpdate" }
+        },
+        "scenarioCountryUpdates": { "type": "array", "items": { "type": "object" } },
+        "scenarioDialogueUpdates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scenarioDialogueUpdate" }
+        },
+        "scenarioMaintenanceUpdates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scenarioMaintenanceUpdate" }
+        },
+        "scenarioTaxUpdates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scenarioTaxUpdate" }
+        },
+        "scenarioWorldWrapUpdates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scenarioWorldWrapUpdate" }
+        },
+        "scenarioLifecycleUpdates": {
+          "type": "array",
+          "maxItems": 1,
+          "items": { "$ref": "#/$defs/scenarioLifecycleUpdate" }
+        },
+        "scenarioRuntimeIdentityUpdates": {
+          "type": "array",
+          "maxItems": 1,
+          "items": { "$ref": "../../scenario-runtime-identity/v1/schema.json#/$defs/update" }
+        },
+        "mapWrapXUpdates": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/mapWrapXUpdate" }
+        },
+        "mapPresentationUpdates": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/mapPresentationUpdate" }
+        },
+        "countryStructurePlans": { "type": "array", "items": { "type": "object" } },
+        "eventArtifactUpdates": { "type": "array", "items": { "type": "object" } },
+        "eventDocumentUpdates": { "type": "array", "items": { "type": "object" } },
+        "eventTriggerUpdates": { "type": "array", "items": { "$ref": "#/$defs/eventTriggerUpdate" } },
+        "eventAssetUpdates": { "type": "array", "items": { "type": "object" } },
+        "eventPopupLayoutUpdates": { "type": "array", "items": { "type": "object" } },
+        "armyDefinitionUpdates": { "type": "array", "items": { "type": "object" } },
+        "cardDefinitionUpdates": { "type": "array", "items": { "type": "object" } },
+        "cardUiUpdates": { "type": "array", "items": { "type": "object" } },
+        "mainHudUpdates": { "type": "array", "items": { "type": "object" } },
+        "mainMenuBackgroundUpdates": { "type": "array", "items": { "type": "object" } },
+        "mainMenuTitleAtlasUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/mainMenuTitleAtlasUpdate" } },
+        "generalPortraitUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/generalPortraitUpdate" } },
+        "commanderDefinitionUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/commanderDefinitionUpdate" } },
+        "commanderReferenceIndexUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "../../commander-reference-index/v1/schema.json#/$defs/update" } },
+        "campaignCardAtlasUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/campaignCardAtlasUpdate" } },
+        "battleEntryAtlasUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/battleEntryAtlasUpdate" } },
+        "battlePresentationUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/battlePresentationUpdate" } },
+        "conquestListUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/conquestListUpdate" } },
+        "battleMusicUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/battleMusicUpdate" } },
+        "mapDisplayUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/mapDisplayUpdate" } },
+        "mapObjectScaleUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/mapObjectScaleUpdate" } },
+        "assetLibraryUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/assetLibraryUpdate" } },
+        "appIconUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/appIconUpdate" } },
+        "appNameUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/appNameUpdate" } },
+        "appBuildIdentityUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/appBuildIdentityUpdate" } },
+        "medalRuleUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/medalRuleUpdate" } },
+        "stringTableUpdates": { "type": "array", "maxItems": 1, "items": { "$ref": "#/$defs/stringTableUpdate" } }
+      }
+    },
+    "targetScope": { "enum": ["assets", "main", "app"] },
+    "deployPlan": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["planId", "importId", "revision", "sourceMapId", "targetSlot", "gridSize", "targetScope", "blocked", "reasons", "managedFiles", "plannedRemovals"],
+          "properties": {
+            "planId": { "$ref": "#/$defs/stableId" },
+            "importId": { "$ref": "#/$defs/stableId" },
+            "revision": { "$ref": "#/$defs/revision" },
+            "sourceMapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+            "targetSlot": { "type": "integer", "minimum": 1, "maximum": 39999 },
+            "gridSize": { "enum": [4, 8] },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "blocked": { "type": "boolean" },
+            "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "managedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "plannedRemovals": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "planId", "revision", "targetScope", "blocked", "reasons", "managedResourceIds", "managedFiles", "plannedRemovals"],
+          "properties": {
+            "kind": { "const": "project-resources" },
+            "planId": { "$ref": "#/$defs/stableId" },
+            "revision": { "$ref": "#/$defs/revision" },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "blocked": { "type": "boolean" },
+            "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "managedResourceIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "managedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "plannedRemovals": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "planId", "revision", "targetScope", "blocked", "reasons", "scenarioImportIds", "scenarioTombstoneImportIds", "eventImportIds", "managedResourceIds", "managedFiles", "plannedRemovals"],
+          "properties": {
+            "kind": { "const": "scenario-resources" },
+            "planId": { "$ref": "#/$defs/stableId" },
+            "revision": { "$ref": "#/$defs/revision" },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "blocked": { "type": "boolean" },
+            "reasons": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "scenarioImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "scenarioTombstoneImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "eventImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "managedResourceIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "scenarioTargets": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["importId", "scenarioPath", "areasEnablePath"],
+                "properties": {
+                  "importId": { "$ref": "#/$defs/stableId" },
+                  "scenarioPath": { "$ref": "#/$defs/pathText" },
+                  "areasEnablePath": { "$ref": "#/$defs/pathText" }
+                }
+              }
+            },
+            "eventTargets": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["importId", "documentPath"],
+                "properties": {
+                  "importId": { "$ref": "#/$defs/stableId" },
+                  "documentPath": { "$ref": "#/$defs/pathText" }
+                }
+              }
+            },
+            "managedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "plannedRemovals": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } }
+          }
+        }
+      ]
+    },
+    "deployResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["planId", "sourceMapId", "targetSlot", "targetScope", "appliedFiles", "removedFiles", "backupPath"],
+          "properties": {
+            "planId": { "$ref": "#/$defs/stableId" },
+            "sourceMapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+            "targetSlot": { "type": "integer", "minimum": 1, "maximum": 39999 },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "appliedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "removedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "backupPath": { "$ref": "#/$defs/pathText" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "planId", "targetScope", "appliedResourceIds", "appliedFiles", "removedFiles", "backupPath"],
+          "properties": {
+            "kind": { "const": "project-resources" },
+            "planId": { "$ref": "#/$defs/stableId" },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "appliedResourceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "appliedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "removedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "backupPath": { "$ref": "#/$defs/pathText" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "planId", "targetScope", "deployedScenarioImportIds", "deployedScenarioTombstoneImportIds", "deployedEventImportIds", "appliedResourceIds", "appliedFiles", "removedFiles", "backupPath"],
+          "properties": {
+            "kind": { "const": "scenario-resources" },
+            "planId": { "$ref": "#/$defs/stableId" },
+            "targetScope": { "$ref": "#/$defs/targetScope" },
+            "deployedScenarioImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "deployedScenarioTombstoneImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "deployedEventImportIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "appliedResourceIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/stableId" } },
+            "appliedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "removedFiles": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pathText" } },
+            "backupPath": { "$ref": "#/$defs/pathText" }
+          }
+        }
+      ]
+    }
+  }
+}

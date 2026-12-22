@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/army-definitions/v1/schema.json",
+  "title": "Canonical army definition projection v1",
+  "$ref": "#/$defs/catalog",
+  "$defs": {
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^<>&\\u0000-\\u001F\\u007F]+$"
+    },
+    "xmlAttributeName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_:][A-Za-z0-9_.:-]*$"
+    },
+    "attributeValue": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000\\uFFFE\\uFFFF]*$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "armyType"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "armyType": { "$ref": "#/$defs/key" }
+      }
+    },
+    "definitionAttributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "allOf": [
+          { "$ref": "#/$defs/xmlAttributeName" },
+          { "not": { "enum": ["type", "strength", "movement", "minatk", "maxatk"] } }
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/attributeValue" }
+    },
+    "matchupAttributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "allOf": [
+          { "$ref": "#/$defs/xmlAttributeName" },
+          { "not": { "enum": ["target", "attackbonus", "damagereduction"] } }
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/attributeValue" }
+    },
+    "numericLexeme": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+    },
+    "matchup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "attackBonus", "damageReduction", "attributes"],
+      "properties": {
+        "target": { "$ref": "#/$defs/key" },
+        "attackBonus": { "$ref": "#/$defs/numericLexeme" },
+        "damageReduction": { "$ref": "#/$defs/numericLexeme" },
+        "attributes": { "$ref": "#/$defs/matchupAttributes" }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "armyType",
+        "strength",
+        "movement",
+        "minAttack",
+        "maxAttack",
+        "attributes",
+        "matchups",
+        "extensionsPresent"
+      ],
+      "properties": {
+        "armyType": { "$ref": "#/$defs/key" },
+        "strength": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "movement": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "minAttack": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "maxAttack": { "type": "integer", "minimum": 0, "maximum": 9999 },
+        "attributes": { "$ref": "#/$defs/definitionAttributes" },
+        "matchups": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/matchup" }
+        },
+        "extensionsPresent": { "type": "boolean" }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "definition"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "definition": { "$ref": "#/$defs/definition" }
+      }
+    },
+    "groupAttributes": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "allOf": [
+          { "$ref": "#/$defs/xmlAttributeName" },
+          { "not": { "const": "name" } }
+        ]
+      },
+      "additionalProperties": { "$ref": "#/$defs/attributeValue" }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "attributes", "definitions", "extensionsPresent"],
+      "properties": {
+        "countryId": { "$ref": "#/$defs/key" },
+        "attributes": { "$ref": "#/$defs/groupAttributes" },
+        "definitions": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": { "$ref": "#/$defs/definition" }
+        },
+        "extensionsPresent": { "type": "boolean" }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "groups"],
+      "properties": {
+        "fileName": { "const": "armydef.xml" },
+        "removedCountryIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 128 } },
+        "runtimeProfile": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
+        "combatRules": {
+          "type": "object", "additionalProperties": false,
+          "required": ["landAttackNavyReceivedBonusPercent", "navyAgainstLandBonusPercent"],
+          "properties": {
+            "landAttackNavyReceivedBonusPercent": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "navyAgainstLandBonusPercent": { "type": "integer", "minimum": 0, "maximum": 1000 }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": { "$ref": "#/$defs/group" }
+        }
+      }
+    }
+  }
+}

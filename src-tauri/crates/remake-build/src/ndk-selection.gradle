@@ -1,0 +1,115 @@
+def conquestNdkDownloadAttempts = new HashSet<String>()
+def conquestResolveNdk = { project ->
+    def requested = project.android.ndkVersion?.toString()?.trim()
+    def selected = new File(__CONQUERING_SELECTED_NDK__)
+    def candidates = new LinkedHashSet<File>()
+    candidates.add(selected)
+    def sdkPath = System.getenv('ANDROID_SDK_ROOT') ?: System.getenv('ANDROID_HOME')
+    if (sdkPath) {
+        def sdk = new File(sdkPath)
+        def installed = new File(sdk, 'ndk')
+        if (requested && (requested ==~ /[0-9A-Za-z._-]+/)) {
+            candidates.add(new File(installed, requested))
+        }
+        candidates.add(new File(sdk, 'ndk-bundle'))
+        (installed.listFiles() ?: []).findAll { it.isDirectory() }.sort { it.name }.each { candidates.add(it) }
+    }
+    
+    (selected.parentFile?.listFiles() ?: []).findAll {
+        it.isDirectory() && new File(it, 'source.properties').isFile()
+    }.sort { it.name }.each { candidates.add(it) }
+    def inspected = []
+    def matching = null
+    for (candidate in candidates) {
+        def metadata = new File(candidate, 'source.properties')
+        def toolchain = new File(candidate, 'build/cmake/android.toolchain.cmake')
+        if (!candidate.isDirectory() || !metadata.isFile() || !toolchain.isFile()
+            || metadata.length() > 65536 || (candidate != selected && java.nio.file.Files.isSymbolicLink(candidate.toPath()))) {
+            continue
+        }
+        def properties = new Properties()
+        try {
+            metadata.withInputStream { properties.load(it) }
+        } catch (IOException | IllegalArgumentException error) {
+            inspected.add(candidate.absolutePath + ': ' + error.message)
+            continue
+        }
+        def revision = properties.getProperty('Pkg.Revision')?.trim()
+        inspected.add(candidate.absolutePath + ': ' + (revision ?: 'unknown'))
+        if (revision && (!requested || revision == requested)) {
+            matching = candidate.absolutePath
+            break
+        }
+    }
+    if (!matching && __CONQUERING_ALLOW_NDK_DOWNLOAD__ && sdkPath && requested
+        && (requested ==~ /[0-9]+(\.[0-9]+){1,3}/) && conquestNdkDownloadAttempts.add(requested)) {
+        def sdk = new File(sdkPath)
+        def managers = [new File(sdk, 'cmdline-tools/latest'), new File(sdk, 'tools')]
+        managers.addAll((new File(sdk, 'cmdline-tools').listFiles() ?: []).findAll { it.isDirectory() }.sort { it.name })
+        def manager = managers.find { new File(it, 'lib/sdkmanager-classpath.jar').isFile() }
+        if (manager) {
+            def windows = System.getProperty('os.name').toLowerCase().contains('windows')
+            def javaHome = System.getenv('JAVA_HOME')
+            def javaExecutable = javaHome ? new File(javaHome, windows ? 'bin/java.exe' : 'bin/java').absolutePath : 'java'
+            
+            
+            def command = [javaExecutable, '-cp', new File(manager, 'lib/sdkmanager-classpath.jar').absolutePath,
+                'com.android.sdklib.tool.sdkmanager.SdkManagerCli', '--sdk_root=' + sdk.absolutePath, 'ndk;' + requested]
+            def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+            process.outputStream.close()
+            def output = new StringBuffer()
+            def reader = Thread.startDaemon('conquest-sdk-manager-output') {
+                try {
+                    process.inputStream.withReader('UTF-8') { stream ->
+                        char[] buffer = new char[2048]
+                        int count
+                        while ((count = stream.read(buffer)) != -1) {
+                            synchronized (output) {
+                                output.append(buffer, 0, count)
+                                if (output.length() > 4000) output.delete(0, output.length() - 4000)
+                            }
+                        }
+                    }
+                } catch (IOException error) {
+                    synchronized (output) {
+                        output.append(' SDK Manager 输出读取失败: ' + error.message)
+                        if (output.length() > 4000) output.delete(0, output.length() - 4000)
+                    }
+                }
+            }
+            def downloadSucceeded = false
+            try {
+                if (!process.waitFor(600, java.util.concurrent.TimeUnit.SECONDS)) {
+                    inspected.add('SDK Manager 下载超时')
+                } else {
+                    downloadSucceeded = process.exitValue() == 0
+                    reader.join(1000)
+                    inspected.add('SDK Manager exit=' + process.exitValue() + ': ' + output.toString())
+                }
+            } finally {
+                if (process.isAlive()) {
+                    process.destroyForcibly()
+                    process.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)
+                }
+                process.inputStream.close()
+                reader.join(1000)
+            }
+            def installed = new File(sdk, 'ndk/' + requested)
+            def metadata = new File(installed, 'source.properties')
+            if (downloadSucceeded && metadata.isFile() && metadata.length() <= 65536
+                && new File(installed, 'build/cmake/android.toolchain.cmake').isFile()
+                && !java.nio.file.Files.isSymbolicLink(installed.toPath())) {
+                def properties = new Properties()
+                metadata.withInputStream { properties.load(it) }
+                if (properties.getProperty('Pkg.Revision')?.trim() == requested) matching = installed.absolutePath
+            }
+        } else {
+            inspected.add('环境内缺少 SDK Manager，无法自动下载所需 NDK')
+        }
+    }
+    if (!matching) {
+        throw new org.gradle.api.GradleException('NDK_LOCAL_VERSION_MISSING: 工程要求 NDK '
+            + (requested ?: '有效本地版本') + '，本地工具链不匹配。' + inspected.join('; '))
+    }
+    matching
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/asset-library/v1/schema.json",
+  "title": "Canonical asset library project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "groups", "items", "totalBytes"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "groups": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/group" } },
+    "items": { "type": "array", "maxItems": 2048, "items": { "$ref": "#/$defs/item" } },
+    "totalBytes": { "type": "integer", "minimum": 0, "maximum": 2147483648 }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^/\\\\\\u0000-\\u001F\\u007F]+$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 37,
+      "maxLength": 256,
+      "pattern": "^conquering_editor_library/files/[A-Za-z0-9_-]+\\.(?:png|jpe?g|webp|mp3|wav)$"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "order"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "order": { "type": "integer", "minimum": 1, "maximum": 128 }
+      }
+    },
+    "trim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceAssetId",
+        "requestedStartMs",
+        "requestedEndMs",
+        "actualStartMicros",
+        "actualEndMicros"
+      ],
+      "properties": {
+        "sourceAssetId": { "$ref": "#/$defs/id" },
+        "requestedStartMs": { "type": "integer", "minimum": 0 },
+        "requestedEndMs": { "type": "integer", "minimum": 1 },
+        "actualStartMicros": { "type": "integer", "minimum": 0 },
+        "actualEndMicros": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "groupId", "kind", "path", "mimeType", "byteLength", "sha256"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "groupId": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] },
+        "kind": { "enum": ["image", "sound", "music"] },
+        "path": { "$ref": "#/$defs/path" },
+        "mimeType": {
+          "enum": ["image/png", "image/jpeg", "image/webp", "audio/mpeg", "audio/wav"]
+        },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 32768 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 32768 },
+        "durationMs": { "type": "integer", "minimum": 1 },
+        "frameCount": { "type": "integer", "minimum": 1 },
+        "trim": { "$ref": "#/$defs/trim" }
+      }
+    },
+    "sourcePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "mutation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "sourcePaths", "kind", "groupId"],
+          "properties": {
+            "type": { "const": "importFiles" },
+            "sourcePaths": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/sourcePath" }
+            },
+            "kind": { "enum": ["image", "sound", "music"] },
+            "groupId": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "assetId", "name"],
+          "properties": {
+            "type": { "const": "renameAsset" },
+            "assetId": { "$ref": "#/$defs/id" },
+            "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "assetId", "groupId"],
+          "properties": {
+            "type": { "const": "moveAsset" },
+            "assetId": { "$ref": "#/$defs/id" },
+            "groupId": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "assetId", "startMs", "endMs", "name"],
+          "properties": {
+            "type": { "const": "trimMusic" },
+            "assetId": { "$ref": "#/$defs/id" },
+            "startMs": { "type": "integer", "minimum": 0 },
+            "endMs": { "type": "integer", "minimum": 1 },
+            "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "assetIds"],
+          "properties": {
+            "type": { "const": "removeAssets" },
+            "assetIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2048,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "name"],
+          "properties": {
+            "type": { "const": "createGroup" },
+            "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "groupId", "name"],
+          "properties": {
+            "type": { "const": "renameGroup" },
+            "groupId": { "$ref": "#/$defs/id" },
+            "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "groupId", "moveAssetsTo"],
+          "properties": {
+            "type": { "const": "removeGroup" },
+            "groupId": { "$ref": "#/$defs/id" },
+            "moveAssetsTo": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "sourcePath"],
+          "properties": {
+            "type": { "const": "mergeDirectory" },
+            "sourcePath": { "$ref": "#/$defs/sourcePath" }
+          }
+        }
+      ]
+    }
+  }
+}
+

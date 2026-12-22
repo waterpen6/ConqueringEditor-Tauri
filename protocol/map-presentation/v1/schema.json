@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/map-presentation/v1/schema.json",
+  "title": "ConqueringEditor Canonical Map Presentation v1",
+  "$ref": "#/$defs/presentation",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "finiteNumber": {
+      "type": "number"
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "$ref": "#/$defs/finiteNumber" },
+        "y": { "$ref": "#/$defs/finiteNumber" }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "$ref": "#/$defs/finiteNumber" },
+        "y": { "$ref": "#/$defs/finiteNumber" },
+        "width": { "$ref": "#/$defs/finiteNumber" },
+        "height": { "$ref": "#/$defs/finiteNumber" }
+      }
+    },
+    "assetReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "mimeType", "file"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "mimeType": {
+          "enum": [
+            "image/png",
+            "image/apng",
+            "image/jpeg",
+            "image/webp",
+            "image/gif",
+            "image/bmp",
+            "image/avif"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "optionalAssetReference": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/assetReference" }
+      ]
+    },
+    "objectGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" }
+      }
+    },
+    "layerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "terrain", "borders", "annotations", "labels"],
+      "properties": {
+        "background": { "type": "boolean" },
+        "terrain": { "type": "boolean" },
+        "borders": { "type": "boolean" },
+        "annotations": { "type": "boolean" },
+        "labels": { "type": "boolean" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oceanColor",
+        "landColor",
+        "borderColor",
+        "borderWidth",
+        "borderLineStyle",
+        "internalDashLength",
+        "internalDashGap",
+        "seaBorderColor",
+        "seaBorderWidth",
+        "seaBorderLineStyle",
+        "seaInternalDashLength",
+        "seaInternalDashGap",
+        "coastColor",
+        "coastWidth",
+        "coastLineStyle",
+        "coastGlowEnabled",
+        "coastGlowColor",
+        "coastGlowWidth",
+        "coastGlowOpacity",
+        "coastShadowEnabled",
+        "coastShadowColor",
+        "coastShadowWidth",
+        "coastShadowOpacity",
+        "landTextureOpacity",
+        "landTextureScale",
+        "landTextureTint",
+        "landTextureTintStrength",
+        "oceanTextureOpacity",
+        "oceanTextureScale",
+        "oceanTextureTint",
+        "oceanTextureTintStrength",
+        "selectedColor",
+        "blockedColor",
+        "labelColor",
+        "labelStrokeColor",
+        "objectBoundaryPlacement"
+      ],
+      "properties": {
+        "oceanColor": { "$ref": "#/$defs/color" },
+        "landColor": { "$ref": "#/$defs/color" },
+        "borderColor": { "$ref": "#/$defs/color" },
+        "borderWidth": { "type": "number", "minimum": 0.1, "maximum": 20 },
+        "borderLineStyle": { "enum": ["solid", "dashed"] },
+        "internalDashLength": { "type": "number", "minimum": 1, "maximum": 40 },
+        "internalDashGap": { "type": "number", "minimum": 1, "maximum": 40 },
+        "seaBorderColor": { "$ref": "#/$defs/color" },
+        "seaBorderWidth": { "type": "number", "minimum": 0.1, "maximum": 20 },
+        "seaBorderLineStyle": { "enum": ["solid", "dashed"] },
+        "seaInternalDashLength": { "type": "number", "minimum": 1, "maximum": 40 },
+        "seaInternalDashGap": { "type": "number", "minimum": 1, "maximum": 40 },
+        "coastColor": { "$ref": "#/$defs/color" },
+        "coastWidth": { "type": "number", "minimum": 0.1, "maximum": 40 },
+        "coastLineStyle": { "enum": ["solid", "dashed"] },
+        "coastGlowEnabled": { "type": "boolean" },
+        "coastGlowColor": { "$ref": "#/$defs/color" },
+        "coastGlowWidth": { "type": "number", "minimum": 0, "maximum": 80 },
+        "coastGlowOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "coastShadowEnabled": { "type": "boolean" },
+        "coastShadowColor": { "$ref": "#/$defs/color" },
+        "coastShadowWidth": { "type": "number", "minimum": 0, "maximum": 80 },
+        "coastShadowOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "landTextureOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "landTextureScale": { "type": "number", "minimum": 0.1, "maximum": 4 },
+        "landTextureTint": { "$ref": "#/$defs/color" },
+        "landTextureTintStrength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "oceanTextureOpacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "oceanTextureScale": { "type": "number", "minimum": 0.1, "maximum": 4 },
+        "oceanTextureTint": { "$ref": "#/$defs/color" },
+        "oceanTextureTintStrength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "selectedColor": { "$ref": "#/$defs/color" },
+        "blockedColor": { "$ref": "#/$defs/color" },
+        "labelColor": { "$ref": "#/$defs/color" },
+        "labelStrokeColor": { "$ref": "#/$defs/color" },
+        "objectBoundaryPlacement": { "enum": ["above", "below"] }
+      }
+    },
+    "vectorBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "areaA", "areaB", "points", "bounds", "closed"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "areaA": { "type": "integer", "minimum": -1, "maximum": 32766 },
+        "areaB": { "type": "integer", "minimum": -1, "maximum": 32766 },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 250000,
+          "items": { "$ref": "#/$defs/point" }
+        },
+        "bounds": { "$ref": "#/$defs/rect" },
+        "closed": { "type": "boolean" }
+      }
+    },
+    "vectorAreaShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areaId", "loops"],
+      "properties": {
+        "areaId": { "type": "integer", "minimum": 0, "maximum": 32766 },
+        "loops": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 250000,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 250000,
+            "items": { "$ref": "#/$defs/point" }
+          }
+        }
+      }
+    },
+    "lineworkStroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "points", "bounds", "closed"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "points": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 20000,
+          "items": { "$ref": "#/$defs/point" }
+        },
+        "bounds": { "$ref": "#/$defs/rect" },
+        "closed": { "type": "boolean" }
+      }
+    },
+    "mapLayerContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "vectorBoundaries", "vectorAreaShapes"],
+      "properties": {
+        "kind": { "const": "map" },
+        "vectorBoundaries": {
+          "type": "array",
+          "maxItems": 200000,
+          "items": { "$ref": "#/$defs/vectorBoundary" }
+        },
+        "vectorAreaShapes": {
+          "type": "array",
+          "maxItems": 32767,
+          "items": { "$ref": "#/$defs/vectorAreaShape" }
+        }
+      }
+    },
+    "imageLayerContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "asset"],
+      "properties": {
+        "kind": { "const": "image" },
+        "asset": { "$ref": "#/$defs/assetReference" }
+      }
+    },
+    "lineworkLayerContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "strokes"],
+      "properties": {
+        "kind": { "const": "linework" },
+        "strokes": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": { "$ref": "#/$defs/lineworkStroke" }
+        }
+      }
+    },
+    "visualLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "visible", "opacity", "content"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "visible": { "type": "boolean" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "content": {
+          "oneOf": [
+            { "$ref": "#/$defs/mapLayerContent" },
+            { "$ref": "#/$defs/imageLayerContent" },
+            { "$ref": "#/$defs/lineworkLayerContent" }
+          ]
+        }
+      }
+    },
+    "imageImport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "clusterCount",
+        "minComponentCells",
+        "colorTolerance",
+        "transparentThreshold",
+        "targetAreaCount",
+        "landAreaCountRatio",
+        "areaLimitMergePriority",
+        "subdivideAreas",
+        "reuseExistingAreas"
+      ],
+      "properties": {
+        "mode": { "enum": ["smart", "mask"] },
+        "clusterCount": { "type": "integer", "minimum": 2, "maximum": 64 },
+        "minComponentCells": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "colorTolerance": { "type": "number", "minimum": 0, "maximum": 100 },
+        "transparentThreshold": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "targetAreaCount": { "type": ["integer", "null"], "minimum": 1, "maximum": 32767 },
+        "landAreaCountRatio": { "type": ["number", "null"], "minimum": 1, "maximum": 99 },
+        "areaLimitMergePriority": { "enum": ["land", "sea", null] },
+        "subdivideAreas": { "type": "boolean" },
+        "reuseExistingAreas": { "type": "boolean" }
+      }
+    },
+    "textureLibraryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "enabled", "asset"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["land", "sea"] },
+        "enabled": { "type": "boolean" },
+        "asset": { "$ref": "#/$defs/assetReference" }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "labelGroups",
+        "annotationGroups",
+        "layers",
+        "style",
+        "visualLayers",
+        "background",
+        "sourceMask",
+        "sourceColorGrid",
+        "imageImport",
+        "areaTexture",
+        "oceanTexture",
+        "textureLibrary"
+      ],
+      "properties": {
+        "labelGroups": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/objectGroup" }
+        },
+        "annotationGroups": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/objectGroup" }
+        },
+        "layers": { "$ref": "#/$defs/layerState" },
+        "style": { "$ref": "#/$defs/style" },
+        "visualLayers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/visualLayer" }
+        },
+        "background": { "$ref": "#/$defs/optionalAssetReference" },
+        "sourceMask": { "$ref": "#/$defs/optionalAssetReference" },
+        "sourceColorGrid": { "$ref": "#/$defs/optionalAssetReference" },
+        "imageImport": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/imageImport" }
+          ]
+        },
+        "areaTexture": { "$ref": "#/$defs/optionalAssetReference" },
+        "oceanTexture": { "$ref": "#/$defs/optionalAssetReference" },
+        "textureLibrary": {
+          "type": "array",
+          "maxItems": 512,
+          "items": { "$ref": "#/$defs/textureLibraryEntry" }
+        }
+      }
+    }
+  }
+}

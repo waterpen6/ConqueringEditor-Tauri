@@ -1,0 +1,2188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/editor-command/v1/schema.json",
+  "title": "ConqueringEditor EditorCommand v1",
+  "oneOf": [
+    { "$ref": "#/$defs/saveCheckpoint" },
+    { "$ref": "#/$defs/saveImportCheckpoint" },
+    { "$ref": "#/$defs/saveCampaignCardCompositionCheckpoint" },
+    { "$ref": "#/$defs/updateArea" },
+    { "$ref": "#/$defs/setAreaEdgeBlocked" },
+    { "$ref": "#/$defs/setAreaPassage" },
+    { "$ref": "#/$defs/setAreaPhysicalEdge" },
+    { "$ref": "#/$defs/reassignAreaCells" },
+    { "$ref": "#/$defs/setMapWrapX" },
+    { "$ref": "#/$defs/replaceMapPresentation" },
+    { "$ref": "#/$defs/replaceMapPresentationAsset" },
+    { "$ref": "#/$defs/replaceMapDisplay" },
+    { "$ref": "#/$defs/replaceMapObjectScale" },
+    { "$ref": "#/$defs/mutateAssetLibrary" },
+    { "$ref": "#/$defs/createScenario" },
+    { "$ref": "#/$defs/createBattleScenario" },
+    { "$ref": "#/$defs/deleteScenario" },
+    { "$ref": "#/$defs/resetScenarioToImportedSnapshot" },
+    { "$ref": "#/$defs/replaceScenarioAreaObjects" },
+    { "$ref": "#/$defs/setScenarioAreaCountry" },
+    { "$ref": "#/$defs/setScenarioAreaEnabled" },
+    { "$ref": "#/$defs/paintScenarioAreas" },
+    { "$ref": "#/$defs/replaceScenarioDialogues" },
+    { "$ref": "#/$defs/replaceScenarioDialoguesAndLocalizations" },
+    { "$ref": "#/$defs/replaceScenarioDiplomacy" },
+    { "$ref": "#/$defs/setScenarioMaintenance" },
+    { "$ref": "#/$defs/setScenarioTaxRules" },
+    { "$ref": "#/$defs/applyScenarioTaxBatch" },
+    { "$ref": "#/$defs/applyMapEconomyBatch" },
+    { "$ref": "#/$defs/setScenarioWorldWrap" },
+    { "$ref": "#/$defs/planScenarioCountryStructure" },
+    { "$ref": "#/$defs/applyScenarioCountryStructure" },
+    { "$ref": "#/$defs/putScenarioCountry" },
+    { "$ref": "#/$defs/setScenarioCountriesAlliance" },
+    { "$ref": "#/$defs/removeScenarioCountry" },
+    { "$ref": "#/$defs/putArmyDefinition" },
+    { "$ref": "#/$defs/setArmyCombatRules" },
+    { "$ref": "#/$defs/cloneArmyDefinition" },
+    { "$ref": "#/$defs/removeArmyDefinition" },
+    { "$ref": "#/$defs/removeArmyCountry" },
+    { "$ref": "#/$defs/setArmyDefinitionCountries" },
+    { "$ref": "#/$defs/putCardDefinition" },
+    { "$ref": "#/$defs/cloneCardDefinition" },
+    { "$ref": "#/$defs/removeCardDefinition" },
+    { "$ref": "#/$defs/setCardDefinitionCountries" },
+    { "$ref": "#/$defs/reorderCardDefinitions" },
+    { "$ref": "#/$defs/putCardVisual" },
+    { "$ref": "#/$defs/replaceCardUiLayout" },
+    { "$ref": "#/$defs/putCardUiAsset" },
+    { "$ref": "#/$defs/removeCardUiAsset" },
+    { "$ref": "#/$defs/putCardUiTitleAssets" },
+    { "$ref": "#/$defs/generateCardUiTitleAssets" },
+    { "$ref": "#/$defs/removeCardUiTitleAssets" },
+    { "$ref": "#/$defs/replaceMainHudLayout" },
+    { "$ref": "#/$defs/putMainHudAsset" },
+    { "$ref": "#/$defs/removeMainHudAsset" },
+    { "$ref": "#/$defs/replaceMainMenuBackgrounds" },
+    { "$ref": "#/$defs/replaceMainMenuTitleAtlases" },
+    { "$ref": "#/$defs/replaceGeneralPortrait" },
+    { "$ref": "#/$defs/addGeneralPortrait" },
+    { "$ref": "#/$defs/putCountryVisualSprite" },
+    { "$ref": "#/$defs/removeCountryVisualSprite" },
+    { "$ref": "#/$defs/putCountryFlagVisual" },
+    { "$ref": "#/$defs/createCountry" },
+    { "$ref": "#/$defs/replaceCommanderDefinition" },
+    { "$ref": "#/$defs/addCommanderDefinition" },
+    { "$ref": "#/$defs/renameCommanderIdentity" },
+    { "$ref": "#/$defs/replaceCampaignCardCompleteImage" },
+    { "$ref": "#/$defs/putConquestButtonVisual" },
+    { "$ref": "#/$defs/setCampaignCardComposition" },
+    { "$ref": "#/$defs/replaceBattleEntryButton" },
+    { "$ref": "#/$defs/replaceBattleEntryTitle" },
+    { "$ref": "#/$defs/generateBattleEntryTitle" },
+    { "$ref": "#/$defs/removeOrphanBattleEntrySprites" },
+    { "$ref": "#/$defs/replaceBattlePresentation" },
+    { "$ref": "#/$defs/replaceBattleGlobalRules" },
+    { "$ref": "#/$defs/replaceConquestGlobalRules" },
+    { "$ref": "#/$defs/replaceConquestDisplayOrder" },
+    { "$ref": "#/$defs/replaceConquestCountrySelectStyle" },
+    { "$ref": "#/$defs/replaceBattlePanelCover" },
+    { "$ref": "#/$defs/putBattleMusic" },
+    { "$ref": "#/$defs/putScopedBattleMusic" },
+    { "$ref": "#/$defs/removeScopedBattleMusic" },
+    { "$ref": "#/$defs/replaceAppIcons" },
+    { "$ref": "#/$defs/replaceAppNames" },
+    { "$ref": "#/$defs/replaceAppBuildIdentity" },
+    { "$ref": "#/$defs/replaceMedalRules" },
+    { "$ref": "#/$defs/resetMedalRules" },
+    { "$ref": "#/$defs/patchStringTableValues" },
+    { "$ref": "#/$defs/createEventDocument" },
+    { "$ref": "#/$defs/replaceEventScenario" },
+    { "$ref": "#/$defs/appendEventScenarios" },
+    { "$ref": "#/$defs/setEventTrigger" },
+    { "$ref": "#/$defs/putEventAsset" },
+    { "$ref": "#/$defs/removeEventAsset" },
+    { "$ref": "#/$defs/replaceEventPopupLayout" }
+  ],
+  "$defs": {
+    "createCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "countryId", "sourcePath", "project"],
+      "properties": {
+        "type": { "const": "createCountry" },
+        "countryId": { "type": "string", "pattern": "^[A-Za-z0-9]{1,7}$" },
+        "sourcePath": { "type": "string", "minLength": 1 },
+        "project": { "$ref": "#/$defs/countryProfileProject" },
+        "scenario": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["importId", "scenarioId"],
+              "properties": {
+                "copyFrom": { "type": "string", "minLength": 1 },
+                "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+                "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "countryProfileProject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialized", "version"],
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "version": { "const": 1 },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["displayName", "country"],
+            "properties": {
+              "displayName": { "type": "string" },
+              "country": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/country" }
+            }
+          }
+        },
+        "scenarioOverrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scenarioFileName", "countryId"],
+            "properties": {
+              "scenarioFileName": { "type": "string" },
+              "countryId": { "type": "string" },
+              "fields": {
+                "type": "array",
+                "items": { "enum": ["name", "label", "commander", "ai", "defeated", "taxFactor", "money", "industry", "techLevel", "alliance", "red", "green", "blue", "alpha"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "u32Id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["army", "construction", "installation"],
+      "properties": {
+        "army": { "$ref": "#/$defs/point" },
+        "construction": { "$ref": "#/$defs/point" },
+        "installation": { "$ref": "#/$defs/point" }
+      }
+    },
+    "areaPropertyPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entryCost": {
+          "type": "object", "additionalProperties": false, "required": ["fromAreaId", "cost"],
+          "properties": {
+            "fromAreaId": { "type": "integer", "minimum": 0, "maximum": 32766 },
+            "cost": { "type": ["integer", "null"], "minimum": 1, "maximum": 99 }
+          }
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "color": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "usesGlobalColor": { "type": "boolean" },
+        "terrain": { "enum": ["land", "sea"] },
+        "areaType": {
+          "enum": ["normal", "capital", "port", "large city", "normal city"]
+        },
+        "tax": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+        "industry": { "type": "integer", "minimum": -9999, "maximum": 9999 },
+        "bounds": { "$ref": "#/$defs/rect" },
+        "anchors": { "$ref": "#/$defs/anchors" }
+      }
+    },
+    "rasterCellRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "length"],
+      "properties": {
+        "start": { "$ref": "#/$defs/u32Id" },
+        "length": { "type": "integer", "minimum": 1, "maximum": 65536 }
+      }
+    },
+    "scenarioConstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "level"],
+      "properties": {
+        "kind": { "enum": ["none", "city", "industry", "airport"] },
+        "level": { "type": "integer", "minimum": 0, "maximum": 4 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "none" } }, "required": ["kind"] },
+          "then": { "properties": { "level": { "type": "integer", "const": 0 } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "city" } }, "required": ["kind"] },
+          "then": {
+            "properties": {
+              "level": { "type": "integer", "minimum": 1, "maximum": 4 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "industry" } }, "required": ["kind"] },
+          "then": {
+            "properties": {
+              "level": { "type": "integer", "minimum": 1, "maximum": 3 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "airport" } }, "required": ["kind"] },
+          "then": { "properties": { "level": { "type": "integer", "const": 1 } } }
+        }
+      ]
+    },
+    "scenarioArmyDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instanceId",
+        "unitType",
+        "level",
+        "cards",
+        "strength",
+        "hp",
+        "maxHp",
+        "movement",
+        "minAttack",
+        "maxAttack",
+        "exp",
+        "active",
+        "direction",
+        "morale",
+        "moraleUpTurn"
+      ],
+      "properties": {
+        "instanceId": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^area:[0-9]+:army:[0-3]$" }
+          ]
+        },
+        "unitType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^<>&\\u0000-\\u001F\\u007F]+$"
+        },
+        "level": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "cards": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "strength": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "hp": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "maxHp": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "movement": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 },
+        "minAttack": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "maxAttack": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "exp": { "type": ["integer", "null"], "minimum": 0, "maximum": 999999 },
+        "active": { "type": ["boolean", "null"] },
+        "direction": { "enum": [-1, 1, null] },
+        "morale": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "moraleUpTurn": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 }
+      }
+    },
+    "scenarioAreaObjectState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["construction", "installation", "armies"],
+      "properties": {
+        "construction": { "$ref": "#/$defs/scenarioConstruction" },
+        "installation": {
+          "enum": ["none", "fort", "entrenchment", "antiaircraft", "radar"]
+        },
+        "armies": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/scenarioArmyDraft" }
+        }
+      }
+    },
+    "saveCheckpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "saveCheckpoint" }
+      }
+    },
+    "saveImportCheckpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId"],
+      "properties": {
+        "type": { "const": "saveImportCheckpoint" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" }
+      }
+    },
+    "saveCampaignCardCompositionCheckpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId"],
+      "properties": {
+        "type": { "const": "saveCampaignCardCompositionCheckpoint" },
+        "importId": { "const": "project-campaign-card-atlases" }
+      }
+    },
+    "updateArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "areaId", "patch"],
+      "properties": {
+        "type": { "const": "updateArea" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "areaId": { "$ref": "#/$defs/u32Id" },
+        "patch": { "$ref": "#/$defs/areaPropertyPatch" }
+      }
+    },
+    "setAreaPassage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "mapId",
+        "fromAreaId",
+        "toAreaId",
+        "mode"
+      ],
+      "properties": {
+        "type": {
+          "const": "setAreaPassage"
+        },
+        "importId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,72}$"
+        },
+        "mapId": {
+          "$ref": "#/$defs/u32Id"
+        },
+        "fromAreaId": {
+          "$ref": "#/$defs/u32Id"
+        },
+        "toAreaId": {
+          "$ref": "#/$defs/u32Id"
+        },
+        "mode": {
+          "enum": [
+            "both",
+            "outbound",
+            "inbound",
+            "blocked"
+          ]
+        }
+      }
+    },
+    "setAreaEdgeBlocked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "mapId",
+        "leftAreaId",
+        "rightAreaId",
+        "blocked"
+      ],
+      "properties": {
+        "type": { "const": "setAreaEdgeBlocked" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "leftAreaId": { "$ref": "#/$defs/u32Id" },
+        "rightAreaId": { "$ref": "#/$defs/u32Id" },
+        "blocked": { "type": "boolean" }
+      }
+    },
+    "setAreaPhysicalEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "mapId",
+        "leftAreaId",
+        "rightAreaId",
+        "connected"
+      ],
+      "properties": {
+        "type": { "const": "setAreaPhysicalEdge" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "leftAreaId": { "$ref": "#/$defs/u32Id" },
+        "rightAreaId": { "$ref": "#/$defs/u32Id" },
+        "connected": { "type": "boolean" }
+      }
+    },
+    "reassignAreaCells": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "targetAreaId", "runs"],
+      "properties": {
+        "type": { "const": "reassignAreaCells" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "targetAreaId": { "$ref": "#/$defs/u32Id" },
+        "runs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": { "$ref": "#/$defs/rasterCellRun" }
+        }
+      }
+    },
+    "setMapWrapX": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "wrapX"],
+      "properties": {
+        "type": { "const": "setMapWrapX" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "wrapX": { "type": "boolean" }
+      }
+    },
+    "replaceMapPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "presentation"],
+      "properties": {
+        "type": { "const": "replaceMapPresentation" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "presentation": { "$ref": "../../map-presentation/v1/schema.json" }
+      }
+    },
+    "mapPresentationAssetTarget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "background" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "sourceMask" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "sourceColorGrid" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "areaTexture" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": { "kind": { "const": "oceanTexture" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "const": "texture" },
+            "id": { "type": "string", "minLength": 1, "maxLength": 100 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "id"],
+          "properties": {
+            "kind": { "const": "visualLayer" },
+            "id": { "type": "string", "minLength": 1, "maxLength": 100 }
+          }
+        }
+      ]
+    },
+    "replaceMapPresentationAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "target", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceMapPresentationAsset" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "target": { "$ref": "#/$defs/mapPresentationAssetTarget" },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768,
+          "pattern": "^[^\\u0000]+$"
+        }
+      }
+    },
+    "replaceMapDisplay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "globalScalePercent", "scenarioOverrides", "fogOverrides"],
+      "properties": {
+        "type": { "const": "replaceMapDisplay" },
+        "importId": { "const": "project-map-display" },
+        "globalScalePercent": {
+          "$ref": "../../map-display/v1/schema.json#/$defs/scalePercent"
+        },
+        "scenarioOverrides": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "../../map-display/v1/schema.json#/$defs/scenarioOverride"
+          }
+        },
+        "fogOverrides": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "../../map-display/v1/schema.json#/$defs/fogOverride"
+          }
+        }
+      }
+    },
+    "replaceMapObjectScale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "armyScalePercent",
+        "buildingScalePercent",
+        "constructionScalePercent",
+        "flagScalePercent"
+      ],
+      "properties": {
+        "type": { "const": "replaceMapObjectScale" },
+        "importId": { "const": "project-map-object-scale" },
+        "armyScalePercent": {
+          "$ref": "../../map-object-scale/v1/schema.json#/$defs/scalePercent"
+        },
+        "buildingScalePercent": {
+          "$ref": "../../map-object-scale/v1/schema.json#/$defs/scalePercent"
+        },
+        "constructionScalePercent": {
+          "$ref": "../../map-object-scale/v1/schema.json#/$defs/scalePercent"
+        },
+        "flagScalePercent": {
+          "$ref": "../../map-object-scale/v1/schema.json#/$defs/scalePercent"
+        }
+      }
+    },
+    "createScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "mode", "mapId", "title"],
+      "properties": {
+        "type": { "const": "createScenario" },
+        "mode": { "enum": ["conquest", "battle"] },
+        "mapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "series": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z]+$"
+        },
+        "thumbnailSourcePath": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 32767
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "const": "battle" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "required": ["series"],
+            "properties": {
+              "series": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24,
+                "pattern": "^[A-Za-z]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "mode": { "const": "conquest" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "required": ["thumbnailSourcePath"],
+            "properties": {
+              "series": { "type": "null" },
+              "thumbnailSourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+            }
+          }
+        }
+      ]
+    },
+    "createBattleScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "mapId", "title", "series", "entryAssetImportId"],
+      "properties": {
+        "type": { "const": "createBattleScenario" },
+        "mapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z]+$"
+        },
+        "entryAssetImportId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,72}$"
+        }
+      }
+    },
+    "deleteScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "confirm"],
+      "properties": {
+        "type": { "const": "deleteScenario" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)$"
+        },
+        "confirm": { "const": true }
+      }
+    },
+    "replaceScenarioAreaObjects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "areaId", "state"],
+      "properties": {
+        "type": { "const": "replaceScenarioAreaObjects" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "$ref": "#/$defs/u32Id" },
+        "state": { "$ref": "#/$defs/scenarioAreaObjectState" }
+      }
+    },
+    "setScenarioAreaCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "areaId", "countryId"],
+      "properties": {
+        "type": { "const": "setScenarioAreaCountry" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "$ref": "#/$defs/u32Id" },
+        "countryId": {
+          "oneOf": [
+            { "const": "" },
+            { "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId" }
+          ]
+        }
+      }
+    },
+    "setScenarioAreaEnabled": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "areaId", "enabled"],
+      "properties": {
+        "type": { "const": "setScenarioAreaEnabled" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "$ref": "#/$defs/u32Id" },
+        "enabled": { "type": "boolean" }
+      }
+    },
+    "paintScenarioAreas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "areaIds", "countryId"],
+      "properties": {
+        "type": { "const": "paintScenarioAreas" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32767,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/u32Id" }
+        },
+        "countryId": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId" }
+      }
+    },
+    "replaceScenarioDialogues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "dialogues"],
+      "properties": {
+        "type": { "const": "replaceScenarioDialogues" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dialogues": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "../../scenario-xml/v3/schema.json#/$defs/dialogue" }
+        }
+      }
+    },
+    "replaceScenarioDiplomacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "diplomacy"],
+      "properties": {
+        "type": { "const": "replaceScenarioDiplomacy" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "diplomacy": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../scenario-xml/v4/schema.json#/$defs/diplomacy" }
+          ]
+        }
+      }
+    },
+    "setScenarioMaintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "maintenance"],
+      "properties": {
+        "type": { "const": "setScenarioMaintenance" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "maintenance": {
+          "$ref": "../../scenario-xml/v5/schema.json#/$defs/maintenance"
+        },
+        "inheritMoney": { "type": "boolean", "default": false },
+        "inheritIndustry": { "type": "boolean", "default": false }
+      }
+    },
+    "setScenarioWorldWrap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "enabled"],
+      "properties": {
+        "type": { "const": "setScenarioWorldWrap" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "enabled": { "type": "boolean" },
+        "inherit": { "type": "boolean", "default": false }
+      }
+    },
+    "setScenarioTaxRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "taxRules"],
+      "properties": {
+        "type": { "const": "setScenarioTaxRules" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "taxRules": {
+          "allOf": [
+            { "$ref": "../../scenario-xml/v6/schema.json#/$defs/taxRules" },
+            {
+              "if": {
+                "type": "object",
+                "properties": { "mode": { "const": "shared" } },
+                "required": ["mode"]
+              },
+              "then": {
+                "type": "object",
+                "properties": { "overrides": { "type": "object", "maxProperties": 0 } }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "applyScenarioTaxBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "mapImportId", "mapId", "selector", "operation"],
+      "properties": {
+        "type": { "const": "applyScenarioTaxBatch" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mapImportId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "selector": { "$ref": "../../scenario-tax-table/v1/schema.json#/$defs/selector" },
+        "operation": { "$ref": "../../scenario-tax-table/v1/schema.json#/$defs/operation" }
+      }
+    },
+    "applyMapEconomyBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mapId", "scenarioImportId", "scenarioId", "selector", "operation"],
+      "properties": {
+        "type": { "const": "applyMapEconomyBatch" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "mapId": { "$ref": "#/$defs/u32Id" },
+        "scenarioImportId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "selector": { "$ref": "../../scenario-tax-table/v1/schema.json#/$defs/selector" },
+        "operation": { "$ref": "../../scenario-tax-table/v1/schema.json#/$defs/mapOperation" }
+      }
+    },
+    "scenarioCountryStructureChange": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "country"],
+          "properties": {
+            "type": { "const": "add" },
+            "country": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/country"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "countryId", "country"],
+          "properties": {
+            "type": { "const": "rename" },
+            "countryId": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId"
+            },
+            "country": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/country"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "countryId", "clearOwnedAreas"],
+          "properties": {
+            "type": { "const": "remove" },
+            "countryId": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId"
+            },
+            "clearOwnedAreas": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "countryId", "replacementCountryId"],
+          "properties": {
+            "type": { "const": "removeAndReassign" },
+            "countryId": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId"
+            },
+            "replacementCountryId": {
+              "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId"
+            }
+          }
+        }
+      ]
+    },
+    "planScenarioCountryStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "change"],
+      "properties": {
+        "type": { "const": "planScenarioCountryStructure" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "change": { "$ref": "#/$defs/scenarioCountryStructureChange" }
+      }
+    },
+    "applyScenarioCountryStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "change"],
+      "properties": {
+        "type": { "const": "applyScenarioCountryStructure" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "change": { "$ref": "#/$defs/scenarioCountryStructureChange" }
+      }
+    },
+    "putScenarioCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "originalId", "country"],
+      "properties": {
+        "type": { "const": "putScenarioCountry" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "originalId": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId" }
+          ]
+        },
+        "country": {
+          "$ref": "../../scenario-xml/v2/schema.json#/$defs/country"
+        }
+      }
+    },
+    "setScenarioCountriesAlliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "countryIds", "alliance"],
+      "properties": {
+        "type": { "const": "setScenarioCountriesAlliance" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "countryIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId" }
+        },
+        "alliance": { "type": "string", "pattern": "^(?:n|[a-ce-mo-z])$" }
+      }
+    },
+    "removeScenarioCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "countryId", "clearOwnedAreas"],
+      "properties": {
+        "type": { "const": "removeScenarioCountry" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "countryId": {
+          "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId"
+        },
+        "clearOwnedAreas": { "type": "boolean" }
+      }
+    },
+    "putArmyDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "original", "placement"],
+      "properties": {
+        "type": { "const": "putArmyDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "original": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../army-definitions/v1/schema.json#/$defs/identity" }
+          ]
+        },
+        "placement": {
+          "$ref": "../../army-definitions/v1/schema.json#/$defs/placement"
+        }
+      }
+    },
+    "setArmyCombatRules": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "importId", "rules"],
+      "properties": {
+        "type": { "const": "setArmyCombatRules" },
+        "importId": { "const": "project-country-definitions" },
+        "rules": { "$ref": "../../army-definitions/v1/schema.json#/$defs/catalog/properties/combatRules" }
+      }
+    },
+    "cloneArmyDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "source", "target"],
+      "properties": {
+        "type": { "const": "cloneArmyDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "source": { "$ref": "../../army-definitions/v1/schema.json#/$defs/identity" },
+        "target": { "$ref": "../../army-definitions/v1/schema.json#/$defs/identity" }
+      }
+    },
+    "removeArmyCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "countryId"],
+      "properties": {
+        "type": { "const": "removeArmyCountry" },
+        "importId": { "const": "project-country-definitions" },
+        "countryId": { "type": "string", "minLength": 1, "maxLength": 128, "not": { "const": "others" } }
+      }
+    },
+    "removeArmyDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity"],
+      "properties": {
+        "type": { "const": "removeArmyDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "identity": { "$ref": "../../army-definitions/v1/schema.json#/$defs/identity" }
+      }
+    },
+    "setArmyDefinitionCountries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "source", "countryIds"],
+      "properties": {
+        "type": { "const": "setArmyDefinitionCountries" },
+        "importId": { "const": "project-country-definitions" },
+        "source": { "$ref": "../../army-definitions/v1/schema.json#/$defs/identity" },
+        "countryIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "uniqueItems": true,
+          "items": { "$ref": "../../army-definitions/v1/schema.json#/$defs/key" }
+        }
+      }
+    },
+    "putCardDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "original", "placement"],
+      "properties": {
+        "type": { "const": "putCardDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "original": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" }
+          ]
+        },
+        "placement": {
+          "$ref": "../../card-definitions/v1/schema.json#/$defs/placement"
+        }
+      }
+    },
+    "cloneCardDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "source", "target"],
+      "properties": {
+        "type": { "const": "cloneCardDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "source": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" },
+        "target": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" }
+      }
+    },
+    "removeCardDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity"],
+      "properties": {
+        "type": { "const": "removeCardDefinition" },
+        "importId": { "const": "project-country-definitions" },
+        "identity": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" }
+      }
+    },
+    "setCardDefinitionCountries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "source", "countryIds"],
+      "properties": {
+        "type": { "const": "setCardDefinitionCountries" },
+        "importId": { "const": "project-country-definitions" },
+        "source": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" },
+        "countryIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "uniqueItems": true,
+          "items": { "$ref": "../../card-definitions/v1/schema.json#/$defs/key" }
+        }
+      }
+    },
+    "reorderCardDefinitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "countryId", "orderedIdentities"],
+      "properties": {
+        "type": { "const": "reorderCardDefinitions" },
+        "importId": { "const": "project-country-definitions" },
+        "countryId": { "$ref": "../../card-definitions/v1/schema.json#/$defs/key" },
+        "orderedIdentities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20000,
+          "uniqueItems": true,
+          "items": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" }
+        }
+      }
+    },
+    "cardUiAssetSlot": {
+      "enum": [
+        "element/background",
+        "element/tabs",
+        "element/cardList",
+        "element/cardSlot",
+        "element/description",
+        "element/resources",
+        "element/back",
+        "element/confirm",
+        "material/army",
+        "material/navy",
+        "material/airforce",
+        "material/development",
+        "material/strategy"
+      ]
+    },
+    "replaceCardUiLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "layout"],
+      "properties": {
+        "type": { "const": "replaceCardUiLayout" },
+        "importId": { "const": "project-card-ui" },
+        "layout": { "$ref": "../../card-ui/v1/schema.json#/$defs/layout" }
+      }
+    },
+    "putCardUiAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "slot", "sourcePath"],
+      "properties": {
+        "type": { "const": "putCardUiAsset" },
+        "importId": { "const": "project-card-ui" },
+        "slot": { "$ref": "#/$defs/cardUiAssetSlot" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "removeCardUiAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "slot"],
+      "properties": {
+        "type": { "const": "removeCardUiAsset" },
+        "importId": { "const": "project-card-ui" },
+        "slot": { "$ref": "#/$defs/cardUiAssetSlot" }
+      }
+    },
+    "putCardUiTitleAssets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "cardId", "backgroundSourcePath", "textSourcePath"],
+      "properties": {
+        "type": { "const": "putCardUiTitleAssets" },
+        "importId": { "const": "project-card-ui" },
+        "cardId": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "backgroundSourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 },
+        "textSourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "generateCardUiTitleAssets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "cardIdentity",
+        "source",
+        "titleText",
+        "style",
+        "rendererIdentity",
+        "textPngBytes"
+      ],
+      "properties": {
+        "type": { "const": "generateCardUiTitleAssets" },
+        "importId": { "const": "project-card-ui" },
+        "cardIdentity": { "$ref": "../../card-definitions/v1/schema.json#/$defs/identity" },
+        "source": {
+          "enum": [
+            "definitionTitle",
+            "chineseDesktopStringTable",
+            "definitionName"
+          ]
+        },
+        "titleText": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "style": { "$ref": "../../card-ui/v1/schema.json#/$defs/title" },
+        "rendererIdentity": { "const": "webview2-canvas-v1" },
+        "textPngBytes": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 20971520,
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+      }
+    },
+    "removeCardUiTitleAssets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "cardId"],
+      "properties": {
+        "type": { "const": "removeCardUiTitleAssets" },
+        "importId": { "const": "project-card-ui" },
+        "cardId": { "type": "integer", "minimum": 0, "maximum": 127 }
+      }
+    },
+    "mainHudElement": {
+      "enum": [
+        "round",
+        "card",
+        "pause",
+        "resources",
+        "tileInfo",
+        "armySelector",
+        "floatingOverlayAutoPlayButton",
+        "floatingOverlayDiplomacyButton",
+        "floatingOverlayWarEventButton",
+        "floatingOverlaySituationButton",
+        "floatingOverlaySituationBackground",
+        "floatingOverlayAutoPlayBackground",
+        "floatingOverlayDiplomacyBackground",
+        "floatingOverlayWarEventBackground",
+        "floatingOverlayAutoPlayCloseButton",
+        "floatingOverlayDiplomacyCloseButton",
+        "floatingOverlayWarEventCloseButton",
+        "floatingOverlaySituationCloseButton",
+        "floatingOverlayCommandStatus",
+        "floatingOverlayAutoPlayStatusBar"
+      ]
+    },
+    "replaceMainHudLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "layout"],
+      "properties": {
+        "type": { "const": "replaceMainHudLayout" },
+        "importId": { "const": "project-main-hud" },
+        "layout": { "$ref": "../../main-hud/v1/schema.json#/$defs/layout" }
+      }
+    },
+    "putMainHudAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "element", "sourcePath"],
+      "properties": {
+        "type": { "const": "putMainHudAsset" },
+        "importId": { "const": "project-main-hud" },
+        "element": { "$ref": "#/$defs/mainHudElement" },
+        "countryTarget": { "$ref": "../../main-hud/v1/schema.json#/$defs/countrySelectContentTarget" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "removeMainHudAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "element"],
+      "properties": {
+        "type": { "const": "removeMainHudAsset" },
+        "importId": { "const": "project-main-hud" },
+        "countryTarget": { "$ref": "../../main-hud/v1/schema.json#/$defs/countrySelectContentTarget" },
+        "element": { "$ref": "#/$defs/mainHudElement" }
+      }
+    },
+    "replaceMainMenuBackgrounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceMainMenuBackgrounds" },
+        "importId": { "const": "project-main-menu-backgrounds" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "replaceMainMenuTitleAtlases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceMainMenuTitleAtlases" },
+        "importId": { "const": "project-main-menu-title-atlases" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "replaceGeneralPortrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "name", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceGeneralPortrait" },
+        "importId": { "const": "project-general-portraits" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "addGeneralPortrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "name", "sourcePath"],
+      "properties": {
+        "type": { "const": "addGeneralPortrait" },
+        "importId": { "const": "project-general-portraits" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?!\\s)(?!.*\\s$)(?!.*  )(?!.*[<>&\"']).+$"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "replaceCommanderDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "definition"],
+      "properties": {
+        "type": { "const": "replaceCommanderDefinition" },
+        "importId": { "const": "project-commander-definitions" },
+        "definition": {
+          "$ref": "../../commander-definitions/v1/schema.json#/$defs/commander"
+        }
+      }
+    },
+    "addCommanderDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "definition"],
+      "properties": {
+        "type": { "const": "addCommanderDefinition" },
+        "importId": { "const": "project-commander-definitions" },
+        "definition": {
+          "$ref": "../../commander-definitions/v1/schema.json#/$defs/commander"
+        }
+      }
+    },
+    "replaceCampaignCardCompleteImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "series", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceCampaignCardCompleteImage" },
+        "importId": { "const": "project-campaign-card-atlases" },
+        "series": { "enum": ["axis", "allies", "wto", "nato"] },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "setCampaignCardComposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "series",
+        "title",
+        "timeText",
+        "textMode",
+        "titlePngBytes",
+        "timePngBytes"
+      ],
+      "properties": {
+        "type": { "const": "setCampaignCardComposition" },
+        "importId": { "const": "project-campaign-card-atlases" },
+        "series": { "enum": ["axis", "allies", "wto", "nato"] },
+        "title": { "type": "string", "maxLength": 8 },
+        "timeText": { "type": "string", "maxLength": 16 },
+        "textMode": { "enum": ["managedOverlay", "embedded"] },
+        "rendererIdentity": { "const": "webview2-canvas-v1" },
+        "titlePngBytes": {
+          "type": "array",
+          "maxItems": 262144,
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+        },
+        "timePngBytes": {
+          "type": "array",
+          "maxItems": 262144,
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+        },
+        "cleanBasePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["rendererIdentity"],
+          "properties": {
+            "textMode": { "const": "managedOverlay" },
+            "rendererIdentity": { "const": "webview2-canvas-v1" },
+            "titlePngBytes": { "type": "array", "minItems": 1 },
+            "timePngBytes": { "type": "array", "minItems": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textMode": { "const": "embedded" },
+            "rendererIdentity": { "const": "webview2-canvas-v1" },
+            "cleanBasePath": { "type": "string" },
+            "titlePngBytes": { "type": "array", "maxItems": 0 },
+            "timePngBytes": { "type": "array", "maxItems": 0 }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": ["rendererIdentity"],
+                "properties": { "rendererIdentity": {} }
+              },
+              {
+                "required": ["cleanBasePath"],
+                "properties": { "cleanBasePath": {} }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "replaceBattleEntryButton": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceBattleEntryButton" },
+        "importId": { "const": "project-battle-entry-atlases" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "replaceBattleEntryTitle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity", "locale", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceBattleEntryTitle" },
+        "importId": { "const": "project-battle-entry-atlases" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "locale": {
+          "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/locale"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "generateBattleEntryTitle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "importId",
+        "identity",
+        "locale",
+        "source",
+        "titleText",
+        "expectedSprite",
+        "templateSprite",
+        "rendererIdentity",
+        "pngBytes"
+      ],
+      "properties": {
+        "type": { "const": "generateBattleEntryTitle" },
+        "importId": { "const": "project-battle-entry-atlases" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "locale": {
+          "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/locale"
+        },
+        "source": { "enum": ["presentationTitle", "presentationName"] },
+        "titleText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+        },
+        "expectedSprite": {
+          "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/sprite"
+        },
+        "templateSprite": {
+          "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/sprite"
+        },
+        "rendererIdentity": { "const": "webview2-canvas-v1" },
+        "pngBytes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4194304,
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+        }
+      }
+    },
+    "removeOrphanBattleEntrySprites": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity"],
+      "properties": {
+        "type": { "const": "removeOrphanBattleEntrySprites" },
+        "importId": { "const": "project-battle-entry-atlases" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        }
+      }
+    },
+    "replaceBattlePresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "battle"],
+      "properties": {
+        "type": { "const": "replaceBattlePresentation" },
+        "importId": { "const": "project-battle-presentation" },
+        "battle": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/battle"
+        }
+      }
+    },
+    "scenarioGlobalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worldWrap",
+        "maintenanceMoneyEnabled",
+        "maintenanceMoneyRate",
+        "maintenanceIndustryEnabled",
+        "maintenanceIndustryRate"
+      ],
+      "properties": {
+        "worldWrap": { "type": "boolean" },
+        "maintenanceMoneyEnabled": { "type": "boolean" },
+        "maintenanceMoneyRate": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "maintenanceIndustryEnabled": { "type": "boolean" },
+        "maintenanceIndustryRate": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "replaceBattleGlobalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "rules"],
+      "properties": {
+        "type": { "const": "replaceBattleGlobalRules" },
+        "importId": { "const": "project-battle-presentation" },
+        "rules": { "$ref": "#/$defs/scenarioGlobalRules" }
+      }
+    },
+    "replaceConquestGlobalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "rules"],
+      "properties": {
+        "type": { "const": "replaceConquestGlobalRules" },
+        "importId": { "const": "project-conquest-list" },
+        "rules": { "$ref": "#/$defs/scenarioGlobalRules" }
+      }
+    },
+    "replaceConquestDisplayOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "displayIndex", "displayOrder"],
+      "properties": {
+        "type": { "const": "replaceConquestDisplayOrder" },
+        "importId": { "const": "project-conquest-list" },
+        "displayIndex": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+        "displayOrder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+        }
+      }
+    },
+    "replaceConquestCountrySelectStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "displayIndex", "style"],
+      "properties": {
+        "type": { "const": "replaceConquestCountrySelectStyle" },
+        "importId": { "const": "project-conquest-list" },
+        "displayIndex": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+        "style": { "enum": ["original", "new"] }
+      }
+    },
+    "replaceBattlePanelCover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "identity", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceBattlePanelCover" },
+        "importId": { "const": "project-battle-presentation" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "putBattleMusic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "slot", "sourcePath"],
+      "properties": {
+        "type": { "const": "putBattleMusic" },
+        "importId": { "const": "project-battle-music" },
+        "slot": { "enum": ["battle1", "battle2", "battle3", "battle4"] },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "resetScenarioToImportedSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "confirm"],
+      "properties": {
+        "type": { "const": "resetScenarioToImportedSnapshot" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)$"
+        },
+        "confirm": { "const": true }
+      }
+    },
+    "replaceScenarioDialoguesAndLocalizations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioId", "dialogues", "localizationUpdates"],
+      "properties": {
+        "type": { "const": "replaceScenarioDialoguesAndLocalizations" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dialogues": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": { "$ref": "../../scenario-xml/v3/schema.json#/$defs/dialogue" }
+        },
+        "localizationUpdates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/stringTableValuePatch" }
+        }
+      }
+    },
+    "putCardVisual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "cardIdentity", "sourcePath"],
+      "properties": {
+        "type": { "const": "putCardVisual" },
+        "importId": { "const": "project-country-definitions" },
+        "cardIdentity": {
+          "$ref": "../../card-definitions/v1/schema.json#/$defs/identity"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "putCountryVisualSprite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "descriptorFile", "spriteName"],
+      "properties": {
+        "type": { "const": "putCountryVisualSprite" },
+        "importId": { "const": "project-country-visuals" },
+        "descriptorFile": {
+          "enum": ["army_hd.xml", "flag_hd.xml", "flag.xml", "selcountry_hd.xml"]
+        },
+        "spriteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^/\\\\\\u0000-\\u001F\\u007F]+$"
+        },
+        "templateSpriteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^/\\\\\\u0000-\\u001F\\u007F]+$"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 },
+        "sourceKind": { "enum": ["file", "currentSprite"] },
+        "width": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "referenceX": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "referenceY": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "referenceAlignment": { "enum": ["visibleCenterX"] }
+      },
+      "if": { "properties": { "sourceKind": { "const": "currentSprite" } }, "required": ["sourceKind"] },
+      "then": { "required": ["width", "height"], "not": { "required": ["sourcePath"] } },
+      "else": { "required": ["sourcePath"] }
+    },
+    "removeCountryVisualSprite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "descriptorFile", "spriteName"],
+      "properties": {
+        "type": { "const": "removeCountryVisualSprite" },
+        "importId": { "const": "project-country-visuals" },
+        "descriptorFile": { "const": "selcountry_hd.xml" },
+        "spriteName": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 255,
+          "pattern": "^newflag_[^/\\\\\\u0000-\\u001F\\u007F]+\\.png$"
+        }
+      }
+    },
+    "putCountryFlagVisual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "countryId", "sourcePath"],
+      "properties": {
+        "type": { "const": "putCountryFlagVisual" },
+        "importId": { "const": "project-country-visuals" },
+        "countryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "renameCommanderIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "currentName", "newName"],
+      "properties": {
+        "type": { "const": "renameCommanderIdentity" },
+        "importId": { "const": "project-commander-definitions" },
+        "currentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "newName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "putConquestButtonVisual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "index", "sourcePath"],
+      "properties": {
+        "type": { "const": "putConquestButtonVisual" },
+        "importId": { "const": "project-campaign-card-atlases" },
+        "index": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "putScopedBattleMusic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scopeKind", "scopeId", "sourcePath"],
+      "properties": {
+        "type": { "const": "putScopedBattleMusic" },
+        "importId": { "const": "project-battle-music" },
+        "scopeKind": { "$ref": "../../battle-music/v2/schema.json#/$defs/scopeKind" },
+        "scopeId": { "$ref": "../../battle-music/v2/schema.json#/$defs/scopeId" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "removeScopedBattleMusic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scopeKind", "scopeId"],
+      "properties": {
+        "type": { "const": "removeScopedBattleMusic" },
+        "importId": { "const": "project-battle-music" },
+        "scopeKind": { "$ref": "../../battle-music/v2/schema.json#/$defs/scopeKind" },
+        "scopeId": { "$ref": "../../battle-music/v2/schema.json#/$defs/scopeId" }
+      }
+    },
+    "mutateAssetLibrary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "mutation"],
+      "properties": {
+        "type": { "const": "mutateAssetLibrary" },
+        "importId": { "const": "project-asset-library" },
+        "mutation": { "$ref": "../../asset-library/v1/schema.json#/$defs/mutation" }
+      }
+    },
+    "replaceAppIcons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "sourcePath"],
+      "properties": {
+        "type": { "const": "replaceAppIcons" },
+        "importId": { "const": "project-app-icons" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 }
+      }
+    },
+    "replaceAppNames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "value"],
+      "properties": {
+        "type": { "const": "replaceAppNames" },
+        "importId": { "const": "project-app-names" },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "replaceAppBuildIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "packageName", "versionCode", "versionName"],
+      "properties": {
+        "type": { "const": "replaceAppBuildIdentity" },
+        "importId": { "const": "project-app-build-identity" },
+        "packageName": {
+          "$ref": "../../app-build-identity/v1/schema.json#/$defs/packageName"
+        },
+        "versionCode": {
+          "$ref": "../../app-build-identity/v1/schema.json#/$defs/versionCode"
+        },
+        "versionName": {
+          "$ref": "../../app-build-identity/v1/schema.json#/$defs/versionName"
+        }
+      }
+    },
+    "replaceMedalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "rules"],
+      "properties": {
+        "type": { "const": "replaceMedalRules" },
+        "importId": { "const": "project-medal-rules" },
+        "rules": { "$ref": "../../medal-rules/v1/schema.json#/$defs/rules" }
+      }
+    },
+    "resetMedalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId"],
+      "properties": {
+        "type": { "const": "resetMedalRules" },
+        "importId": { "const": "project-medal-rules" }
+      }
+    },
+    "stringTableValuePatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locale", "device", "key", "value"],
+      "properties": {
+        "locale": { "$ref": "../../string-tables/v1/schema.json#/$defs/locale" },
+        "device": { "$ref": "../../string-tables/v1/schema.json#/$defs/device" },
+        "key": { "$ref": "../../string-tables/v1/schema.json#/$defs/entry/properties/key" },
+        "value": { "$ref": "../../string-tables/v1/schema.json#/$defs/entry/properties/value" }
+      }
+    },
+    "patchStringTableValues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "updates"],
+      "properties": {
+        "type": { "const": "patchStringTableValues" },
+        "importId": { "const": "project-string-tables" },
+        "updates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/stringTableValuePatch" }
+        }
+      }
+    },
+    "createEventDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "states"],
+      "properties": {
+        "type": { "const": "createEventDocument" },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "../../scenario-events-xml/v1/schema.json#/$defs/eventScenarioState" }
+        }
+      }
+    },
+    "replaceEventScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioIndex", "state"],
+      "properties": {
+        "type": { "const": "replaceEventScenario" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioIndex": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+          ]
+        },
+        "state": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "$ref": "../../scenario-events-xml/v1/schema.json#/$defs/eventScenarioState"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "scenarioIndex": { "type": "null" } },
+            "required": ["scenarioIndex"]
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "$ref": "../../scenario-events-xml/v1/schema.json#/$defs/eventScenarioState"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "appendEventScenarios": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "states"],
+      "properties": {
+        "type": { "const": "appendEventScenarios" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "../../scenario-events-xml/v1/schema.json#/$defs/eventScenarioState" }
+        }
+      }
+    },
+    "eventTriggerRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "round",
+        "rounds",
+        "chance",
+        "period",
+        "randomStart",
+        "randomEnd",
+        "sustainTurns",
+        "country",
+        "phase",
+        "area",
+        "sourceCountry",
+        "targetCountry",
+        "eventId",
+        "choiceId",
+        "army"
+      ],
+      "properties": {
+        "mode": {
+          "oneOf": [
+            { "type": "null" },
+            { "enum": ["opening", "exact", "rounds", "periodic", "random", "conditions", "lifecycle"] }
+          ]
+        },
+        "round": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": -1, "maximum": 2147483647 }
+          ]
+        },
+        "rounds": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "maxItems": 1024,
+              "uniqueItems": true,
+              "items": { "type": "integer", "minimum": 0, "maximum": 2147483647 }
+            }
+          ]
+        },
+        "chance": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 1, "maximum": 100 }
+          ]
+        },
+        "period": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 2147483647 }
+          ]
+        },
+        "randomStart": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": -1, "maximum": 2147483647 }
+          ]
+        },
+        "randomEnd": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": -1, "maximum": 2147483647 }
+          ]
+        },
+        "sustainTurns": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 1, "maximum": 999 }
+          ]
+        },
+        "country": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 15 }
+          ]
+        },
+        "phase": {
+          "oneOf": [
+            { "type": "null" },
+            { "enum": ["roundStart", "countryTurnStart", "countryTurnEnd", "territoryChanged", "countryDefeated", "unitSpawned", "unitRemoved", "combatResolved", "constructionChanged", "eventResolved"] }
+          ]
+        },
+        "area": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 2147483647 }
+          ]
+        },
+        "sourceCountry": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 15 }
+          ]
+        },
+        "targetCountry": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 15 }
+          ]
+        },
+        "eventId": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 63 }
+          ]
+        },
+        "choiceId": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 63 }
+          ]
+        },
+        "army": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 63 }
+          ]
+        }
+      }
+    },
+    "setEventTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "scenarioIndex", "eventIndex", "rules"],
+      "properties": {
+        "type": { "const": "setEventTrigger" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioIndex": { "$ref": "#/$defs/u32Id" },
+        "eventIndex": { "$ref": "#/$defs/u32Id" },
+        "rules": { "$ref": "#/$defs/eventTriggerRules" }
+      }
+    },
+    "eventAssetPath": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 240,
+      "pattern": "^(?:event_images|event_media|event_popup)/[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,8}$"
+    },
+    "mutableEventAssetPath": {
+      "allOf": [
+        { "$ref": "#/$defs/eventAssetPath" },
+        { "not": { "const": "event_popup/layout.json" } }
+      ]
+    },
+    "putEventAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "sourcePath", "targetPath", "replace"],
+      "properties": {
+        "type": { "const": "putEventAsset" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "sourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 },
+        "targetPath": { "$ref": "#/$defs/mutableEventAssetPath" },
+        "replace": { "type": "boolean" }
+      }
+    },
+    "removeEventAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "targetPath"],
+      "properties": {
+        "type": { "const": "removeEventAsset" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "targetPath": { "$ref": "#/$defs/mutableEventAssetPath" }
+      }
+    },
+    "replaceEventPopupLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "importId", "layout"],
+      "properties": {
+        "type": { "const": "replaceEventPopupLayout" },
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "layout": {
+          "$ref": "../../event-popup-layout/v3/schema.json#/$defs/canonicalLayout"
+        }
+      }
+    }
+  }
+}

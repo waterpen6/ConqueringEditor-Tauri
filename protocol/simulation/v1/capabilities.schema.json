@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/simulation/v1/capabilities.schema.json",
+  "title": "Remake headless simulation capabilities v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "engineVersion",
+    "buildId",
+    "headless",
+    "deterministicSeeds",
+    "supportedEvents"
+  ],
+  "properties": {
+    "protocol": { "const": "remake-sim/v1" },
+    "engineVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "buildId": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "headless": { "const": true },
+    "deterministicSeeds": { "const": true },
+    "supportedEvents": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "maxParallelism": { "type": "integer", "minimum": 1, "maximum": 256 }
+  }
+}

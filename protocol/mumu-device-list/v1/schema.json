@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/mumu-device-list/v1/schema.json",
+  "title": "ConqueringEditor MuMuDeviceList v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["devices"],
+  "properties": {
+    "devices": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/device" }
+    }
+  },
+  "$defs": {
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetId",
+        "instanceIndex",
+        "name",
+        "androidVersion",
+        "state",
+        "errorCode"
+      ],
+      "properties": {
+        "targetId": {
+          "type": "string",
+          "pattern": "^mumu:[0-9]{1,5}:[1-9][0-9]{0,19}$"
+        },
+        "instanceIndex": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "androidVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "state": { "enum": ["stopped", "starting", "ready", "unavailable"] },
+        "errorCode": { "type": "integer" }
+      }
+    }
+  }
+}

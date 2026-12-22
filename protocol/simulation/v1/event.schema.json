@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/simulation/v1/event.schema.json",
+  "title": "Remake headless simulation NDJSON event v1",
+  "oneOf": [
+    { "$ref": "#/$defs/runStartedEvent" },
+    { "$ref": "#/$defs/roundCompletedEvent" },
+    { "$ref": "#/$defs/combatResolvedEvent" },
+    { "$ref": "#/$defs/territoryChangedEvent" },
+    { "$ref": "#/$defs/countryDefeatedEvent" },
+    { "$ref": "#/$defs/historicalEventTriggeredEvent" },
+    { "$ref": "#/$defs/unitLifecycleEvent" },
+    { "$ref": "#/$defs/heartbeatEvent" },
+    { "$ref": "#/$defs/runCompletedEvent" },
+    { "$ref": "#/$defs/unknownEvent" }
+  ],
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "runId", "sequence", "type", "payload"],
+      "properties": {
+        "protocol": { "const": "remake-sim/v1" },
+        "runId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][A-Za-z0-9]*$"
+        },
+        "round": { "type": "integer", "minimum": 0, "maximum": 100000 },
+        "payload": {}
+      }
+    },
+    "countrySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "countryId",
+        "factionId",
+        "money",
+        "roundIncome",
+        "maintenance",
+        "taxRateBasisPoints",
+        "armyCount",
+        "totalStrength",
+        "territoryCount",
+        "defeated"
+      ],
+      "properties": {
+        "countryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "factionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "money": { "type": "integer" },
+        "roundIncome": { "type": "integer" },
+        "maintenance": { "type": "integer" },
+        "taxRateBasisPoints": { "type": "integer" },
+        "armyCount": { "type": "integer", "minimum": 0 },
+        "totalStrength": { "type": "integer", "minimum": 0 },
+        "territoryCount": { "type": "integer", "minimum": 0 },
+        "defeated": { "type": "boolean" }
+      }
+    },
+    "mapAreaSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areaId", "x", "y", "initialCountryId"],
+      "properties": {
+        "areaId": { "type": "integer", "minimum": 0 },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "initialCountryId": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "runStartedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioResourceId", "scenarioMode", "seed", "countries"],
+      "properties": {
+        "scenarioResourceId": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "scenarioMode": { "enum": ["conquest", "battle"] },
+        "seed": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$" },
+        "mapId": { "type": "integer", "minimum": 0 },
+        "areas": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": { "$ref": "#/$defs/mapAreaSnapshot" }
+        },
+        "countries": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": { "$ref": "#/$defs/countrySnapshot" }
+        }
+      }
+    },
+    "roundCompletedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countries"],
+      "properties": {
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": { "$ref": "#/$defs/countrySnapshot" }
+        }
+      }
+    },
+    "combatResolvedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "areaId",
+        "attackerRuntimeId",
+        "defenderRuntimeId",
+        "attackerCountryId",
+        "defenderCountryId",
+        "attackerUnitType",
+        "defenderUnitType",
+        "attackerDamage",
+        "defenderDamage",
+        "attackerKillValue",
+        "defenderKillValue",
+        "attackerLossValue",
+        "defenderLossValue"
+      ],
+      "properties": {
+        "areaId": { "type": "integer", "minimum": 0 },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "attackerRuntimeId": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$" },
+        "defenderRuntimeId": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$" },
+        "attackerCountryId": { "type": "string", "maxLength": 128 },
+        "defenderCountryId": { "type": "string", "maxLength": 128 },
+        "attackerUnitType": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "defenderUnitType": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "attackerDamage": { "type": "integer", "minimum": 0 },
+        "defenderDamage": { "type": "integer", "minimum": 0 },
+        "attackerKillValue": { "type": "integer", "minimum": 0 },
+        "defenderKillValue": { "type": "integer", "minimum": 0 },
+        "attackerLossValue": { "type": "integer", "minimum": 0 },
+        "defenderLossValue": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "territoryChangedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["areaId", "previousCountryId", "currentCountryId"],
+      "properties": {
+        "areaId": { "type": "integer", "minimum": 0 },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "previousCountryId": { "type": "string", "maxLength": 128 },
+        "currentCountryId": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "countryDefeatedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["countryId", "factionId", "defeatedByCountryId"],
+      "properties": {
+        "countryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "factionId": { "type": "string", "maxLength": 128 },
+        "defeatedByCountryId": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "historicalEventTriggeredPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "branchId"],
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "branchId": { "type": "string", "maxLength": 256 }
+      }
+    },
+    "unitLifecyclePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtimeId",
+        "countryId",
+        "unitType",
+        "kind",
+        "purchaseCost",
+        "maintenanceCost"
+      ],
+      "properties": {
+        "runtimeId": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$" },
+        "countryId": { "type": "string", "maxLength": 128 },
+        "unitType": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "enum": ["spawned", "defeated", "disbanded"] },
+        "purchaseCost": { "type": "integer", "minimum": 0 },
+        "maintenanceCost": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "runCompletedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "finalRound", "winningFactionIds", "winningCountryIds"],
+      "properties": {
+        "result": {
+          "enum": ["completed", "maximumRoundsReached", "canceled", "loadFailed", "engineFailed"]
+        },
+        "finalRound": { "type": "integer", "minimum": 0, "maximum": 100000 },
+        "winningFactionIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+        },
+        "winningCountryIds": {
+          "type": "array",
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+        }
+      }
+    },
+    "runStartedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "runStarted" },
+            "payload": { "$ref": "#/$defs/runStartedPayload" }
+          }
+        }
+      ]
+    },
+    "roundCompletedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "roundCompleted" },
+            "payload": { "$ref": "#/$defs/roundCompletedPayload" }
+          }
+        }
+      ]
+    },
+    "combatResolvedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "combatResolved" },
+            "payload": { "$ref": "#/$defs/combatResolvedPayload" }
+          }
+        }
+      ]
+    },
+    "territoryChangedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "territoryChanged" },
+            "payload": { "$ref": "#/$defs/territoryChangedPayload" }
+          }
+        }
+      ]
+    },
+    "countryDefeatedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "countryDefeated" },
+            "payload": { "$ref": "#/$defs/countryDefeatedPayload" }
+          }
+        }
+      ]
+    },
+    "historicalEventTriggeredEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "historicalEventTriggered" },
+            "payload": { "$ref": "#/$defs/historicalEventTriggeredPayload" }
+          }
+        }
+      ]
+    },
+    "unitLifecycleEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "unitLifecycle" },
+            "payload": { "$ref": "#/$defs/unitLifecyclePayload" }
+          }
+        }
+      ]
+    },
+    "heartbeatEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "required": ["round"],
+          "properties": {
+            "type": { "const": "heartbeat" },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "runCompletedEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "runCompleted" },
+            "payload": { "$ref": "#/$defs/runCompletedPayload" }
+          }
+        }
+      ]
+    },
+    "unknownEvent": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "not": {
+                "enum": [
+                  "runStarted",
+                  "roundCompleted",
+                  "combatResolved",
+                  "territoryChanged",
+                  "countryDefeated",
+                  "historicalEventTriggered",
+                  "unitLifecycle",
+                  "heartbeat",
+                  "runCompleted"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

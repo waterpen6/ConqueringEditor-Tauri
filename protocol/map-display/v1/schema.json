@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/map-display/v1/schema.json",
+  "title": "Canonical map display project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "globalScalePercent", "scenarioOverrides", "fogOverrides"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "file": { "$ref": "#/$defs/file" },
+    "globalScalePercent": { "$ref": "#/$defs/scalePercent" },
+    "scenarioOverrides": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/scenarioOverride" }
+    },
+    "fogOverrides": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/fogOverride" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "initialized": { "const": true } },
+        "required": ["initialized"]
+      },
+      "then": {
+        "properties": { "file": { "$ref": "#/$defs/file" } },
+        "required": ["file"]
+      },
+      "else": {
+        "not": {
+          "properties": { "file": true },
+          "required": ["file"]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "scalePercent": { "type": "integer", "minimum": 75, "maximum": 300 },
+    "scenarioId": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 63,
+      "pattern": "^(battle|conquest)_[a-z0-9_.-]*\\.xml$"
+    },
+    "scenarioOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioId", "scalePercent"],
+      "properties": {
+        "scenarioId": { "$ref": "#/$defs/scenarioId" },
+        "scalePercent": { "$ref": "#/$defs/scalePercent" }
+      }
+    },
+    "fogOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioId", "enabled", "color", "opacityPercent"],
+      "properties": {
+        "scenarioId": { "$ref": "#/$defs/scenarioId" },
+        "enabled": { "type": "boolean" },
+        "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "opacityPercent": { "type": "integer", "minimum": 0, "maximum": 78 }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "const": "mapdisplay.xml" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

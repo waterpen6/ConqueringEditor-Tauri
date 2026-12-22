@@ -1,0 +1,99 @@
+.global-button-tooltip {
+  position: fixed;
+  z-index: 320;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 24px));
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px 11px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+  border-radius: 7px;
+  visibility: hidden;
+  opacity: 0;
+  background: color-mix(in srgb, var(--glass-modal) 96%, var(--surface-solid));
+  box-shadow:
+    var(--shadow-floating),
+    0 0 0 1px color-mix(in srgb, var(--accent-metal) 7%, transparent);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 580;
+  letter-spacing: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  backdrop-filter: blur(14px) saturate(1.08);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms step-end;
+}
+
+.global-button-tooltip > svg {
+  margin-top: 2px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+
+.global-button-tooltip > span {
+  min-width: 0;
+}
+
+.global-button-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--button-tooltip-arrow-x);
+  width: 8px;
+  height: 8px;
+  background: color-mix(in srgb, var(--glass-modal) 96%, var(--surface-solid));
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.global-button-tooltip[data-placement="top"] {
+  transform: translateY(4px);
+}
+
+.global-button-tooltip[data-placement="top"]::after {
+  bottom: -5px;
+  border-right: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+}
+
+.global-button-tooltip[data-placement="bottom"] {
+  transform: translateY(-4px);
+}
+
+.global-button-tooltip[data-placement="bottom"]::after {
+  top: -5px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+  border-left: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-strong));
+}
+
+.global-button-tooltip.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0ms step-start;
+}
+
+:root[data-reduce-transparency="true"] .global-button-tooltip,
+:root[data-auto-reduce-transparency="true"] .global-button-tooltip {
+  background: var(--surface-solid);
+  backdrop-filter: none;
+}
+
+:root[data-reduce-transparency="true"] .global-button-tooltip::after,
+:root[data-auto-reduce-transparency="true"] .global-button-tooltip::after {
+  background: var(--surface-solid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-button-tooltip {
+    transition: none;
+  }
+}

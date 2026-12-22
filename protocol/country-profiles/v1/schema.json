@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "conquering-editor://protocol/country-profiles/v1/schema.json",
+  "title": "Country profiles v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "version", "profiles", "scenarioOverrides"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "version": { "const": 1 },
+    "profiles": {
+      "type": "array",
+      "maxItems": 512,
+      "items": { "$ref": "#/$defs/profile" }
+    },
+    "scenarioOverrides": {
+      "type": "array",
+      "maxItems": 8192,
+      "items": { "$ref": "#/$defs/override" }
+    }
+  },
+  "$defs": {
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "label", "commander", "ai", "defeated", "taxFactor", "money", "industry", "techLevel", "alliance", "red", "green", "blue", "alpha"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,24}$" },
+        "name": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "maxLength": 256 },
+        "commander": { "type": "string", "maxLength": 128 },
+        "ai": { "type": "string", "maxLength": 32 },
+        "defeated": { "type": "string", "maxLength": 64 },
+        "taxFactor": { "type": "string", "maxLength": 32 },
+        "money": { "type": "string", "maxLength": 32 },
+        "industry": { "type": "string", "maxLength": 32 },
+        "techLevel": { "type": "string", "maxLength": 32 },
+        "alliance": { "type": "string", "maxLength": 24 },
+        "red": { "type": "string", "maxLength": 8 },
+        "green": { "type": "string", "maxLength": 8 },
+        "blue": { "type": "string", "maxLength": 8 },
+        "alpha": { "type": "string", "maxLength": 8 }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["displayName", "country"],
+      "properties": {
+        "displayName": { "type": "string", "maxLength": 80 },
+        "country": { "$ref": "#/$defs/country" }
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioFileName", "countryId", "fields"],
+      "properties": {
+        "scenarioFileName": { "type": "string", "pattern": "^[^/\\\\\\u0000-\\u001F]+\\.xml$", "maxLength": 255 },
+        "countryId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,24}$" },
+        "fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["name", "label", "commander", "ai", "defeated", "taxFactor", "money", "industry", "techLevel", "alliance", "red", "green", "blue", "alpha"] }
+        }
+      }
+    }
+  }
+}

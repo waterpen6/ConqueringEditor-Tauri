@@ -1,0 +1,10 @@
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+built with gcc 15.1.0 (x86_64-win32-seh-rev0, Built by MinGW-Builds project)
+configuration: --target-os=mingw32 --arch=x86_64 --cc=gcc --cxx=g++ --disable-everything --disable-autodetect --disable-network --disable-avdevice --disable-swscale --disable-doc --disable-ffplay --disable-ffprobe --disable-debug --disable-x86asm --disable-pixelutils --disable-iamf --enable-small --enable-static --disable-shared --enable-ffmpeg --enable-libmp3lame --extra-cflags='-IC:/build/ffmpeg/____________________________________________________/prefix/include' --extra-ldflags='-LC:/build/ffmpeg/____________________________________________________/prefix/lib -static -static-libgcc' --enable-protocol=file --enable-demuxer='wav,mp3,flac,ogg,mov,aac,asf,aiff,amr,ape,wv,tta,caf,ac3,au' --enable-parser='aac,aac_latm,ac3,flac,mpegaudio,opus,vorbis' --enable-decoder='pcm_s8,pcm_u8,pcm_s16le,pcm_s16be,pcm_u16le,pcm_u16be,pcm_s24le,pcm_s24be,pcm_s32le,pcm_s32be,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_alaw,pcm_mulaw,adpcm_ima_wav,adpcm_ms,mp1,mp1float,mp2,mp2float,mp3,mp3float,flac,vorbis,opus,aac,alac,wmav1,wmav2,wmapro,wmalossless,wmavoice,amrnb,amrwb,ape,wavpack,tta,ac3' --enable-encoder='pcm_s16le,libmp3lame,flac' --enable-muxer='wav,mp3,flac' --enable-filter='abuffer,abuffersink,aformat,anull,aresample'
+libavutil      60.  8.100 / 60.  8.100
+libavcodec     62. 11.100 / 62. 11.100
+libavformat    62.  3.100 / 62.  3.100
+libavfilter    11.  4.100 / 11.  4.100
+libswresample   6.  1.100 /  6.  1.100
+
+Exiting with exit code 0

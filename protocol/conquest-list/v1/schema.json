@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/conquest-list/v1/schema.json",
+  "title": "Canonical conquest list project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialized",
+    "entries",
+    "globalRules",
+    "sourceExtensionsPresent",
+    "opaqueEntryCount"
+  ],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "file": { "$ref": "#/$defs/file" },
+    "entries": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "globalRules": { "$ref": "#/$defs/globalRules" },
+    "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+    "sourceExtensionsPresent": { "type": "boolean" },
+    "opaqueEntryCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "initialized": { "const": false },
+        "file": false,
+        "entries": { "type": "array", "maxItems": 0 },
+        "sourceExtensionsPresent": { "const": false },
+        "opaqueEntryCount": { "const": 0 }
+      }
+    },
+    {
+      "properties": {
+        "initialized": { "const": true },
+        "file": true
+      },
+      "required": ["file"]
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "safeText": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+    },
+    "sourceAttributes": {
+      "type": "object",
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[^\\s\\u0000-\\u001F\\u007F]+$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/safeText" }
+    },
+    "globalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worldWrap",
+        "maintenanceMoneyEnabled",
+        "maintenanceMoneyRate",
+        "maintenanceIndustryEnabled",
+        "maintenanceIndustryRate"
+      ],
+      "properties": {
+        "worldWrap": { "type": "boolean" },
+        "maintenanceMoneyEnabled": { "type": "boolean" },
+        "maintenanceMoneyRate": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "maintenanceIndustryEnabled": { "type": "boolean" },
+        "maintenanceIndustryRate": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "const": "conquestlist.xml" },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4194304
+        },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceOrdinal",
+        "displayIndex",
+        "name",
+        "sourceExtensionsPresent"
+      ],
+      "properties": {
+        "sourceOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "displayIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "name": {
+          "allOf": [
+            { "$ref": "#/$defs/safeText" },
+            { "type": "string", "minLength": 1, "maxLength": 260 }
+          ]
+        },
+        "displayOrder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+        },
+        "centerX": { "$ref": "#/$defs/safeText" },
+        "centerY": { "$ref": "#/$defs/safeText" },
+        "background": {
+          "allOf": [
+            { "$ref": "#/$defs/safeText" },
+            { "type": "string", "minLength": 1, "maxLength": 260 }
+          ]
+        },
+        "countrySelectStyle": {
+          "enum": ["original", "new"]
+        },
+        "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+        "sourceExtensionsPresent": { "type": "boolean" }
+      }
+    }
+  }
+}

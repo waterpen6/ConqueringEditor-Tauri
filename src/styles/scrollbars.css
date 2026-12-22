@@ -1,0 +1,56 @@
+:root {
+  --scrollbar-thumb: rgba(32, 122, 143, 0.34);
+  --scrollbar-thumb-hover: rgba(8, 124, 152, 0.56);
+  --scrollbar-thumb-active: rgba(6, 100, 125, 0.74);
+}
+
+:root[data-theme="dark"] {
+  --scrollbar-thumb: rgba(105, 199, 202, 0.3);
+  --scrollbar-thumb-hover: rgba(56, 212, 221, 0.5);
+  --scrollbar-thumb-active: rgba(119, 231, 222, 0.68);
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track-piece,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  transition:
+    background-color 0.2s ease,
+    border-width 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  border-width: 0;
+  background: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  border-width: 0;
+  background: var(--scrollbar-thumb-active);
+}

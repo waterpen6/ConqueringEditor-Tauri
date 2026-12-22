@@ -1,0 +1,706 @@
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) {
+  min-width: 0;
+  min-height: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) > :first-child {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) > :not(:first-child) {
+  min-width: 0;
+  max-width: 58%;
+  flex: 0 1 auto;
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) :is(h1, h2) {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) :is(.eyebrow, p:last-child) {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) .eyebrow {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 0.5625rem;
+  line-height: 1;
+}
+
+header:is(
+  .army-workspace-header,
+  .asset-library-header,
+  .card-ui-workspace-header,
+  .campaign-workspace-header,
+  .battle-presentation-header,
+  .battle-entry-header,
+  .card-workspace-header,
+  .dialogue-workspace-header,
+  .country-workspace-header,
+  .all-countries-header,
+  .diplomacy-header,
+  .commander-definitions-header,
+  .event-workspace-header,
+  .general-portraits-header,
+  .main-hud-workspace-header,
+  .interface-workspace-header,
+  .medals-workspace-header,
+  .map-presentation-header,
+  .settings-header,
+  .string-tables-header,
+  .validation-header,
+  .scenario-workspace-header
+) p:last-child:not(.eyebrow) {
+  flex: 1 1 auto;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  line-height: 1.25;
+}
+
+.diplomacy-heading > div {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+}
+
+:is(
+  .army-workspace-actions,
+  .card-workspace-actions,
+  .country-workspace-actions,
+  .all-countries-header-actions,
+  .event-workspace-actions,
+  .scenario-workspace-actions,
+  .campaign-view-switcher,
+  .map-presentation-selectors,
+  .dialogue-scenario-picker,
+  .diplomacy-context
+) {
+  min-width: 0;
+  max-width: 58%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+:is(
+  .army-workspace-actions,
+  .card-workspace-actions,
+  .country-workspace-actions,
+  .all-countries-header-actions,
+  .event-workspace-actions,
+  .scenario-workspace-actions,
+  .campaign-view-switcher,
+  .map-presentation-selectors,
+  .dialogue-scenario-picker,
+  .diplomacy-context
+)::-webkit-scrollbar {
+  display: none;
+}
+
+:is(
+  .army-workspace-actions,
+  .card-workspace-actions,
+  .country-workspace-actions,
+  .all-countries-header-actions,
+  .event-workspace-actions,
+  .scenario-workspace-actions
+) .workspace-search {
+  width: clamp(160px, 22vw, 220px);
+  min-width: 160px;
+  flex: 0 0 auto;
+}
+
+:is(.map-presentation-selectors, .dialogue-scenario-picker, .diplomacy-context) label {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+:is(.map-presentation-selectors, .dialogue-scenario-picker, .diplomacy-context) label > span {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+:is(.map-presentation-selectors, .dialogue-scenario-picker, .diplomacy-context) select {
+  min-width: 120px;
+  min-height: 42px;
+}
+
+.top-toolbar {
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  height: var(--shell-toolbar-height, 64px);
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.toolbar-brand {
+  min-width: 0;
+  max-width: 220px;
+  flex: 0 1 220px;
+  gap: 8px;
+}
+
+.toolbar-brand > div {
+  min-width: 0;
+}
+
+.toolbar-brand strong,
+.toolbar-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbar-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  padding: 3px;
+  object-fit: contain;
+  background: var(--accent-soft);
+}
+
+.toolbar-action {
+  min-height: 44px;
+}
+
+.workbench-shell {
+  top: calc(16px + var(--shell-toolbar-height, 64px));
+  right: 8px;
+  bottom: calc(12px + var(--shell-status-height, 48px));
+  left: 8px;
+  gap: 8px;
+}
+
+.workbench-shell.is-toolbar-collapsed {
+  top: 8px;
+}
+
+.workbench-shell.is-status-collapsed {
+  bottom: 8px;
+}
+
+.status-dock {
+  right: 8px;
+  bottom: 6px;
+  left: 8px;
+  height: var(--shell-status-height, 48px);
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
+.module-inspector-layer > .inspector-dock {
+  padding-top: 18px;
+}
+
+.resource-rail {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding: 0;
+}
+
+.resource-rail-scroll {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 12px;
+  scrollbar-gutter: stable;
+  border-radius: inherit;
+}
+
+.resource-rail.is-collapsed .resource-rail-scroll {
+  padding: 4px 6px 8px;
+  scrollbar-gutter: auto;
+}
+
+.resource-rail.is-collapsed .rail-item {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.resource-rail.is-collapsed .rail-item span {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .resource-rail {
+    padding: 0;
+  }
+
+  .resource-rail-scroll {
+    padding: 9px;
+  }
+}
+
+@media (max-width: 720px) {
+  header:is(
+    .army-workspace-header,
+    .asset-library-header,
+    .card-ui-workspace-header,
+    .campaign-workspace-header,
+    .battle-presentation-header,
+    .battle-entry-header,
+    .card-workspace-header,
+    .dialogue-workspace-header,
+    .country-workspace-header,
+    .all-countries-header,
+    .diplomacy-header,
+    .commander-definitions-header,
+    .event-workspace-header,
+    .general-portraits-header,
+    .main-hud-workspace-header,
+    .interface-workspace-header,
+    .medals-workspace-header,
+    .map-presentation-header,
+    .settings-header,
+    .string-tables-header,
+    .validation-header,
+    .scenario-workspace-header
+  ) {
+    min-height: 52px;
+    height: 52px;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+
+  header:is(
+    .army-workspace-header,
+    .asset-library-header,
+    .card-ui-workspace-header,
+    .campaign-workspace-header,
+    .battle-presentation-header,
+    .battle-entry-header,
+    .card-workspace-header,
+    .dialogue-workspace-header,
+    .country-workspace-header,
+    .all-countries-header,
+    .diplomacy-header,
+    .commander-definitions-header,
+    .event-workspace-header,
+    .general-portraits-header,
+    .main-hud-workspace-header,
+    .interface-workspace-header,
+    .medals-workspace-header,
+    .map-presentation-header,
+    .settings-header,
+    .string-tables-header,
+    .validation-header,
+    .scenario-workspace-header
+  ) :is(.eyebrow, p:last-child:not(.eyebrow)) {
+    display: none;
+  }
+
+  header:is(
+    .army-workspace-header,
+    .asset-library-header,
+    .card-ui-workspace-header,
+    .campaign-workspace-header,
+    .battle-presentation-header,
+    .battle-entry-header,
+    .card-workspace-header,
+    .dialogue-workspace-header,
+    .country-workspace-header,
+    .all-countries-header,
+    .diplomacy-header,
+    .commander-definitions-header,
+    .event-workspace-header,
+    .general-portraits-header,
+    .main-hud-workspace-header,
+    .interface-workspace-header,
+    .medals-workspace-header,
+    .map-presentation-header,
+    .settings-header,
+    .string-tables-header,
+    .validation-header,
+    .scenario-workspace-header
+  ) > :not(:first-child),
+  :is(
+    .army-workspace-actions,
+    .card-workspace-actions,
+    .country-workspace-actions,
+    .all-countries-header-actions,
+    .event-workspace-actions,
+    .scenario-workspace-actions,
+    .campaign-view-switcher,
+    .map-presentation-selectors,
+    .dialogue-scenario-picker,
+    .diplomacy-context
+  ) {
+    max-width: 62%;
+  }
+
+  .top-toolbar {
+    top: 6px;
+    right: 6px;
+    left: 6px;
+    height: var(--shell-toolbar-height, 64px);
+    padding: 4px 6px;
+    border-radius: 12px;
+  }
+
+  .toolbar-brand {
+    max-width: 152px;
+    flex-basis: 152px;
+  }
+
+  .toolbar-brand span {
+    max-width: 100%;
+  }
+
+  .workbench-shell,
+  .workbench-shell.has-inspector {
+    top: calc(12px + var(--shell-toolbar-height, 64px));
+    right: 6px;
+    bottom: calc(10px + var(--shell-status-height, 48px));
+    left: 6px;
+  }
+
+  .workbench-shell.is-toolbar-collapsed {
+    top: 6px;
+  }
+
+  .workbench-shell.is-status-collapsed {
+    bottom: 6px;
+  }
+
+  .resource-rail,
+  .module-inspector-layer {
+    top: calc(12px + var(--shell-toolbar-height, 64px));
+    bottom: calc(10px + var(--shell-status-height, 48px));
+  }
+
+  .resource-rail {
+    padding: 0;
+  }
+
+  .resource-rail-scroll {
+    padding: 12px;
+  }
+
+  .status-dock {
+    right: 6px;
+    bottom: 4px;
+    left: 6px;
+    height: var(--shell-status-height, 48px);
+  }
+}
+
+@media (max-height: 600px) {
+  .top-toolbar {
+    top: 4px;
+  }
+
+  .workbench-shell,
+  .workbench-shell.has-inspector {
+    top: calc(8px + var(--shell-toolbar-height, 64px));
+    bottom: calc(8px + var(--shell-status-height, 48px));
+  }
+
+  .workbench-shell.is-toolbar-collapsed {
+    top: 4px;
+  }
+
+  .workbench-shell.is-status-collapsed {
+    bottom: 4px;
+  }
+
+  .resource-rail,
+  .module-inspector-layer {
+    top: calc(8px + var(--shell-toolbar-height, 64px));
+    bottom: calc(8px + var(--shell-status-height, 48px));
+  }
+
+  .status-dock {
+    bottom: 3px;
+    height: var(--shell-status-height, 48px);
+  }
+}
+
+header.event-workspace-header {
+  min-height: 0;
+  height: auto;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+header.event-workspace-header > :first-child {
+  width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
+}
+
+header.event-workspace-header > .event-workspace-actions {
+  width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
+  justify-content: safe flex-end;
+}
+
+header.event-workspace-header .event-view-tabs {
+  width: auto;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+
+header.event-workspace-header .event-view-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+@container (max-width: 1100px) {
+  header.event-workspace-header {
+    min-height: 0;
+    height: auto;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  header.event-workspace-header > :first-child {
+    width: 100%;
+    max-width: none;
+    flex: 0 0 auto;
+  }
+
+  header.event-workspace-header > .event-workspace-actions {
+    width: 100%;
+    max-width: none;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+}
+
+@container (max-width: 900px) {
+  header.event-workspace-header > .event-workspace-actions {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  header.event-workspace-header .event-global-search {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  header.event-workspace-header .event-view-tabs {
+    flex: 1 1 auto;
+  }
+
+  header.event-workspace-header .event-workspace-tools {
+    margin-left: auto;
+  }
+}
+
+@container (max-width: 650px) {
+  header.event-workspace-header .event-view-tabs {
+    width: 100%;
+    flex: 1 1 100%;
+    overflow-x: auto;
+  }
+
+  header.event-workspace-header .event-view-tab {
+    flex: 1 0 112px;
+  }
+
+  header.event-workspace-header .event-workspace-tools {
+    width: 100%;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/battle-presentation/v1/schema.json",
+  "title": "Canonical battle presentation project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialized",
+    "battles",
+    "globalRules",
+    "sourceExtensionsPresent",
+    "opaqueBattleCount"
+  ],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "file": { "$ref": "#/$defs/file" },
+    "battles": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": { "$ref": "#/$defs/battle" }
+    },
+    "globalRules": { "$ref": "#/$defs/globalRules" },
+    "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+    "sourceExtensionsPresent": { "type": "boolean" },
+    "opaqueBattleCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "initialized": { "const": false },
+        "file": false,
+        "battles": { "type": "array", "maxItems": 0 },
+        "sourceExtensionsPresent": { "const": false },
+        "opaqueBattleCount": { "const": 0 }
+      }
+    },
+    {
+      "properties": {
+        "initialized": { "const": true },
+        "file": true,
+        "battles": { "type": "array", "minItems": 1 }
+      },
+      "required": ["file"]
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceAttributes": {
+      "type": "object",
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[^\\s\\u0000-\\u001F\\u007F]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 4096,
+        "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+      }
+    },
+    "globalRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "worldWrap",
+        "maintenanceMoneyEnabled",
+        "maintenanceMoneyRate",
+        "maintenanceIndustryEnabled",
+        "maintenanceIndustryRate"
+      ],
+      "properties": {
+        "worldWrap": { "type": "boolean" },
+        "maintenanceMoneyEnabled": { "type": "boolean" },
+        "maintenanceMoneyRate": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "maintenanceIndustryEnabled": { "type": "boolean" },
+        "maintenanceIndustryRate": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "const": "battlelist.xml" },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4194304
+        },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "coverAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "managed", "available"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "managed": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "format": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 20971520 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "editingBlockedReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "available": { "const": true } },
+            "required": ["available"]
+          },
+          "then": {
+            "required": ["byteLength", "sha256"],
+            "properties": {
+              "byteLength": true,
+              "sha256": true
+            }
+          }
+        }
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["series", "level"],
+      "properties": {
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z-]+$"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "rawText": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+    },
+    "rawNumber": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]*$"
+    },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceExtensionsPresent"],
+      "properties": {
+        "sourceOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+        },
+        "x": { "$ref": "#/$defs/rawNumber" },
+        "y": { "$ref": "#/$defs/rawNumber" },
+        "rotation": { "$ref": "#/$defs/rawNumber" },
+        "scale": { "$ref": "#/$defs/rawNumber" },
+        "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+        "sourceExtensionsPresent": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "type": "object",
+              "properties": { "sourceOrdinal": true },
+              "required": ["sourceOrdinal"]
+            }
+          },
+          "then": {
+            "required": ["name", "x", "y"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "x": { "type": "string", "minLength": 1 },
+              "y": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "markerList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourcePresent", "markers", "sourceExtensionsPresent"],
+      "properties": {
+        "sourcePresent": { "type": "boolean" },
+        "markers": {
+          "type": "array",
+          "maxItems": 4096,
+          "items": { "$ref": "#/$defs/marker" }
+        },
+        "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+        "sourceExtensionsPresent": { "type": "boolean" },
+        "editingBlockedReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "sourcePresent": { "const": false } },
+            "required": ["sourcePresent"]
+          },
+          "then": {
+            "properties": { "markers": { "type": "array", "maxItems": 0 } }
+          }
+        }
+      ]
+    },
+    "battle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "series",
+        "level",
+        "victoryCondition",
+        "greatVictoryCondition",
+        "titleVisible",
+        "flags",
+        "arrows",
+        "sourceExtensionsPresent"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[A-Za-z-]+\\s+[1-9][0-9]*$"
+        },
+        "series": { "$ref": "#/$defs/identity/properties/series" },
+        "level": { "$ref": "#/$defs/identity/properties/level" },
+        "displayOrder": { "$ref": "#/$defs/rawNumber" },
+        "centerX": { "$ref": "#/$defs/rawNumber" },
+        "centerY": { "$ref": "#/$defs/rawNumber" },
+        "age": {
+          "allOf": [
+            { "$ref": "#/$defs/rawText" },
+            { "type": "string", "maxLength": 64 }
+          ]
+        },
+        "ageX": { "$ref": "#/$defs/rawNumber" },
+        "ageY": { "$ref": "#/$defs/rawNumber" },
+        "victory": { "$ref": "#/$defs/rawNumber" },
+        "greatVictory": { "$ref": "#/$defs/rawNumber" },
+        "victoryCondition": {
+          "enum": ["eliminateEnemies", "occupyArea", "defeatArmy"]
+        },
+        "victoryTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?:[0-9]+|area:[0-9]+:army:[0-9]+)$"
+        },
+        "greatVictoryCondition": {
+          "enum": ["eliminateEnemies", "occupyArea", "defeatArmy", "turnLimit"]
+        },
+        "greatVictoryTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?:[0-9]+|area:[0-9]+:army:[0-9]+)$"
+        },
+        "title": { "$ref": "#/$defs/rawText" },
+        "titleVisible": { "type": "boolean" },
+        "panelMode": {
+          "allOf": [
+            { "$ref": "#/$defs/rawText" },
+            { "type": "string", "maxLength": 64 }
+          ]
+        },
+        "buttonImage": {
+          "allOf": [
+            { "$ref": "#/$defs/rawText" },
+            { "type": "string", "maxLength": 260 }
+          ]
+        },
+        "titleImage": {
+          "allOf": [
+            { "$ref": "#/$defs/rawText" },
+            { "type": "string", "maxLength": 260 }
+          ]
+        },
+        "background": {
+          "allOf": [
+            { "$ref": "#/$defs/rawText" },
+            { "type": "string", "maxLength": 260 }
+          ]
+        },
+        "coverAsset": { "$ref": "#/$defs/coverAsset" },
+        "flags": { "$ref": "#/$defs/markerList" },
+        "arrows": { "$ref": "#/$defs/markerList" },
+        "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" },
+        "sourceExtensionsPresent": { "type": "boolean" }
+      }
+    },
+    "referenceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "version",
+        "sourceRepository",
+        "relativePath",
+        "byteLength",
+        "sha256",
+        "battleCount",
+        "flagCount",
+        "arrowCount",
+        "series",
+        "lexicalSentinels"
+      ],
+      "properties": {
+        "kind": { "const": "battle-presentation-reference" },
+        "version": { "const": 1 },
+        "sourceRepository": { "const": "Remake" },
+        "relativePath": { "const": "app/src/main/assets/battlelist.xml" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "battleCount": { "type": "integer", "minimum": 1, "maximum": 2000 },
+        "flagCount": { "type": "integer", "minimum": 0 },
+        "arrowCount": { "type": "integer", "minimum": 0 },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "battleCount"],
+            "properties": {
+              "id": { "$ref": "#/$defs/identity/properties/series" },
+              "battleCount": { "type": "integer", "minimum": 1, "maximum": 2000 }
+            }
+          }
+        },
+        "lexicalSentinels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trailingWhitespace", "age", "emptyScale", "decimalRotations"],
+          "properties": {
+            "trailingWhitespace": { "const": "365 " },
+            "age": { "const": "1940.10" },
+            "emptyScale": { "const": "" },
+            "decimalRotations": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/rawNumber" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

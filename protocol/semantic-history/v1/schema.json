@@ -1,0 +1,1144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/semantic-history/v1/schema.json",
+  "title": "Semantic history v1",
+  "oneOf": [
+    { "$ref": "#/$defs/sessionManifest" },
+    { "$ref": "#/$defs/historyEvent" }
+  ],
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "pathText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "workingCopyLocator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\/$).+$"
+    },
+    "jsonSafeRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sessionManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "sessionId",
+        "ownerPid",
+        "projectRoot",
+        "workingCopyRoot",
+        "createdAtUnixMs"
+      ],
+      "properties": {
+        "version": { "const": 1 },
+        "kind": { "const": "semantic-history-session" },
+        "sessionId": { "$ref": "#/$defs/stableId" },
+        "ownerPid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "projectRoot": { "$ref": "#/$defs/pathText" },
+        "workingCopyRoot": { "$ref": "#/$defs/pathText" },
+        "createdAtUnixMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "historyEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "sessionId",
+        "sequence",
+        "recordedAtUnixMs",
+        "previousHash",
+        "payload",
+        "hash"
+      ],
+      "properties": {
+        "version": { "const": 1 },
+        "kind": { "const": "semantic-history-event" },
+        "sessionId": { "$ref": "#/$defs/stableId" },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recordedAtUnixMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "previousHash": { "$ref": "#/$defs/sha256" },
+        "payload": { "$ref": "#/$defs/eventPayload" },
+        "hash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "eventPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationId",
+        "action",
+        "revisionBefore",
+        "revisionAfter"
+      ],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/stableId" },
+        "action": {
+          "enum": [
+            "session-started",
+            "import",
+            "record",
+            "undo",
+            "redo",
+            "save",
+            "deploy",
+            "state-transition"
+          ]
+        },
+        "revisionBefore": { "$ref": "#/$defs/jsonSafeRevision" },
+        "revisionAfter": { "$ref": "#/$defs/jsonSafeRevision" },
+        "editId": { "$ref": "#/$defs/stableId" },
+        "descriptor": {
+          "type": "object",
+          "allOf": [
+            {
+              "if": {
+                "properties": { "kind": { "const": "battle-presentation" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/battlePresentationDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "battle-entry-atlases" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/battleEntryAtlasDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "app-build-identity" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/appBuildIdentityDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-dialogues" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioDialoguesDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "map-physical-edge" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/mapPhysicalEdgeDescriptor" }
+            },
+            {
+              "if": { "properties": { "kind": { "const": "map-passage" } }, "required": ["kind"] },
+              "then": { "$ref": "#/$defs/mapPassageDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "enum": ["map-area-economy-batch", "map-area-terrain-batch", "map-area-movement-cost-batch", "map-area-unit-capacity-batch"] } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/mapAreaEconomyBatchDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "map-wrap-x" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/mapWrapXDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "map-presentation" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/mapPresentationDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "map-presentation-asset" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/mapPresentationAssetDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-maintenance" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioMaintenanceDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-tax" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioTaxDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "event-trigger" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/eventTriggerDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-lifecycle" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioLifecycleDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-world-wrap" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioWorldWrapDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-area-enable" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioAreaEnableDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "scenario-area-brush" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/scenarioAreaBrushDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "string-tables" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/stringTablesDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "general-portraits" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/generalPortraitsDescriptor" }
+            },
+            {
+              "if": {
+                "properties": { "kind": { "const": "commander-definitions" } },
+                "required": ["kind"]
+              },
+              "then": { "$ref": "#/$defs/commanderDefinitionsDescriptor" }
+            }
+          ]
+        },
+        "resourceChanges": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": { "$ref": "#/$defs/resourceChange" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "action": { "const": "record" } },
+            "required": ["action"]
+          },
+          "then": {
+            "properties": {
+              "editId": { "$ref": "#/$defs/stableId" },
+              "descriptor": { "type": "object" }
+            },
+            "required": ["editId", "descriptor"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "action": { "enum": ["undo", "redo"] } },
+            "required": ["action"]
+          },
+          "then": {
+            "properties": {
+              "editId": { "$ref": "#/$defs/stableId" },
+              "descriptor": false
+            },
+            "required": ["editId"],
+            "additionalProperties": true
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "session-started",
+                  "import",
+                  "save",
+                  "deploy",
+                  "state-transition"
+                ]
+              }
+            },
+            "required": ["action"]
+          },
+          "then": {
+            "properties": {
+              "editId": false,
+              "descriptor": false
+            }
+          }
+        }
+      ]
+    },
+    "resourceChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId"],
+      "properties": {
+        "resourceId": { "$ref": "#/$defs/stableId" },
+        "before": { "$ref": "#/$defs/resource" },
+        "beforeContentHashes": { "$ref": "#/$defs/contentHashes" },
+        "after": { "$ref": "#/$defs/resource" },
+        "afterContentHashes": { "$ref": "#/$defs/contentHashes" }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "before": { "$ref": "#/$defs/resource" }
+          },
+          "required": ["before"]
+        },
+        {
+          "properties": {
+            "after": { "$ref": "#/$defs/resource" }
+          },
+          "required": ["after"]
+        }
+      ],
+      "dependentRequired": {
+        "before": ["beforeContentHashes"],
+        "beforeContentHashes": ["before"],
+        "after": ["afterContentHashes"],
+        "afterContentHashes": ["after"]
+      }
+    },
+    "contentHashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currentVersionHash", "savedVersionHash"],
+      "properties": {
+        "currentVersionHash": { "$ref": "#/$defs/sha256" },
+        "savedVersionHash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "battlePresentationDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "affectedBattles",
+        "beforeInitialized",
+        "afterInitialized",
+        "beforeBattleCount",
+        "afterBattleCount",
+        "beforeFileSha256",
+        "afterFileSha256",
+        "beforeCoverAssets",
+        "afterCoverAssets"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "battle-presentation" },
+        "importId": { "const": "project-battle-presentation" },
+        "affectedBattles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2000,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+          }
+        },
+        "beforeInitialized": { "type": "boolean" },
+        "afterInitialized": { "type": "boolean" },
+        "beforeBattleCount": { "type": "integer", "minimum": 0, "maximum": 2000 },
+        "afterBattleCount": { "type": "integer", "minimum": 0, "maximum": 2000 },
+        "beforeFileSha256": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/sha256" }
+          ]
+        },
+        "afterFileSha256": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/sha256" }
+          ]
+        },
+        "beforeCoverAssets": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": { "$ref": "#/$defs/battlePresentationCoverEvidence" }
+        },
+        "afterCoverAssets": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": { "$ref": "#/$defs/battlePresentationCoverEvidence" }
+        }
+      }
+    },
+    "scenarioDialoguesDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "beforeDialogueCount",
+        "afterDialogueCount"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-dialogues" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "beforeDialogueCount": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "afterDialogueCount": { "type": "integer", "minimum": 0, "maximum": 1000 }
+      }
+    },
+    "mapPresentationDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "kind", "importId", "mapId", "dirtyChunks"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "map-presentation" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "dirtyChunks": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "mapWrapXDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "mapId",
+        "beforeWrapX",
+        "afterWrapX",
+        "dirtyChunks"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "map-wrap-x" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "beforeWrapX": { "type": "boolean" },
+        "afterWrapX": { "type": "boolean" },
+        "dirtyChunks": { "type": "array", "maxItems": 0 }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "beforeWrapX": { "const": false },
+            "afterWrapX": { "const": true }
+          }
+        },
+        {
+          "properties": {
+            "beforeWrapX": { "const": true },
+            "afterWrapX": { "const": false }
+          }
+        }
+      ]
+    },
+    "mapPresentationAssetDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "mapId",
+        "target",
+        "relativePath",
+        "beforeSha256",
+        "afterSha256",
+        "dirtyChunks"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "map-presentation-asset" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "target": {
+          "$ref": "../../editor-command/v1/schema.json#/$defs/mapPresentationAssetTarget"
+        },
+        "relativePath": { "$ref": "#/$defs/workingCopyLocator" },
+        "beforeSha256": { "$ref": "#/$defs/sha256" },
+        "afterSha256": { "$ref": "#/$defs/sha256" },
+        "dirtyChunks": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "mapPassageDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "mapId",
+        "leftAreaId",
+        "rightAreaId",
+        "dirtyChunks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "map-passage"
+        },
+        "importId": {
+          "$ref": "#/$defs/stableId"
+        },
+        "mapId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "leftAreaId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "rightAreaId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "dirtyChunks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mapId",
+              "chunkX",
+              "chunkY"
+            ],
+            "properties": {
+              "mapId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "chunkX": {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+              },
+              "chunkY": {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+              }
+            }
+          }
+        }
+      }
+    },
+    "mapPhysicalEdgeDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "mapId",
+        "leftAreaId",
+        "rightAreaId",
+        "beforeConnected",
+        "afterConnected",
+        "beforeBlocked",
+        "afterBlocked",
+        "dirtyChunks"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "map-physical-edge" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "leftAreaId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "rightAreaId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "beforeConnected": { "type": "boolean" },
+        "afterConnected": { "type": "boolean" },
+        "beforeBlocked": { "type": "boolean" },
+        "afterBlocked": { "const": false },
+        "dirtyChunks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mapId", "chunkX", "chunkY"],
+            "properties": {
+              "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+              "chunkX": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+              "chunkY": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 }
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "beforeConnected": { "const": false },
+            "afterConnected": { "const": true },
+            "beforeBlocked": { "const": false }
+          }
+        },
+        {
+          "properties": {
+            "beforeConnected": { "const": true },
+            "afterConnected": { "const": false }
+          }
+        }
+      ]
+    },
+    "mapAreaEconomyBatchDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "kind", "importId", "mapId", "affectedAreaIds", "dirtyChunks"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "enum": ["map-area-economy-batch", "map-area-terrain-batch", "map-area-movement-cost-batch", "map-area-unit-capacity-batch"] },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "affectedAreaIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32767,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 32766 }
+        },
+        "dirtyChunks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mapId", "chunkX", "chunkY"],
+            "properties": {
+              "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+              "chunkX": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+              "chunkY": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 }
+            }
+          }
+        }
+      }
+    },
+    "scenarioMaintenanceDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-maintenance" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "before": { "$ref": "../../scenario-xml/v5/schema.json#/$defs/maintenance" },
+        "after": { "$ref": "../../scenario-xml/v5/schema.json#/$defs/maintenance" }
+      }
+    },
+    "scenarioTaxDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-tax" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "before": { "$ref": "../../scenario-xml/v6/schema.json#/$defs/taxRules" },
+        "after": { "$ref": "../../scenario-xml/v6/schema.json#/$defs/taxRules" }
+      }
+    },
+    "eventTriggerDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioIndex",
+        "eventIndex",
+        "eventId",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "event-trigger" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioIndex": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "eventIndex": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "eventId": { "type": "string", "maxLength": 160 },
+        "before": { "$ref": "../../editor-command/v1/schema.json#/$defs/eventTriggerRules" },
+        "after": { "$ref": "../../editor-command/v1/schema.json#/$defs/eventTriggerRules" }
+      }
+    },
+    "scenarioLifecycleDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "fileName",
+        "mode",
+        "mapId",
+        "areasEnable",
+        "beforePresent",
+        "afterPresent",
+        "updatesConquestList",
+        "updatesBattlePresentation",
+        "updatesStringTables",
+        "relatedEventImportId"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-lifecycle" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)$"
+        },
+        "fileName": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)\\.[Xx][Mm][Ll]$"
+        },
+        "mode": { "enum": ["conquest", "battle"] },
+        "mapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+        "areasEnable": {
+          "type": "string",
+          "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)\\.[Bb][Ii][Nn]$"
+        },
+        "beforePresent": { "type": "boolean" },
+        "afterPresent": { "type": "boolean" },
+        "updatesConquestList": { "type": "boolean" },
+        "updatesBattlePresentation": { "type": "boolean" },
+        "updatesStringTables": { "type": "boolean" },
+        "relatedEventImportId": {
+          "oneOf": [
+            { "$ref": "#/$defs/stableId" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "beforePresent": { "const": false },
+                "afterPresent": { "const": true }
+              }
+            },
+            {
+              "properties": {
+                "beforePresent": { "const": true },
+                "afterPresent": { "const": false }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": { "mode": { "const": "conquest" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "updatesConquestList": { "const": true },
+              "updatesBattlePresentation": { "const": false },
+              "updatesStringTables": { "const": true }
+            }
+          },
+          "else": {
+            "properties": {
+              "updatesConquestList": { "const": false },
+              "updatesBattlePresentation": { "const": true },
+              "updatesStringTables": { "const": false }
+            }
+          }
+        }
+      ]
+    },
+    "scenarioWorldWrapDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "beforeEnabled",
+        "afterEnabled",
+        "eligibility"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-world-wrap" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "beforeEnabled": { "type": "boolean" },
+        "afterEnabled": { "type": "boolean" },
+        "eligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "beforeEnabled": { "const": false },
+            "afterEnabled": { "const": true },
+            "eligibility": {
+              "allOf": [
+                { "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility" },
+                {
+                  "type": "object",
+                  "properties": { "eligible": { "const": true } }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "beforeEnabled": { "const": true },
+            "afterEnabled": { "const": false }
+          }
+        }
+      ]
+    },
+    "scenarioAreaEnableDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "areaId",
+        "fileName",
+        "beforeEnabled",
+        "afterEnabled",
+        "beforeEligibility",
+        "afterEligibility"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-area-enable" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "fileName": {
+          "$ref": "../../scenario-area-enable/v1/schema.json#/$defs/safeFileName"
+        },
+        "beforeEnabled": { "type": "boolean" },
+        "afterEnabled": { "type": "boolean" },
+        "beforeEligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        },
+        "afterEligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "beforeEnabled": { "const": false },
+            "afterEnabled": { "const": true }
+          }
+        },
+        {
+          "properties": {
+            "beforeEnabled": { "const": true },
+            "afterEnabled": { "const": false }
+          }
+        }
+      ]
+    },
+    "scenarioAreaBrushDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "scenarioId",
+        "countryId",
+        "areaIds",
+        "createdAreaIds",
+        "fileName",
+        "beforeEnabledAreaCount",
+        "afterEnabledAreaCount"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "scenario-area-brush" },
+        "importId": { "$ref": "#/$defs/stableId" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "countryId": { "$ref": "../../scenario-xml/v2/schema.json#/$defs/countryId" },
+        "areaIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32767,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 32766 }
+        },
+        "createdAreaIds": {
+          "type": "array",
+          "maxItems": 32767,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 32766 }
+        },
+        "fileName": {
+          "$ref": "../../scenario-area-enable/v1/schema.json#/$defs/safeFileName"
+        },
+        "beforeEnabledAreaCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32767
+        },
+        "afterEnabledAreaCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32767
+        }
+      }
+    },
+    "stringTablesDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "affectedCoordinates",
+        "beforeComplete",
+        "afterComplete",
+        "beforeFileCount",
+        "afterFileCount"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "string-tables" },
+        "importId": { "const": "project-string-tables" },
+        "affectedCoordinates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1300,
+            "pattern": "^project-string-tables:stringtable_(?:cn|en|ja|kr|ru|tw)(?:_iPad)?\\.xml:[\\s\\S]+$"
+          }
+        },
+        "beforeComplete": { "type": "boolean" },
+        "afterComplete": { "type": "boolean" },
+        "beforeFileCount": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "afterFileCount": { "type": "integer", "minimum": 0, "maximum": 12 }
+      }
+    },
+    "generalPortraitsDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "beforeComplete",
+        "afterComplete",
+        "beforePortraitCount",
+        "afterPortraitCount"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "general-portraits" },
+        "importId": { "const": "project-general-portraits" },
+        "beforeComplete": { "const": true },
+        "afterComplete": { "const": true },
+        "beforePortraitCount": { "type": "integer", "minimum": 0, "maximum": 1024 },
+        "afterPortraitCount": { "type": "integer", "minimum": 0, "maximum": 1024 }
+      }
+    },
+    "commanderDefinitionsDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "beforeInitialized",
+        "afterInitialized",
+        "beforeCommanderCount",
+        "afterCommanderCount",
+        "beforeFileSha256",
+        "afterFileSha256"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "commander-definitions" },
+        "importId": { "const": "project-commander-definitions" },
+        "beforeInitialized": { "const": true },
+        "afterInitialized": { "const": true },
+        "beforeCommanderCount": { "type": "integer", "minimum": 0, "maximum": 1024 },
+        "afterCommanderCount": { "type": "integer", "minimum": 0, "maximum": 1024 },
+        "beforeFileSha256": { "$ref": "#/$defs/sha256" },
+        "afterFileSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "battleEntryAtlasDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "beforeComplete",
+        "afterComplete",
+        "beforeFiles",
+        "afterFiles"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "battle-entry-atlases" },
+        "importId": { "const": "project-battle-entry-atlases" },
+        "beforeComplete": { "const": true },
+        "afterComplete": { "const": true },
+        "beforeFiles": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/file"
+          }
+        },
+        "afterFiles": {
+          "type": "array",
+          "minItems": 14,
+          "maxItems": 14,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../../battle-entry-atlases/v1/schema.json#/$defs/file"
+          }
+        }
+      }
+    },
+    "appBuildIdentityDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "importId",
+        "beforeSynchronized",
+        "afterSynchronized",
+        "beforeFiles",
+        "afterFiles"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "const": "app-build-identity" },
+        "importId": { "const": "project-app-build-identity" },
+        "beforeSynchronized": { "type": "boolean" },
+        "afterSynchronized": { "type": "boolean" },
+        "beforeFiles": {
+          "$ref": "../../app-build-identity/v1/schema.json#/$defs/fileContracts"
+        },
+        "afterFiles": {
+          "$ref": "../../app-build-identity/v1/schema.json#/$defs/fileContracts"
+        }
+      }
+    },
+    "battlePresentationCoverEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "asset"],
+      "properties": {
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "asset": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/coverAsset"
+        }
+      }
+    },
+    "resource": {
+      "$ref": "../../project-session-checkpoint/v1/schema.json#/$defs/resource"
+    }
+  }
+}

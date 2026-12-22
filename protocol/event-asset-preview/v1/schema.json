@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/event-asset-preview/v1/schema.json",
+  "title": "Scenario event asset preview request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "operationId", "expectedRevision", "payload"],
+  "properties": {
+    "apiVersion": { "const": 1 },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload": { "$ref": "#/$defs/payload" }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importId", "relativePath"],
+      "properties": {
+        "importId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 72,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "relativePath": { "$ref": "#/$defs/mediaPath" }
+      }
+    },
+    "mediaPath": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^event_images/[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,8}\\.(?:png|jpg|jpeg|webp)$"
+        },
+        {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^event_media/[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,8}\\.(?:png|jpg|jpeg|webp|mp3|ogg|wav)$"
+        },
+        {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^event_popup/[^\\\\/:\\u0000-\\u001F\\u007F]+(?:/[^\\\\/:\\u0000-\\u001F\\u007F]+){0,8}\\.(?:png|jpg|jpeg|webp)$"
+        }
+      ]
+    }
+  }
+}

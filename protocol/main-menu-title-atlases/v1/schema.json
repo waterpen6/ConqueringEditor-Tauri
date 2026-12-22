@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/main-menu-title-atlases/v1/schema.json",
+  "title": "Canonical main menu title atlas project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "complete", "synchronized", "atlases", "missingPaths"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "complete": { "type": "boolean" },
+    "synchronized": { "type": "boolean" },
+    "atlases": {
+      "type": "array",
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/atlas" }
+    },
+    "missingPaths": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/path" }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": false },
+        "complete": { "const": false },
+        "synchronized": { "const": false },
+        "atlases": { "type": "array", "maxItems": 0 },
+        "missingPaths": { "type": "array", "minItems": 4, "maxItems": 4 }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": true },
+        "complete": { "const": false },
+        "synchronized": { "const": false },
+        "atlases": { "type": "array", "maxItems": 1 },
+        "missingPaths": { "type": "array", "minItems": 1, "maxItems": 3 }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": true },
+        "complete": { "const": true },
+        "atlases": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "allOf": [
+            {
+              "contains": { "type": "object", "properties": { "locale": { "const": "zhCn" } }, "required": ["locale"] },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": { "type": "object", "properties": { "locale": { "const": "default" } }, "required": ["locale"] },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "missingPaths": { "type": "array", "maxItems": 0 }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "path": {
+      "enum": [
+        "title_cn_hd.xml",
+        "title_cn_hd.png",
+        "title_hd.xml",
+        "title_hd.png"
+      ]
+    },
+    "atlas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locale",
+        "xmlPath",
+        "texturePath",
+        "spriteName",
+        "width",
+        "height",
+        "refX",
+        "refY",
+        "xmlByteLength",
+        "xmlSha256",
+        "textureByteLength",
+        "textureSha256",
+        "sourceExtensionsPresent"
+      ],
+      "properties": {
+        "locale": { "enum": ["zhCn", "default"] },
+        "xmlPath": { "enum": ["title_cn_hd.xml", "title_hd.xml"] },
+        "texturePath": { "enum": ["title_cn_hd.png", "title_hd.png"] },
+        "spriteName": { "const": "title.png" },
+        "width": { "const": 989 },
+        "height": { "const": 204 },
+        "refX": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+        "refY": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+        "xmlByteLength": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "xmlSha256": { "$ref": "#/$defs/sha256" },
+        "textureByteLength": { "type": "integer", "minimum": 1, "maximum": 8388608 },
+        "textureSha256": { "$ref": "#/$defs/sha256" },
+        "sourceExtensionsPresent": { "type": "boolean" }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "locale": { "const": "zhCn" },
+            "xmlPath": { "const": "title_cn_hd.xml" },
+            "texturePath": { "const": "title_cn_hd.png" }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "locale": { "const": "default" },
+            "xmlPath": { "const": "title_hd.xml" },
+            "texturePath": { "const": "title_hd.png" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-xml/v2/schema.json",
+  "title": "Canonical Remake Scenario XML Projection v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "fileName",
+    "mode",
+    "mapId",
+    "areasEnable",
+    "worldWrap",
+    "countries",
+    "areas"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "fileName": {
+      "type": "string",
+      "pattern": "^(?:conquest_[0-9]+|battle_[A-Za-z-]+[0-9]+)\\.[Xx][Mm][Ll]$"
+    },
+    "mode": { "enum": ["conquest", "battle"] },
+    "mapId": { "$ref": "#/$defs/u32Id" },
+    "areasEnable": { "type": ["string", "null"] },
+    "worldWrap": { "type": "boolean" },
+    "countries": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "#/$defs/country" }
+    },
+    "areas": {
+      "type": "object",
+      "maxProperties": 32767,
+      "patternProperties": {
+        "^[0-9]+$": { "$ref": "#/$defs/area" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "u32Id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "countryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!\\s)[^\\u0000-\\u001F\\u007F-\\u009F]*\\S$"
+    },
+    "countryText128": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"
+    },
+    "countryText200": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"
+    },
+    "countryText64": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"
+    },
+    "countryText32": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]*$"
+    },
+    "u32String": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "u8String": {
+      "type": "string",
+      "pattern": "^0*(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$"
+    },
+    "decimalString": {
+      "type": "string",
+      "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+    },
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "label",
+        "commander",
+        "ai",
+        "defeated",
+        "taxFactor",
+        "money",
+        "industry",
+        "techLevel",
+        "alliance",
+        "red",
+        "green",
+        "blue",
+        "alpha"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/countryId" },
+        "name": { "$ref": "#/$defs/countryText128" },
+        "label": { "$ref": "#/$defs/countryText200" },
+        "commander": { "$ref": "#/$defs/countryText128" },
+        "ai": { "$ref": "#/$defs/countryText64" },
+        "defeated": { "$ref": "#/$defs/countryText64" },
+        "taxFactor": { "$ref": "#/$defs/decimalString" },
+        "money": { "$ref": "#/$defs/u32String" },
+        "industry": { "$ref": "#/$defs/u32String" },
+        "techLevel": { "$ref": "#/$defs/u8String" },
+        "alliance": { "$ref": "#/$defs/countryText32" },
+        "red": { "$ref": "#/$defs/u8String" },
+        "green": { "$ref": "#/$defs/u8String" },
+        "blue": { "$ref": "#/$defs/u8String" },
+        "alpha": { "$ref": "#/$defs/u8String" }
+      }
+    },
+    "construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "level"],
+      "properties": {
+        "kind": { "enum": ["none", "city", "industry", "airport"] },
+        "level": { "type": "integer", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "army": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instanceId",
+        "unitType",
+        "level",
+        "cards",
+        "strength",
+        "hp",
+        "maxHp",
+        "movement",
+        "minAttack",
+        "maxAttack",
+        "exp",
+        "active",
+        "direction",
+        "morale",
+        "moraleUpTurn",
+        "sourceAttributes"
+      ],
+      "properties": {
+        "instanceId": { "type": "string", "pattern": "^area:[0-9]+:army:[0-3]$" },
+        "unitType": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "level": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "cards": { "type": "integer", "minimum": 0, "maximum": 15 },
+        "strength": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "hp": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "maxHp": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "movement": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 },
+        "minAttack": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "maxAttack": { "type": ["integer", "null"], "minimum": 0, "maximum": 9999 },
+        "exp": { "type": ["integer", "null"], "minimum": 0, "maximum": 999999 },
+        "active": { "type": ["boolean", "null"] },
+        "direction": { "enum": [-1, 1, null] },
+        "morale": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "moraleUpTurn": { "type": ["integer", "null"], "minimum": 0, "maximum": 99 },
+        "sourceAttributes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "countryId", "construction", "installation", "armies"],
+      "properties": {
+        "id": { "$ref": "#/$defs/u32Id" },
+        "countryId": { "type": "string" },
+        "construction": { "$ref": "#/$defs/construction" },
+        "installation": {
+          "enum": ["none", "fort", "entrenchment", "antiaircraft", "radar"]
+        },
+        "armies": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/army" }
+        }
+      }
+    }
+  }
+}

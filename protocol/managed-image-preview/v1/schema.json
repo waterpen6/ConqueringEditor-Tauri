@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/managed-image-preview/v1/schema.json",
+  "title": "Managed image preview request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "operationId", "expectedRevision", "payload"],
+  "properties": {
+    "apiVersion": { "const": 1 },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload": { "$ref": "#/$defs/payload" }
+  },
+  "$defs": {
+    "payload": {
+      "oneOf": [
+        { "$ref": "#/$defs/battleEntryPayload" },
+        { "$ref": "#/$defs/mainMenuBackgroundPayload" },
+        { "$ref": "#/$defs/mainMenuTitleAtlasPayload" },
+        { "$ref": "#/$defs/generalPortraitPayload" },
+        { "$ref": "#/$defs/campaignCardAtlasPayload" },
+        { "$ref": "#/$defs/appIconPayload" },
+        { "$ref": "#/$defs/cardUiPayload" },
+        { "$ref": "#/$defs/mainHudPayload" }
+      ]
+    },
+    "battleEntryPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-battle-entry-atlases" },
+        "selector": {
+          "oneOf": [
+            { "$ref": "#/$defs/buttonSelector" },
+            { "$ref": "#/$defs/titleSelector" }
+          ]
+        }
+      }
+    },
+    "mainMenuBackgroundPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-main-menu-backgrounds" },
+        "selector": { "$ref": "#/$defs/mainMenuBackgroundSelector" }
+      }
+    },
+    "mainMenuTitleAtlasPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-main-menu-title-atlases" },
+        "selector": { "$ref": "#/$defs/mainMenuTitleAtlasSelector" }
+      }
+    },
+    "generalPortraitPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-general-portraits" },
+        "selector": { "$ref": "#/$defs/generalPortraitSelector" }
+      }
+    },
+    "appIconPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-app-icons" },
+        "selector": { "$ref": "#/$defs/appIconSelector" }
+      }
+    },
+    "campaignCardAtlasPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-campaign-card-atlases" },
+        "selector": { "$ref": "#/$defs/campaignCardAtlasSelector" }
+      }
+    },
+    "cardUiPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-card-ui" },
+        "selector": { "$ref": "#/$defs/cardUiSelector" }
+      }
+    },
+    "mainHudPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-main-hud" },
+        "selector": { "$ref": "#/$defs/mainHudSelector" }
+      }
+    },
+    "buttonSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "identity"],
+      "properties": {
+        "kind": { "const": "button" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        }
+      }
+    },
+    "titleSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "identity", "locale"],
+      "properties": {
+        "kind": { "const": "title" },
+        "identity": {
+          "$ref": "../../battle-presentation/v1/schema.json#/$defs/identity"
+        },
+        "locale": { "enum": ["default", "zhCn", "zhTw", "ja", "ko", "ru"] }
+      }
+    },
+    "mainMenuBackgroundSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot"],
+      "properties": {
+        "slot": { "enum": ["standard", "wide", "ultraWide", "tablet"] }
+      }
+    },
+    "mainMenuTitleAtlasSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locale"],
+      "properties": {
+        "locale": { "enum": ["zhCn", "default"] }
+      }
+    },
+    "generalPortraitSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    },
+    "appIconSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["density", "shape"],
+      "properties": {
+        "density": { "enum": ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"] },
+        "shape": { "enum": ["standard", "round"] }
+      }
+    },
+    "campaignCardAtlasSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["series", "layer"],
+      "properties": {
+        "series": { "enum": ["axis", "allies", "wto", "nato"] },
+        "layer": { "enum": ["base", "title", "composition"] }
+      }
+    },
+    "cardUiSelector": {
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["slot"],
+          "properties": {
+            "slot": {
+              "enum": [
+                "element/background",
+                "element/tabs",
+                "element/cardList",
+                "element/cardSlot",
+                "element/description",
+                "element/resources",
+                "element/back",
+                "element/confirm",
+                "material/army",
+                "material/navy",
+                "material/airforce",
+                "material/development",
+                "material/strategy"
+              ]
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": ["cardId", "layer"],
+          "properties": {
+            "cardId": { "type": "integer", "minimum": 0, "maximum": 127 },
+            "layer": { "enum": ["background", "text"] }
+          }
+        }
+      ]
+    },
+    "mainHudSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element"],
+      "properties": {
+        "element": {
+          "enum": ["round", "card", "pause", "resources", "tileInfo", "armySelector"]
+        }
+      }
+    }
+  }
+}

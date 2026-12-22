@@ -1,0 +1,60 @@
+.resource-layout-workspace.round-start-ui-workspace {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.resource-layout-workspace > :is(.card-ui-layout, .main-hud-layout) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content max-content max-content;
+  align-content: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+
+.resource-layout-workspace :is(.card-ui-stage, .main-hud-stage) {
+  order: 1;
+  height: var(--preview-stage-height, clamp(320px, 48vh, 560px));
+  min-height: 280px;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.resource-layout-workspace .resource-display-settings {
+  order: 2;
+  grid-column: 1 / -1;
+}
+
+.resource-layout-workspace :is(.card-ui-layer-panel, .main-hud-layer-panel) {
+  order: 3;
+  max-height: none;
+  min-height: min-content;
+  overflow: visible;
+}
+
+.resource-layout-workspace .card-ui-layer-panel section,
+.resource-layout-workspace .main-hud-layer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 6px;
+  overflow: visible;
+}
+
+.resource-layout-workspace .card-ui-layer-panel h3 {
+  grid-column: 1 / -1;
+}
+
+.resource-layout-workspace .card-ui-layer-panel section > button {
+  grid-template-columns: 24px minmax(0, 1fr);
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.resource-layout-workspace .card-ui-layer-select {
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.resource-layout-workspace .main-hud-layer-panel {
+  grid-template-rows: auto auto;
+}

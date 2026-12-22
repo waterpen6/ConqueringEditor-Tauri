@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-world-wrap/v1/schema.json",
+  "title": "Scenario world-wrap eligibility v1",
+  "$ref": "#/$defs/eligibility",
+  "$defs": {
+    "reason": {
+      "enum": [
+        "eligible",
+        "map-id-unsupported",
+        "missing-areas-enable-reference",
+        "unsafe-areas-enable-reference",
+        "areas-enable-name-too-long",
+        "areas-enable-file-missing",
+        "map-area-file-missing",
+        "area-count-mismatch",
+        "disabled-areas"
+      ]
+    },
+    "optionalAreaCount": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "integer", "minimum": 1, "maximum": 32767 }
+      ]
+    },
+    "optionalEnabledAreaCount": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "integer", "minimum": 0, "maximum": 32767 }
+      ]
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligible",
+        "reason",
+        "mapId",
+        "areasEnable",
+        "areaCount",
+        "enabledAreaCount"
+      ],
+      "properties": {
+        "eligible": { "type": "boolean" },
+        "reason": { "$ref": "#/$defs/reason" },
+        "mapId": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "areasEnable": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "maxLength": 32767 }
+          ]
+        },
+        "areaCount": { "$ref": "#/$defs/optionalAreaCount" },
+        "enabledAreaCount": { "$ref": "#/$defs/optionalEnabledAreaCount" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "eligible": { "const": true },
+            "reason": { "const": "eligible" },
+            "mapId": { "minimum": 1 },
+            "areasEnable": {
+              "type": ["string", "null"],
+              "minLength": 5,
+              "maxLength": 31,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\.bin$"
+            },
+            "areaCount": { "type": "integer", "minimum": 1, "maximum": 32767 },
+            "enabledAreaCount": { "$ref": "#/$defs/optionalEnabledAreaCount" }
+          }
+        },
+        {
+          "properties": {
+            "eligible": { "const": false },
+            "reason": {
+              "enum": [
+                "map-id-unsupported",
+                "missing-areas-enable-reference",
+                "unsafe-areas-enable-reference",
+                "areas-enable-name-too-long",
+                "areas-enable-file-missing",
+                "map-area-file-missing",
+                "area-count-mismatch",
+                "disabled-areas"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

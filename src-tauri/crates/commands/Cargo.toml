@@ -1,0 +1,21 @@
+[package]
+name = "commands"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+adapters = { path = "../adapters" }
+domain = { path = "../domain" }
+history = { path = "../history" }
+remake-build = { path = "../remake-build" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "=0.10.9"
+storage = { path = "../storage" }
+tempfile = "3"
+validation = { path = "../validation" }
+viewport = { path = "../viewport" }
+png = "=0.18.1"
+
+[dev-dependencies]
+image = { version = "=0.25.8", default-features = false, features = ["png", "webp"] }

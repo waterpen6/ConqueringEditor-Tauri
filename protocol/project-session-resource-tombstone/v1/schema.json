@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/project-session-resource-tombstone/v1/schema.json",
+  "title": "Project session resource tombstone v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kind", "resourceId", "resourceKind", "format"],
+  "properties": {
+    "version": { "const": 1 },
+    "kind": { "const": "project-session-resource-tombstone" },
+    "resourceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "resourceKind": {
+      "enum": [
+        "project-artifact",
+        "scenario",
+        "scenario-events",
+        "managed-project-resource"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9.-]+$"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/country-visuals/v1/schema.json",
+  "title": "Country visuals managed-resource descriptor v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resourceId", "importId", "kind", "format", "fileNames"],
+  "properties": {
+    "resourceId": { "const": "project-country-visuals" },
+    "importId": { "const": "project-country-visuals" },
+    "kind": { "const": "country-visuals" },
+    "format": { "const": "country-visuals-v1" },
+    "fileNames": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "enum": [
+              "army_hd.xml",
+              "army_hd.png",
+              "army_hd.webp",
+              "flag_hd.xml",
+              "flag_hd.png",
+              "flag_hd.webp",
+              "flag.xml",
+              "flag.png",
+              "flag.webp",
+              "selcountry_hd.xml",
+              "selcountry_hd.png",
+              "selcountry_hd.webp",
+              "cardtex_hd.xml",
+              "cardtex_hd.png",
+              "cardtex_hd.webp",
+              "ui2_hd.xml",
+              "ui2_hd.png",
+              "ui2_hd.webp"
+            ]
+          },
+          {
+            "type": "string",
+            "pattern": "^(artillery|heavytank|infantry|panzer|rocketlauncher|tank)_[A-Za-z0-9_-]{1,128}_hd\\.(bin|png|xml)$"
+          }
+        ]
+      },
+      "allOf": [
+        { "contains": { "const": "army_hd.xml" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "enum": ["army_hd.png", "army_hd.webp"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "const": "flag_hd.xml" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "enum": ["flag_hd.png", "flag_hd.webp"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "const": "flag.xml" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "enum": ["flag.png", "flag.webp"] }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "const": "selcountry_hd.xml" }, "minContains": 1, "maxContains": 1 },
+        { "contains": { "enum": ["selcountry_hd.png", "selcountry_hd.webp"] }, "minContains": 1, "maxContains": 1 }
+      ]
+    }
+  }
+}

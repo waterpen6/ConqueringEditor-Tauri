@@ -1,0 +1,48 @@
+{
+  "name": "conquering-editor-tauri",
+  "version": "0.0.1-beta.76",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": "22.16.0",
+    "npm": "10.9.2"
+  },
+  "scripts": {
+    "dev": "node scripts/vite-dev-supervisor.mjs",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 1420",
+    "tauri": "tauri",
+    "check": "npm run build",
+    "check:rust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows-toolchain.ps1 check",
+    "lint:rust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows-toolchain.ps1 clippy",
+    "build:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows-toolchain.ps1 build"
+  },
+  "dependencies": {
+    "@wc2/compatibility": "file:../WC2-Map-Editor/packages/compatibility",
+    "@wc2/domain": "file:../WC2-Map-Editor/packages/domain",
+    "@wc2/i18n": "file:../WC2-Map-Editor/packages/i18n",
+    "@wc2/native-import": "file:../WC2-Map-Editor/packages/native-import",
+    "@wc2/project": "file:../WC2-Map-Editor/packages/project",
+    "@wc2/render-primitives": "file:../WC2-Map-Editor/packages/render-primitives",
+    "@wc2/runtime-assets": "file:../WC2-Map-Editor/packages/runtime-assets",
+    "@wc2/validation": "file:../WC2-Map-Editor/packages/validation",
+    "@wc2/wc2-codec": "file:../WC2-Map-Editor/packages/wc2-codec",
+    "@lucide/vue": "^1.28.0",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "2.7.2",
+    "echarts": "^6.0.0",
+    "pinia": "^2.3.1",
+    "pixi.js": "^8.6.6",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}

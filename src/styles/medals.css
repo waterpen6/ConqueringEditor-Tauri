@@ -1,0 +1,482 @@
+.medals-workspace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.medals-command-surface,
+.medals-rule-group > header,
+.medals-view-switch,
+.medals-number-field,
+.medals-toggle-field {
+  display: flex;
+  align-items: center;
+}
+
+.medals-empty-state {
+  grid-row: 1 / -1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 36px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-panel);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.medals-command-surface {
+  min-width: 0;
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: minmax(142px, 176px) minmax(180px, 1fr) auto;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+}
+
+.medals-initial-field,
+.medals-source-summary {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.medals-initial-field > span,
+.medals-source-summary > span {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.medals-initial-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.medals-source-summary code {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.medals-view-switch {
+  align-self: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--surface-inset);
+}
+
+.medals-view-switch button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.medals-view-switch button.is-active {
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-contact);
+}
+
+.medals-workspace-alert {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-control);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface-solid));
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.medals-workspace-alert svg {
+  flex: 0 0 auto;
+}
+
+.medals-editor-scroll {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-solid);
+}
+
+.medals-rule-panel,
+.medals-rank-panel {
+  min-width: 0;
+}
+
+.medals-rule-group + .medals-rule-group {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.medals-rule-group > header {
+  min-height: 52px;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--surface-raised);
+}
+
+.medals-rule-group > header h2 {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.medals-rule-group > header code {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
+.medals-visual-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(112px, 1fr));
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-inset) 52%, var(--surface-solid));
+}
+
+.medals-visual-item {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.medals-visual-item > span {
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 750;
+}
+
+.medals-visual-item .country-visual-sprite-editor {
+  min-width: 0;
+}
+
+.medals-table-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.medals-rule-table,
+.medals-rank-table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.medals-rank-table {
+  min-width: 820px;
+}
+
+.medals-rule-table th,
+.medals-rule-table td,
+.medals-rank-table th,
+.medals-rank-table td {
+  min-width: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.medals-rule-table th:last-child,
+.medals-rule-table td:last-child,
+.medals-rank-table th:last-child,
+.medals-rank-table td:last-child {
+  border-right: 0;
+}
+
+.medals-rule-table tbody tr:last-child > *,
+.medals-rank-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.medals-rule-table thead th,
+.medals-rank-table thead th {
+  height: 42px;
+  background: var(--surface-inset);
+  color: var(--text-secondary);
+  font-size: 0.625rem;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.medals-rule-table tbody th,
+.medals-rank-table tbody th {
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.medals-rank-table tbody tr:nth-child(even),
+.medals-rule-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-inset) 52%, transparent);
+}
+
+.medals-number-field {
+  min-width: 0;
+  gap: 5px;
+}
+
+.medals-number-field input {
+  width: 100%;
+  min-width: 64px;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.medals-number-field small {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
+.medals-number-field input[aria-invalid="true"],
+.medals-initial-field input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.medals-toggle-field {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.medals-toggle-field input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.medals-toggle-field > span {
+  width: 34px;
+  height: 22px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--surface-inset);
+  color: transparent;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.medals-toggle-field input:checked + span {
+  border-color: var(--accent-strong);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.medals-toggle-field input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.medals-toggle-field small {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  overflow-wrap: anywhere;
+}
+
+.medals-reset-action {
+  justify-self: end;
+  max-width: 100%;
+}
+
+@container app-shell (max-width: 1040px) {
+  .medals-workspace {
+    padding: 14px;
+  }
+
+  .medals-command-surface {
+    grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  }
+
+  .medals-view-switch {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .medals-view-switch button {
+    min-width: 0;
+    flex: 1 1 0;
+    white-space: normal;
+  }
+
+}
+
+@container app-shell (max-width: 720px) {
+  .medals-workspace {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .medals-command-surface {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .medals-view-switch {
+    grid-column: auto;
+  }
+
+  .medals-visual-strip {
+    grid-template-columns: repeat(2, minmax(112px, 1fr));
+  }
+
+  .medals-rule-table,
+  .medals-rank-table {
+    min-width: 0;
+    table-layout: auto;
+  }
+
+  .medals-rule-table thead,
+  .medals-rank-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .medals-rule-table tbody,
+  .medals-rank-table tbody {
+    display: grid;
+  }
+
+  .medals-rule-table tr,
+  .medals-rank-table tr {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-solid);
+  }
+
+  .medals-rule-table tbody tr:last-child,
+  .medals-rank-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .medals-rule-table th,
+  .medals-rank-table th {
+    grid-column: 1 / -1;
+    padding: 4px 4px 9px;
+    border: 0;
+  }
+
+  .medals-rule-table td,
+  .medals-rank-table td {
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto minmax(44px, auto);
+    gap: 4px;
+    padding: 6px 4px;
+    border: 0;
+  }
+
+  .medals-rule-table td::before,
+  .medals-rank-table td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .medals-reset-action {
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+@container app-shell (max-width: 440px) {
+  .medals-visual-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .medals-rule-table tr,
+  .medals-rank-table tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container app-shell (max-height: 620px) {
+  .medals-command-surface {
+    min-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medals-toggle-field > span {
+    transition-duration: 0.01ms !important;
+  }
+}

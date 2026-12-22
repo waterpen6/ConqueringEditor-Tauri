@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/campaign-card-atlases/v1/schema.json",
+  "title": "Canonical campaign card atlas project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialized",
+    "complete",
+    "completeImageEditable",
+    "managedTextEditingSupported",
+    "metadataSynchronized",
+    "sourceExtensionsPresent",
+    "metadataDocuments",
+    "files",
+    "cards",
+    "missingPaths"
+  ],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "complete": { "type": "boolean" },
+    "completeImageEditable": { "type": "boolean" },
+    "managedTextEditingSupported": { "type": "boolean" },
+    "metadataSynchronized": { "type": "boolean" },
+    "sourceExtensionsPresent": { "type": "boolean" },
+    "metadataDocuments": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": { "enum": ["stringtable_cn.xml", "stringtable_cn_iPad.xml"] }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "cards": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/card" }
+    },
+    "missingPaths": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/path" }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": false },
+        "complete": { "const": false },
+        "completeImageEditable": { "const": false },
+        "files": { "type": "array", "maxItems": 0 },
+        "cards": { "type": "array", "maxItems": 0 },
+        "missingPaths": { "type": "array", "minItems": 4, "maxItems": 4 }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": true },
+        "complete": { "const": false },
+        "completeImageEditable": { "const": false },
+        "files": { "type": "array", "minItems": 1, "maxItems": 3 },
+        "cards": { "type": "array", "maxItems": 0 },
+        "missingPaths": { "type": "array", "minItems": 1, "maxItems": 3 }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "initialized": { "const": true },
+        "complete": { "const": true },
+        "completeImageEditable": { "const": true },
+        "files": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "allOf": [
+            { "contains": { "type": "object", "properties": { "path": { "const": "mui_hd.xml" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "path": { "const": "mui_hd.webp" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "path": { "const": "mui_cn_hd.xml" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "path": { "const": "mui_cn_hd.png" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 }
+          ]
+        },
+        "cards": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "allOf": [
+            { "contains": { "type": "object", "properties": { "series": { "const": "axis" } }, "required": ["series"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "series": { "const": "allies" } }, "required": ["series"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "series": { "const": "wto" } }, "required": ["series"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "type": "object", "properties": { "series": { "const": "nato" } }, "required": ["series"] }, "minContains": 1, "maxContains": 1 }
+          ]
+        },
+        "missingPaths": { "type": "array", "maxItems": 0 }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "path": {
+      "enum": ["mui_hd.xml", "mui_hd.webp", "mui_cn_hd.xml", "mui_cn_hd.png"]
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 16777216 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "series",
+        "title",
+        "timeText",
+        "baseSpriteName",
+        "titleSpriteName",
+        "baseX",
+        "baseY",
+        "width",
+        "height",
+        "baseRefX",
+        "baseRefY",
+        "titleX",
+        "titleY",
+        "titleWidth",
+        "titleHeight",
+        "titleRefX",
+        "titleRefY",
+        "basePixelSha256",
+        "titlePixelSha256",
+        "textMode"
+      ],
+      "properties": {
+        "series": { "enum": ["axis", "allies", "wto", "nato"] },
+        "title": { "type": "string", "maxLength": 256 },
+        "timeText": { "type": "string", "maxLength": 256 },
+        "baseSpriteName": { "type": "string" },
+        "titleSpriteName": { "type": "string" },
+        "baseX": { "type": "integer", "minimum": 0, "maximum": 1023 },
+        "baseY": { "type": "integer", "minimum": 0, "maximum": 1023 },
+        "width": { "const": 424 },
+        "height": { "const": 151 },
+        "baseRefX": { "$ref": "#/$defs/i32" },
+        "baseRefY": { "$ref": "#/$defs/i32" },
+        "titleX": { "type": "integer", "minimum": 0, "maximum": 2047 },
+        "titleY": { "type": "integer", "minimum": 0, "maximum": 127 },
+        "titleWidth": { "type": "integer", "minimum": 1, "maximum": 512 },
+        "titleHeight": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "titleRefX": { "$ref": "#/$defs/i32" },
+        "titleRefY": { "$ref": "#/$defs/i32" },
+        "basePixelSha256": { "$ref": "#/$defs/sha256" },
+        "titlePixelSha256": { "$ref": "#/$defs/sha256" },
+        "textMode": { "enum": ["managedOverlay", "embedded"] }
+      },
+      "oneOf": [
+        { "type": "object", "properties": { "series": { "const": "axis" }, "baseSpriteName": { "const": "button_axis.png" }, "titleSpriteName": { "const": "m_buttontext_axis.png" } } },
+        { "type": "object", "properties": { "series": { "const": "allies" }, "baseSpriteName": { "const": "button_allies.png" }, "titleSpriteName": { "const": "m_buttontext_allies.png" } } },
+        { "type": "object", "properties": { "series": { "const": "wto" }, "baseSpriteName": { "const": "button_wto.png" }, "titleSpriteName": { "const": "m_buttontext_wto.png" } } },
+        { "type": "object", "properties": { "series": { "const": "nato" }, "baseSpriteName": { "const": "button_nato.png" }, "titleSpriteName": { "const": "m_buttontext_nato.png" } } }
+      ]
+    },
+    "i32": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-runtime-identity/v1/schema.json",
+  "title": "Scenario runtime identity report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "lifecycleReady", "entries"],
+  "properties": {
+    "protocol": { "const": "scenario-runtime-identity/v1" },
+    "lifecycleReady": { "type": "boolean" },
+    "conquestResourceOffset": {
+      "type": "integer",
+      "minimum": -1000,
+      "maximum": 1000
+    },
+    "compiledSourcePath": { "$ref": "#/$defs/path" },
+    "blockers": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": { "$ref": "#/$defs/message" }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "lifecycleReady": { "const": true } },
+        "required": ["lifecycleReady"]
+      },
+      "then": {
+        "properties": {
+          "blockers": { "type": "array", "maxItems": 0 },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "status": { "const": "verified" } },
+              "required": ["status"]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report"],
+      "properties": {
+        "report": { "$ref": "#" }
+      }
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+    },
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "sourcePath", "detail"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "compiled-call-site",
+            "list-entry",
+            "scenario-xml",
+            "runtime-file",
+            "asset-inventory"
+          ]
+        },
+        "sourcePath": { "$ref": "#/$defs/path" },
+        "detail": { "$ref": "#/$defs/message" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "displayName", "scenarioFileName", "status"],
+      "properties": {
+        "mode": { "enum": ["conquest", "battle"] },
+        "displayName": { "$ref": "#/$defs/message" },
+        "displayIndex": { "$ref": "#/$defs/u32" },
+        "resourceIndex": { "$ref": "#/$defs/u32" },
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z-]+$"
+        },
+        "level": { "$ref": "#/$defs/u32" },
+        "scenarioFileName": { "$ref": "#/$defs/path" },
+        "runtimeFileNames": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/path" }
+        },
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "status": { "enum": ["verified", "blocked", "missing", "orphan"] },
+        "blockers": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/message" }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      }
+    }
+  }
+}

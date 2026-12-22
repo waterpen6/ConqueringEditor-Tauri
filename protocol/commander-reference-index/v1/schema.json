@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/commander-reference-index/v1/schema.json",
+  "title": "ConqueringEditor commander reference index v1",
+  "$ref": "#/$defs/index",
+  "$defs": {
+    "referenceKind": {
+      "enum": [
+        "commander-definition",
+        "general-portrait",
+        "scenario-country",
+        "scenario-dialogue",
+        "tutorial-country",
+        "tutorial-dialogue",
+        "string-table-key"
+      ]
+    },
+    "operation": { "enum": ["rename", "remove", "country-migration"] },
+    "messageParams": {
+      "type": "object",
+      "maxProperties": 32,
+      "additionalProperties": { "type": "string", "maxLength": 4000 }
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "messageKey": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "messageParams": { "$ref": "#/$defs/messageParams" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "supported", "blockers"],
+      "properties": {
+        "operation": { "$ref": "#/$defs/operation" },
+        "supported": { "type": "boolean" },
+        "blockers": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/blocker" } }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "kind", "resourcePath", "locator"],
+      "properties": {
+        "identity": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "$ref": "#/$defs/referenceKind" },
+        "resourcePath": { "type": "string", "minLength": 1, "maxLength": 32767 },
+        "locator": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "definitionPresent",
+        "portraitPresent",
+        "countryReferenceCount",
+        "dialogueReferenceCount",
+        "tutorialReferenceCount",
+        "stringKeyReferenceCount",
+        "usageReferenceCount",
+        "totalReferenceCount",
+        "operationGates"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "definitionPresent": { "type": "boolean" },
+        "portraitPresent": { "type": "boolean" },
+        "definitionCountry": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "countryReferenceCount": { "type": "integer", "minimum": 0 },
+        "dialogueReferenceCount": { "type": "integer", "minimum": 0 },
+        "tutorialReferenceCount": { "type": "integer", "minimum": 0 },
+        "stringKeyReferenceCount": { "type": "integer", "minimum": 0 },
+        "usageReferenceCount": { "type": "integer", "minimum": 0 },
+        "totalReferenceCount": { "type": "integer", "minimum": 0 },
+        "operationGates": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/gate" } }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "level", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "enum": ["info", "warning", "error"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "messageKey": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "messageParams": { "$ref": "#/$defs/messageParams" },
+        "field": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "consistent",
+        "scenarioDocumentCount",
+        "indexedScenarioDocumentCount",
+        "tutorialDocumentPresent",
+        "stringTableDocumentCount",
+        "identities",
+        "references",
+        "issues"
+      ],
+      "properties": {
+        "complete": { "type": "boolean" },
+        "consistent": { "type": "boolean" },
+        "scenarioDocumentCount": { "type": "integer", "minimum": 0 },
+        "indexedScenarioDocumentCount": { "type": "integer", "minimum": 0 },
+        "tutorialDocumentPresent": { "type": "boolean" },
+        "stringTableDocumentCount": { "type": "integer", "minimum": 0 },
+        "identities": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/identity" } },
+        "references": { "type": "array", "maxItems": 50000, "items": { "$ref": "#/$defs/reference" } },
+        "issues": { "type": "array", "maxItems": 512, "items": { "$ref": "#/$defs/issue" } }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "index"],
+      "properties": {
+        "resourceId": { "const": "project-commander-reference-index" },
+        "index": { "$ref": "#/$defs/index" }
+      }
+    }
+  }
+}

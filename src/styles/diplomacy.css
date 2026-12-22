@@ -1,0 +1,1303 @@
+.diplomacy-workspace {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.diplomacy-visual-workspace {
+  height: 100%;
+  overflow: hidden;
+}
+
+.diplomacy-visual-header {
+  align-items: center;
+  padding: 16px 22px;
+}
+
+header.diplomacy-header.diplomacy-visual-header {
+  height: auto;
+  min-height: 58px;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+}
+
+header.diplomacy-header.diplomacy-visual-header > .diplomacy-heading {
+  min-width: min(100%, 280px);
+  overflow: visible;
+}
+
+.diplomacy-heading > div {
+  min-width: 0;
+}
+
+.diplomacy-sync-state {
+  min-width: 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.diplomacy-scenario-chain {
+  position: relative;
+  z-index: 20;
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow: visible;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-solid);
+}
+
+.diplomacy-scenario-segment {
+  position: relative;
+  min-width: 0;
+}
+
+.diplomacy-scenario-segment:first-child {
+  flex: 0 1 150px;
+}
+
+.diplomacy-scenario-segment > button {
+  min-width: 150px;
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.diplomacy-scenario-segment:first-child > button {
+  border-radius: 7px 0 0 7px;
+}
+
+.diplomacy-scenario-segment + .diplomacy-scenario-segment > button {
+  margin-left: -1px;
+  border-radius: 0 7px 7px 0;
+}
+
+.diplomacy-scenario-segment--scenario {
+  width: fit-content;
+  max-width: min(360px, 46cqi);
+  flex: 0 1 auto;
+}
+
+.diplomacy-scenario-segment--scenario > button {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.diplomacy-scenario-segment > button:hover:not(:disabled),
+.diplomacy-scenario-segment > button[aria-expanded="true"] {
+  position: relative;
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border-subtle));
+  background: var(--surface-hover);
+}
+
+.diplomacy-scenario-segment > button > span,
+.diplomacy-scenario-menu button > span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.diplomacy-scenario-segment > button small,
+.diplomacy-scenario-menu small {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
+
+.diplomacy-scenario-segment > button strong,
+.diplomacy-scenario-menu :is(strong, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacy-scenario-segment > button .managed-image-thumbnail--scenario {
+  width: 44px;
+  height: 28px;
+  min-width: 44px;
+  border-radius: 4px;
+}
+
+.diplomacy-scenario-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 190px;
+  max-height: min(420px, calc(100vh - 190px));
+  overflow: auto;
+  padding: 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+}
+
+.diplomacy-scenario-menu--scenario {
+  right: auto;
+  left: 50%;
+  width: min(460px, calc(100cqi - 32px));
+  transform: translateX(-50%);
+}
+
+.diplomacy-scenario-menu button {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--text-primary);
+  background: transparent;
+  text-align: left;
+}
+
+.diplomacy-scenario-menu button:hover:not(:disabled),
+.diplomacy-scenario-menu button:focus-visible,
+.diplomacy-scenario-menu button[aria-checked="true"] {
+  border-color: var(--border-subtle);
+  background: var(--surface-hover);
+}
+
+.diplomacy-scenario-menu button[aria-checked="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.diplomacy-scenario-menu .managed-image-thumbnail--scenario {
+  width: 84px;
+  height: 48px;
+  min-width: 84px;
+  border-radius: 5px;
+}
+
+.diplomacy-rule-menu > summary {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+  white-space: nowrap;
+}
+
+.diplomacy-rule-menu {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 0 auto;
+  margin-left: 10px;
+}
+
+.diplomacy-rule-menu > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.diplomacy-rule-menu > summary:hover,
+.diplomacy-rule-menu > summary:focus-visible,
+.diplomacy-rule-menu[open] > summary {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border-subtle));
+  background: var(--surface-hover);
+}
+
+.diplomacy-rule-menu > summary:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.diplomacy-rule-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.diplomacy-rule-menu[open] > div {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 28px));
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+  box-shadow: var(--shadow-modal);
+  backdrop-filter: blur(18px);
+}
+
+.diplomacy-rule-menu label {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.diplomacy-rule-menu fieldset {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 9px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.diplomacy-rule-menu legend {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.diplomacy-sandbox {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: max-content max-content;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(color-mix(in srgb, var(--border-subtle) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border-subtle) 35%, transparent) 1px, transparent 1px),
+    var(--surface-page);
+  background-size: 24px 24px;
+}
+
+.diplomacy-relation-network {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-content: start;
+  gap: 8px;
+  padding: 12px 14px 4px;
+}
+
+.diplomacy-relation-link {
+  min-width: 0;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: minmax(72px, 0.82fr) minmax(108px, 1.2fr) minmax(72px, 0.82fr);
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
+}
+
+.diplomacy-relation-endpoint {
+  min-width: 0;
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-raised);
+}
+
+.diplomacy-relation-endpoint > span {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.diplomacy-relation-endpoint strong,
+.diplomacy-relation-endpoint small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacy-relation-endpoint strong {
+  color: var(--text-primary);
+  font-size: 0.72rem;
+}
+
+.diplomacy-relation-endpoint small {
+  color: var(--text-muted);
+  font-size: 0.6rem;
+}
+
+.diplomacy-relation-line {
+  --relation-accent: var(--text-muted);
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.diplomacy-relation-line::before {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--text-muted);
+  content: "";
+}
+
+.diplomacy-relation-line::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 4px);
+  height: 8px;
+  border-right: 3px solid currentColor;
+  border-left: 3px solid currentColor;
+  content: "";
+  pointer-events: none;
+}
+
+.diplomacy-relation-select {
+  position: relative;
+  z-index: 1;
+  width: 110px;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+}
+
+.diplomacy-relation-select select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 30px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--relation-accent) 44%, var(--border-strong));
+  border-radius: 6px;
+  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--relation-accent) 7%, var(--surface-solid));
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.diplomacy-relation-select-chevron {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  color: var(--relation-accent);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.diplomacy-relation-link[data-state="war"] .diplomacy-relation-line { --relation-accent: var(--danger); color: var(--danger); }
+.diplomacy-relation-link[data-state="war"] .diplomacy-relation-line::before { background: var(--danger); }
+.diplomacy-relation-link[data-state="alliance"] .diplomacy-relation-line { --relation-accent: var(--success); color: var(--success); }
+.diplomacy-relation-link[data-state="alliance"] .diplomacy-relation-line::before { background: var(--success); }
+.diplomacy-relation-link[data-state="peace"] .diplomacy-relation-line { --relation-accent: var(--accent-metal); color: var(--accent-metal); }
+.diplomacy-relation-link[data-state="peace"] .diplomacy-relation-line::before { background: var(--accent-metal); }
+.diplomacy-relation-link[data-state="unset"] .diplomacy-relation-line::before {
+  background: repeating-linear-gradient(90deg, var(--text-muted) 0 5px, transparent 5px 9px);
+}
+
+.diplomacy-relation-select select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--relation-accent) 72%, var(--border-strong));
+  background: color-mix(in srgb, var(--relation-accent) 12%, var(--surface-raised));
+}
+
+.diplomacy-relation-select select:focus-visible {
+  border-color: var(--relation-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--relation-accent) 22%, transparent);
+}
+
+.diplomacy-relation-select select:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.diplomacy-relation-empty {
+  grid-column: 1 / -1;
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.diplomacy-relation-pager {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.diplomacy-alliance-swatch {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 2px;
+  background: var(--diplomacy-alliance-color, var(--border-strong));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 28%, transparent);
+}
+
+.diplomacy-alliance-grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-content: start;
+  grid-auto-rows: max-content;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px 20px;
+}
+
+.diplomacy-alliance-zone {
+  min-width: 0;
+  min-height: 156px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--diplomacy-alliance-color) 46%, var(--border-subtle));
+  border-left-width: 5px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-solid) 91%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--diplomacy-alliance-color) 18%, transparent);
+}
+
+.diplomacy-alliance-zone.is-neutral {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.diplomacy-alliance-zone.is-drop-target {
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent-soft) 58%, var(--surface-solid));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent-strong) 28%, transparent);
+}
+
+.diplomacy-alliance-zone.is-drop-available:not(.is-drop-target),
+.diplomacy-new-alliance-zone.is-drop-available:not(.is-drop-target) {
+  border-color: color-mix(in srgb, var(--accent-strong) 48%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent-soft) 20%, var(--surface-solid));
+}
+
+.diplomacy-alliance-zone > header {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 3px 8px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.diplomacy-alliance-zone > header span {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacy-alliance-zone > header small {
+  flex: 0 0 auto;
+}
+
+.diplomacy-alliance-zone > header .diplomacy-alliance-swatch {
+  width: 13px;
+  height: 13px;
+  flex-basis: 13px;
+}
+
+.diplomacy-country-nodes {
+  min-width: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diplomacy-country-node {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--surface-raised);
+  cursor: default;
+  user-select: none;
+  transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.diplomacy-country-node.can-drag {
+  cursor: grab;
+  touch-action: none;
+}
+
+.diplomacy-country-node > * {
+  pointer-events: none;
+}
+
+.diplomacy-country-node:hover {
+  transform: translateY(-1px);
+  background: var(--surface-solid);
+}
+
+.diplomacy-country-node.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+  transform: none;
+}
+
+.diplomacy-country-node .managed-image-thumbnail {
+  width: 38px;
+  height: 28px;
+  min-width: 38px;
+  flex: 0 0 38px;
+  border-radius: 4px;
+}
+
+.diplomacy-country-node > span {
+  min-width: 0;
+  display: block;
+}
+
+.diplomacy-country-node strong,
+.diplomacy-country-node small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacy-country-node strong {
+  display: block;
+  max-width: 18ch;
+  font-size: 0.7rem;
+}
+
+.diplomacy-country-node small {
+  display: none;
+}
+
+.diplomacy-new-alliance-zone {
+  min-width: 0;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.diplomacy-new-alliance-zone.is-drop-target {
+  border-color: var(--accent-strong);
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-soft) 58%, var(--surface-solid));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent-strong) 28%, transparent);
+}
+
+.diplomacy-country-drag-preview {
+  position: fixed;
+  z-index: 260;
+  width: 190px;
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--accent-strong);
+  border-radius: 7px;
+  color: var(--text-primary);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-floating);
+  pointer-events: none;
+  transform: translate(14px, 14px);
+}
+
+.diplomacy-country-drag-preview .managed-image-thumbnail {
+  width: 50px;
+  height: 36px;
+  border-radius: 5px;
+}
+
+.diplomacy-country-drag-preview > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.diplomacy-country-drag-preview strong,
+.diplomacy-country-drag-preview small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diplomacy-country-drag-preview strong {
+  font-size: 0.72rem;
+}
+
+.diplomacy-country-drag-preview small {
+  color: var(--text-muted);
+  font-size: 0.62rem;
+}
+
+html.is-dragging-diplomacy-country,
+html.is-dragging-diplomacy-country * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diplomacy-country-node {
+    transition: none;
+  }
+}
+
+.diplomacy-visual-footer {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  font-size: 0.68rem;
+  flex-wrap: wrap;
+}
+
+.diplomacy-visual-footer > span {
+  min-width: min(100%, 220px);
+  flex: 1 1 320px;
+  overflow-wrap: anywhere;
+}
+
+.diplomacy-visual-footer .button {
+  flex: 0 0 auto;
+}
+
+.diplomacy-header {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+.diplomacy-heading,
+.diplomacy-heading > div,
+.diplomacy-context,
+.diplomacy-context label {
+  min-width: 0;
+}
+
+.diplomacy-heading {
+  display: grid;
+  gap: 8px;
+}
+
+.diplomacy-heading h1,
+.diplomacy-rules h2,
+.diplomacy-unconfigured h2,
+.diplomacy-matrix-section h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.diplomacy-heading h1 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.15;
+}
+
+.diplomacy-heading p,
+.diplomacy-unconfigured p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.diplomacy-context {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.diplomacy-context label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.diplomacy-context select,
+.diplomacy-matrix select {
+  min-height: 44px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-solid);
+  color: var(--text-primary);
+}
+
+.diplomacy-context select {
+  width: min(20rem, 34vw);
+  padding: 0 36px 0 12px;
+}
+
+.diplomacy-alert {
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid color-mix(in srgb, var(--warning) 38%, var(--border-subtle));
+  background: color-mix(in srgb, var(--warning) 9%, var(--surface-solid));
+  color: var(--text-primary);
+}
+
+.diplomacy-alert--danger {
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--border-subtle));
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface-solid));
+}
+
+.diplomacy-empty,
+.diplomacy-matrix-empty {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.diplomacy-empty strong,
+.diplomacy-matrix-empty strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.diplomacy-unconfigured {
+  min-height: 210px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: clamp(28px, 5vw, 60px) clamp(20px, 5vw, 72px);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-solid);
+}
+
+.diplomacy-unconfigured > div {
+  max-width: 48rem;
+}
+
+.diplomacy-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr)) minmax(280px, 1.2fr);
+  gap: 1px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--border-subtle);
+}
+
+.diplomacy-switch,
+.diplomacy-rules fieldset {
+  min-width: 0;
+  min-height: 112px;
+  margin: 0;
+  padding: 18px clamp(18px, 2.4vw, 30px);
+  border: 0;
+  background: var(--surface-solid);
+}
+
+.diplomacy-switch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.diplomacy-switch input {
+  width: 48px;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.diplomacy-switch span {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.diplomacy-switch small,
+.diplomacy-rules small {
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.diplomacy-rules fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 10px 18px;
+}
+
+.diplomacy-rules legend {
+  width: 100%;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.diplomacy-rules fieldset label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.diplomacy-rules fieldset input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.diplomacy-rules :disabled {
+  cursor: not-allowed;
+}
+
+.diplomacy-matrix-section {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.diplomacy-matrix-section > header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.diplomacy-matrix-section h2 {
+  margin-top: 5px;
+  font-size: 1.1rem;
+}
+
+.diplomacy-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 14px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.diplomacy-legend span {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.diplomacy-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.diplomacy-legend [data-state="war"] { color: var(--danger); }
+.diplomacy-legend [data-state="peace"] { color: var(--accent-metal); }
+.diplomacy-legend [data-state="alliance"] { color: var(--success); }
+.diplomacy-legend [data-state="unset"] { color: var(--text-muted); }
+
+.diplomacy-matrix-scroll {
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(62vh, 760px);
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-contact);
+  overscroll-behavior: contain;
+}
+
+.diplomacy-matrix-scroll:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 58%, transparent);
+  outline-offset: 2px;
+}
+
+.diplomacy-matrix {
+  min-width: max-content;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.diplomacy-matrix th,
+.diplomacy-matrix td {
+  width: 116px;
+  min-width: 116px;
+  height: 64px;
+  padding: 8px;
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.diplomacy-matrix thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--surface-raised);
+}
+
+.diplomacy-matrix th:first-child {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  background: var(--surface-raised);
+}
+
+.diplomacy-matrix thead th:first-child {
+  z-index: 3;
+}
+
+.diplomacy-matrix th strong,
+.diplomacy-matrix th small {
+  display: block;
+}
+
+.diplomacy-matrix th strong {
+  font-size: 0.85rem;
+}
+
+.diplomacy-matrix th small {
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  font-weight: 500;
+}
+
+.diplomacy-matrix td {
+  background: var(--surface-solid);
+}
+
+.diplomacy-matrix td[data-state="war"] {
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface-solid));
+}
+
+.diplomacy-matrix td[data-state="peace"] {
+  background: color-mix(in srgb, var(--accent-metal) 9%, var(--surface-solid));
+}
+
+.diplomacy-matrix td[data-state="alliance"] {
+  background: color-mix(in srgb, var(--success) 10%, var(--surface-solid));
+}
+
+.diplomacy-matrix td.is-self,
+.diplomacy-matrix td.is-mirror {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.diplomacy-matrix td.is-self {
+  background: var(--surface-inset);
+}
+
+.diplomacy-matrix td.is-mirror {
+  background-image: linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 48%,
+    color-mix(in srgb, var(--border-subtle) 55%, transparent) 49%,
+    color-mix(in srgb, var(--border-subtle) 55%, transparent) 51%,
+    transparent 52%,
+    transparent 100%
+  );
+}
+
+.diplomacy-matrix select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 28px 0 9px;
+  font-size: 0.75rem;
+}
+
+.diplomacy-actions {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(16px, 3vw, 30px);
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+}
+
+.diplomacy-actions > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.diplomacy-status {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.diplomacy-status span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.diplomacy-remove {
+  color: var(--danger);
+}
+
+@container (max-width: 880px) {
+  header.diplomacy-header.diplomacy-visual-header {
+    height: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 9px 14px;
+  }
+
+  header.diplomacy-header.diplomacy-visual-header > .diplomacy-heading {
+    width: 100%;
+  }
+
+  .diplomacy-sync-state {
+    min-height: 28px;
+  }
+
+  .diplomacy-header,
+  .diplomacy-unconfigured {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .diplomacy-context {
+    justify-content: flex-start;
+  }
+
+  .diplomacy-context label {
+    flex: 1 1 auto;
+  }
+
+  .diplomacy-context select {
+    width: 100%;
+  }
+
+  .diplomacy-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .diplomacy-matrix-section > header,
+  .diplomacy-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .diplomacy-legend,
+  .diplomacy-actions > div {
+    justify-content: flex-start;
+  }
+
+  .diplomacy-actions .button {
+    flex: 1 1 150px;
+  }
+}
+
+@container (max-width: 520px) {
+  header.diplomacy-header.diplomacy-visual-header {
+    padding-inline: 10px;
+  }
+
+  .diplomacy-scenario-chain {
+    padding-inline: 8px;
+  }
+
+  .diplomacy-scenario-segment:first-child {
+    flex-basis: 112px;
+  }
+
+  .diplomacy-scenario-segment:first-child > button {
+    min-width: 112px;
+  }
+
+  .diplomacy-scenario-segment--scenario {
+    width: auto;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .diplomacy-scenario-segment--scenario > button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .diplomacy-rule-menu {
+    margin-left: 6px;
+  }
+
+  .diplomacy-relation-network,
+  .diplomacy-alliance-grid {
+    padding-inline: 8px;
+  }
+
+  .diplomacy-relation-link {
+    grid-template-columns: minmax(58px, 0.78fr) minmax(92px, 1.25fr) minmax(58px, 0.78fr);
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .diplomacy-relation-endpoint {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-inline: 4px;
+    text-align: center;
+  }
+
+  .diplomacy-relation-endpoint > .diplomacy-alliance-swatch,
+  .diplomacy-relation-endpoint small {
+    display: none;
+  }
+
+  .diplomacy-relation-select {
+    width: 92px;
+  }
+
+  .diplomacy-relation-select select {
+    padding-left: 6px;
+  }
+
+  .diplomacy-country-node .managed-image-thumbnail {
+    width: 34px;
+    height: 24px;
+    min-width: 34px;
+    flex-basis: 34px;
+  }
+
+  .diplomacy-header,
+  .diplomacy-matrix-section {
+    padding: 18px 14px;
+  }
+
+  .diplomacy-context {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .diplomacy-alert {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-inline: 14px;
+  }
+
+  .diplomacy-alert .button {
+    grid-column: 1 / -1;
+  }
+
+  .diplomacy-matrix th,
+  .diplomacy-matrix td {
+    width: 102px;
+    min-width: 102px;
+  }
+
+  .diplomacy-actions {
+    position: static;
+  }
+
+  .diplomacy-visual-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .diplomacy-visual-footer .button {
+    width: 100%;
+  }
+}

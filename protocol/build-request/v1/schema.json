@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/build-request/v1/schema.json",
+  "title": "ConqueringEditor BuildRequest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["variant", "installToMumu"],
+  "properties": {
+    "variant": { "enum": ["debug", "slimDebug", "coexist"] },
+    "installToMumu": { "type": "boolean" },
+    "environmentRoot": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "outputDirectory": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768,
+      "pattern": "^[^\\u0000]+$"
+    },
+    "mumuTargetId": {
+      "type": "string",
+      "pattern": "^mumu:[0-9]{1,5}:[1-9][0-9]{0,19}$"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "installToMumu": { "const": false },
+        "mumuTargetId": false
+      }
+    },
+    {
+      "properties": {
+        "installToMumu": { "const": true },
+        "mumuTargetId": {
+          "type": "string",
+          "pattern": "^mumu:[0-9]{1,5}:[1-9][0-9]{0,19}$"
+        }
+      },
+      "required": ["mumuTargetId"]
+    }
+  ]
+}

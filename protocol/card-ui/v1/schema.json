@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/card-ui/v1/schema.json",
+  "title": "Canonical Card UI layout v1",
+  "oneOf": [
+    { "$ref": "#/$defs/layout" },
+    { "$ref": "#/$defs/project" }
+  ],
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "assetPath": {
+      "oneOf": [
+        { "const": "" },
+        {
+          "type": "string",
+          "maxLength": 168,
+          "pattern": "^card_ui/(?!\\.)(?![^/]*\\.\\.)[^/\\\\:]{1,160}\\.(?:png|jpg|jpeg|webp)$"
+        }
+      ]
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "rotation", "lockAspect", "asset"],
+      "properties": {
+        "x": { "type": "integer", "minimum": 0, "maximum": 624 },
+        "y": { "type": "integer", "minimum": 0, "maximum": 304 },
+        "width": { "type": "integer", "minimum": 16, "maximum": 640 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 320 },
+        "rotation": { "type": "integer", "minimum": -180, "maximum": 180 },
+        "lockAspect": { "type": "boolean" },
+        "asset": { "$ref": "#/$defs/assetPath" }
+      }
+    },
+    "cardSlotElement": {
+      "allOf": [
+        { "$ref": "#/$defs/element" },
+        {
+          "type": "object",
+          "properties": {
+            "x": { "type": "integer", "minimum": 0, "maximum": 582 },
+            "y": { "type": "integer", "minimum": 0, "maximum": 134 },
+            "width": { "type": "integer", "minimum": 16, "maximum": 598 },
+            "height": { "type": "integer", "minimum": 16, "maximum": 150 }
+          }
+        }
+      ]
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x", "y", "width", "height", "fontFamily", "fontSize", "color",
+        "strokeColor", "strokeWidth", "shadowColor", "shadowX", "shadowY", "shadowBlur"
+      ],
+      "properties": {
+        "x": { "type": "integer", "minimum": -100, "maximum": 200 },
+        "y": { "type": "integer", "minimum": -100, "maximum": 200 },
+        "width": { "type": "integer", "minimum": 16, "maximum": 300 },
+        "height": { "type": "integer", "minimum": 8, "maximum": 120 },
+        "fontFamily": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "fontSize": { "type": "integer", "minimum": 6, "maximum": 72 },
+        "color": { "$ref": "#/$defs/color" },
+        "strokeColor": { "$ref": "#/$defs/color" },
+        "strokeWidth": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "shadowColor": { "$ref": "#/$defs/color" },
+        "shadowX": { "type": "integer", "minimum": -12, "maximum": 12 },
+        "shadowY": { "type": "integer", "minimum": -12, "maximum": 12 },
+        "shadowBlur": { "type": "integer", "minimum": 0, "maximum": 16 }
+      }
+    },
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "fontSize", "color"],
+      "properties": {
+        "x": { "type": "integer", "minimum": -100, "maximum": 300 },
+        "y": { "type": "integer", "minimum": -100, "maximum": 300 },
+        "fontSize": { "type": "integer", "minimum": 6, "maximum": 48 },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "width", "height", "materialMode", "elements", "materials", "title", "stats"],
+      "properties": {
+        "version": { "const": 1 },
+        "width": { "const": 640 },
+        "height": { "const": 320 },
+        "materialMode": { "enum": ["overlay", "replace"] },
+        "elements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["background", "tabs", "cardList", "cardSlot", "description", "resources", "back", "confirm"],
+          "properties": {
+            "background": { "$ref": "#/$defs/element" },
+            "tabs": { "$ref": "#/$defs/element" },
+            "cardList": { "$ref": "#/$defs/element" },
+            "cardSlot": { "$ref": "#/$defs/cardSlotElement" },
+            "description": { "$ref": "#/$defs/element" },
+            "resources": { "$ref": "#/$defs/element" },
+            "back": { "$ref": "#/$defs/element" },
+            "confirm": { "$ref": "#/$defs/element" }
+          }
+        },
+        "materials": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["army", "navy", "airforce", "development", "strategy"],
+          "properties": {
+            "army": { "$ref": "#/$defs/assetPath" },
+            "navy": { "$ref": "#/$defs/assetPath" },
+            "airforce": { "$ref": "#/$defs/assetPath" },
+            "development": { "$ref": "#/$defs/assetPath" },
+            "strategy": { "$ref": "#/$defs/assetPath" }
+          }
+        },
+        "title": { "$ref": "#/$defs/title" },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attack", "hp", "movement", "price", "industry"],
+          "properties": {
+            "attack": { "$ref": "#/$defs/stat" },
+            "hp": { "$ref": "#/$defs/stat" },
+            "movement": { "$ref": "#/$defs/stat" },
+            "price": { "$ref": "#/$defs/stat" },
+            "industry": { "$ref": "#/$defs/stat" }
+          }
+        }
+      }
+    },
+    "cardUiAssetSlot": {
+      "enum": [
+        "element/background",
+        "element/tabs",
+        "element/cardList",
+        "element/cardSlot",
+        "element/description",
+        "element/resources",
+        "element/back",
+        "element/confirm",
+        "material/army",
+        "material/navy",
+        "material/airforce",
+        "material/development",
+        "material/strategy"
+      ]
+    },
+    "projectAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "mimeType", "width", "height", "byteLength", "sha256", "referencedBy"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 220,
+          "pattern": "^(?:card_ui/(?!\\.)(?![^/]*\\.\\.)[^/\\\\:]{1,160}\\.(?:png|jpg|jpeg|webp)|card_custom_title_(?:bg|text)_(?:0|[1-9][0-9]?|1[01][0-9]|12[0-7])\\.png)$"
+        },
+        "mimeType": { "enum": ["image/png", "image/jpeg", "image/webp"] },
+        "width": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 8192 },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 20971520 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "referencedBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/cardUiAssetSlot" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^card_custom_title_(?:bg|text)_"
+              }
+            },
+            "required": ["path"]
+          },
+          "then": {
+            "properties": {
+              "mimeType": { "const": "image/png" },
+              "width": { "const": 202 },
+              "height": { "const": 36 },
+              "referencedBy": { "type": "array", "maxItems": 0 }
+            }
+          }
+        }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initialized", "layout", "assets"],
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "layout": { "$ref": "#/$defs/layout" },
+        "assets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/projectAsset" }
+        }
+      }
+    }
+  }
+}

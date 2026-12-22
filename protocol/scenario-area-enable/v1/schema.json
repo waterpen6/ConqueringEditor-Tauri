@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/scenario-area-enable/v1/schema.json",
+  "title": "Scenario area-enable state and update v1",
+  "oneOf": [
+    { "$ref": "#/$defs/state" },
+    { "$ref": "#/$defs/update" }
+  ],
+  "$defs": {
+    "safeFileName": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 31,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\.bin$"
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "areaCount", "enabledAreaCount", "enabledAreas"],
+      "properties": {
+        "fileName": { "$ref": "#/$defs/safeFileName" },
+        "areaCount": { "type": "integer", "minimum": 1, "maximum": 32767 },
+        "enabledAreaCount": { "type": "integer", "minimum": 0, "maximum": 32767 },
+        "enabledAreas": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32767,
+          "items": { "type": "boolean" }
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "importId",
+        "scenarioId",
+        "areaId",
+        "enabled",
+        "enabledAreaCount",
+        "eligibility"
+      ],
+      "properties": {
+        "importId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,72}$" },
+        "scenarioId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "areaId": { "type": "integer", "minimum": 0, "maximum": 32766 },
+        "enabled": { "type": "boolean" },
+        "enabledAreaCount": { "type": "integer", "minimum": 0, "maximum": 32767 },
+        "eligibility": {
+          "$ref": "../../scenario-world-wrap/v1/schema.json#/$defs/eligibility"
+        }
+      }
+    }
+  }
+}

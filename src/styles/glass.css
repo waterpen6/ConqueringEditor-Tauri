@@ -1,0 +1,36 @@
+.glass-panel,
+.glass-modal,
+.glass-map-tool {
+  border: 0;
+  isolation: isolate;
+}
+
+.glass-panel {
+  background: var(--glass-panel);
+  backdrop-filter: blur(20px) saturate(128%);
+}
+
+.top-toolbar.glass-panel {
+  background: var(--glass-toolbar);
+  backdrop-filter: blur(24px) saturate(130%);
+}
+
+.glass-modal {
+  background: var(--glass-modal);
+  backdrop-filter: blur(28px) saturate(132%);
+  box-shadow: var(--shadow-modal);
+}
+
+.glass-map-tool {
+  background: var(--glass-tool);
+  backdrop-filter: blur(16px) saturate(124%);
+}
+
+:root[data-reduce-transparency="true"] .glass-panel,
+:root[data-reduce-transparency="true"] .glass-modal,
+:root[data-reduce-transparency="true"] .glass-map-tool,
+:root[data-auto-reduce-transparency="true"] .glass-panel,
+:root[data-auto-reduce-transparency="true"] .glass-modal,
+:root[data-auto-reduce-transparency="true"] .glass-map-tool {
+  backdrop-filter: none;
+}

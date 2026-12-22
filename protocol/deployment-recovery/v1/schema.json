@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/deployment-recovery/v1/schema.json",
+  "title": "ConqueringEditor deployment recovery IPC v1",
+  "oneOf": [
+    { "$ref": "#/$defs/scanPayload" },
+    { "$ref": "#/$defs/recoverPayload" },
+    { "$ref": "#/$defs/overview" },
+    { "$ref": "#/$defs/receipt" },
+    { "$ref": "#/$defs/result" }
+  ],
+  "$defs": {
+    "pathText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32767
+    },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "observedOperationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32767
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "transactionKind": {
+      "enum": ["fileBatch", "directory"]
+    },
+    "targetScope": {
+      "enum": ["assets", "main", "app"]
+    },
+    "scanPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootPath"],
+      "properties": {
+        "rootPath": { "$ref": "#/$defs/pathText" }
+      }
+    },
+    "recoverPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rootPath",
+        "transactionOperationId",
+        "transactionKind",
+        "targetScope",
+        "manifestSha256",
+        "confirmRecovery"
+      ],
+      "properties": {
+        "rootPath": { "$ref": "#/$defs/pathText" },
+        "transactionOperationId": { "$ref": "#/$defs/operationId" },
+        "transactionKind": { "$ref": "#/$defs/transactionKind" },
+        "targetScope": { "$ref": "#/$defs/targetScope" },
+        "manifestSha256": { "$ref": "#/$defs/manifestSha256" },
+        "confirmRecovery": { "const": true }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "transactionKind": { "const": "fileBatch" },
+            "targetScope": { "const": "app" }
+          }
+        },
+        {
+          "properties": {
+            "transactionKind": { "const": "directory" },
+            "targetScope": { "enum": ["assets", "main"] }
+          }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationId",
+        "transactionPath",
+        "targetRoot",
+        "transactionKind",
+        "targetScope",
+        "state",
+        "fileCount",
+        "recoverable",
+        "requiresAttention",
+        "message"
+      ],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/observedOperationId" },
+        "transactionPath": { "$ref": "#/$defs/pathText" },
+        "targetRoot": { "$ref": "#/$defs/pathText" },
+        "transactionKind": { "$ref": "#/$defs/transactionKind" },
+        "targetScope": { "$ref": "#/$defs/targetScope" },
+        "state": { "type": "string", "minLength": 1, "maxLength": 1048576 },
+        "fileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200000
+        },
+        "manifestSha256": { "$ref": "#/$defs/manifestSha256" },
+        "recoverable": { "type": "boolean" },
+        "requiresAttention": { "type": "boolean" },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["manifestSha256"],
+          "properties": {
+            "operationId": { "$ref": "#/$defs/operationId" },
+            "state": { "enum": ["prepared", "targetMoved", "recoveryRequired", "recovering"] },
+            "fileCount": { "type": "integer", "minimum": 0, "maximum": 200000 },
+            "manifestSha256": { "$ref": "#/$defs/manifestSha256" },
+            "recoverable": { "const": true },
+            "requiresAttention": { "const": true }
+          }
+        },
+        {
+          "required": ["manifestSha256"],
+          "properties": {
+            "operationId": { "$ref": "#/$defs/operationId" },
+            "state": { "enum": ["committed", "rolledBack", "recovered"] },
+            "fileCount": { "type": "integer", "minimum": 0, "maximum": 200000 },
+            "manifestSha256": { "$ref": "#/$defs/manifestSha256" },
+            "recoverable": { "const": false },
+            "requiresAttention": { "const": false }
+          }
+        },
+        {
+          "properties": {
+            "recoverable": { "const": false },
+            "requiresAttention": { "const": true }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "transactionKind": { "const": "fileBatch" },
+                "targetScope": { "const": "app" }
+              }
+            },
+            {
+              "properties": {
+                "transactionKind": { "const": "directory" },
+                "targetScope": { "enum": ["assets", "main"] }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "overview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rootPath", "entries", "requiresAttention"],
+      "properties": {
+        "rootPath": { "$ref": "#/$defs/pathText" },
+        "entries": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": { "$ref": "#/$defs/item" }
+        },
+        "requiresAttention": { "type": "boolean" }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transactionOperationId", "transactionKind", "targetScope", "restoredFileCount", "manifestPath"],
+      "properties": {
+        "transactionOperationId": { "$ref": "#/$defs/operationId" },
+        "transactionKind": { "$ref": "#/$defs/transactionKind" },
+        "targetScope": { "$ref": "#/$defs/targetScope" },
+        "restoredFileCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200000
+        },
+        "manifestPath": { "$ref": "#/$defs/pathText" }
+      }
+    },
+    "reloadError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "retryable": { "type": "boolean" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt", "overview", "reloadAttempted"],
+      "properties": {
+        "receipt": { "$ref": "#/$defs/receipt" },
+        "overview": { "$ref": "#/$defs/overview" },
+        "reloadAttempted": { "type": "boolean" },
+        "reloadedProject": { "$ref": "../../workspace-ipc/v1/schema.json#/$defs/projectOpenResult" },
+        "reloadError": { "$ref": "#/$defs/reloadError" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "reloadAttempted": { "const": false } },
+            "required": ["reloadAttempted"]
+          },
+          "then": {
+            "properties": {
+              "reloadedProject": false,
+              "reloadError": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "reloadAttempted": { "const": true } },
+            "required": ["reloadAttempted"]
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": ["reloadedProject"],
+                "properties": {
+                  "reloadedProject": { "$ref": "../../workspace-ipc/v1/schema.json#/$defs/projectOpenResult" },
+                  "reloadError": false
+                }
+              },
+              {
+                "required": ["reloadError"],
+                "properties": {
+                  "reloadError": { "$ref": "#/$defs/reloadError" },
+                  "reloadedProject": false
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

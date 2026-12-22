@@ -1,0 +1,15 @@
+Parallel APK verifier
+
+Contains modified copies of ApkVerifier.java and V1SchemeVerifier.java from
+Android Open Source Project apksig 7.0.4, copyright 2016 The Android Open Source
+Project, licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream source: https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/7.0.4/apksig-7.0.4-sources.jar
+
+Changes: use the library's parallel executor for APK content digests; compute
+independent JAR-entry digests using at most eight workers, then report every
+result in entry order. All original certificate, scheme, manifest, entry,
+platform compatibility and digest checks remain enabled.
+
+The helper is only loaded with the exact SDK apksigner library against which it
+was validated. Other SDK libraries continue to use their original verifier.

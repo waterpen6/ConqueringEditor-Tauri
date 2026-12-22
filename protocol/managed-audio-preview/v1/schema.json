@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/managed-audio-preview/v1/schema.json",
+  "title": "Managed battle music audio preview request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "operationId", "expectedRevision", "payload"],
+  "properties": {
+    "apiVersion": { "const": 1 },
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 72,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "payload": { "$ref": "#/$defs/payload" }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "selector"],
+      "properties": {
+        "resourceId": { "const": "project-battle-music" },
+        "selector": { "$ref": "#/$defs/selector" }
+      }
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["slot"],
+          "properties": {
+            "slot": { "enum": ["battle1", "battle2", "battle3", "battle4"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scopeKind", "scopeId"],
+          "properties": {
+            "scopeKind": { "enum": ["campaign", "conquest", "scenario"] },
+            "scopeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 31,
+              "pattern": "^(?:axis|allies|wto|nato|[1-9][0-9]*|(?:battle_[a-z-]+[0-9]+|conquest_[0-9]+)\\.xml)$"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

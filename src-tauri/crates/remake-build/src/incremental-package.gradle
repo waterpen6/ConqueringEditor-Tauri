@@ -1,0 +1,39 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { project ->
+        def plugin = project.plugins.findPlugin('com.android.application')
+        if (plugin == null) { return }
+        def version = plugin.class.classLoader.loadClass('com.android.builder.model.Version')
+            .getField('ANDROID_GRADLE_PLUGIN_VERSION').get(null)
+        if (version != '7.0.4' || gradle.gradleVersion != '7.0.2') { return }
+        def packageTasks = ['debug', 'slimDebug', 'coexist', 'slimCoexist']
+            .collect { name -> 'package' + name.capitalize() }
+        project.tasks.matching { packageTasks.contains(it.name) }.configureEach { task ->
+            
+            
+            if (task.class.superclass.name != 'com.android.build.gradle.tasks.PackageApplication') { return }
+            def originalActions = task.actions.every { action ->
+                if (action.class.name == 'org.gradle.api.internal.project.taskfactory.IncrementalInputsTaskAction') {
+                    return true
+                }
+                if (action.class.name != 'org.gradle.api.internal.AbstractTask$TaskActionWrapper') { return false }
+                def wrapped = action.class.getDeclaredField('action')
+                wrapped.accessible = true
+                return wrapped.get(action).class.name ==
+                    'com.android.build.api.artifact.impl.InAndOutDirectoryOperationRequestImpl$Companion$initializeInput$1$1'
+            }
+            if (!originalActions) { return }
+            
+            
+            
+            
+            def outputs = task.variantOutputs.get().collect { output ->
+                output.copy(
+                    project.objects.property(Integer).value(1),
+                    project.objects.property(String).value('tracked-by-manifest'),
+                    output.enabled, output.variantOutputConfiguration,
+                    output.baseName, output.fullName, output.outputFileName)
+            }
+            task.variantOutputs.set(outputs)
+        }
+    }
+}

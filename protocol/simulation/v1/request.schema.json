@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/simulation/v1/request.schema.json",
+  "title": "Remake headless simulation request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "runId", "seed", "project", "scenario", "limits", "policies", "runtime"],
+  "properties": {
+    "protocol": { "const": "remake-sim/v1" },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "seed": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projectRoot", "assetRoot"],
+      "properties": {
+        "projectRoot": { "type": "string", "minLength": 1 },
+        "assetRoot": { "type": "string", "minLength": 1 }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "relativePath", "sourcePath", "mode"],
+      "properties": {
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "relativePath": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "sourcePath": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["conquest", "battle"] }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxRounds", "wallClockTimeoutSeconds", "heartbeatTimeoutSeconds"],
+      "properties": {
+        "maxRounds": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "wallClockTimeoutSeconds": { "type": "integer", "minimum": 5, "maximum": 86400 },
+        "heartbeatTimeoutSeconds": { "type": "integer", "minimum": 2, "maximum": 86400 }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["choicePolicy"],
+      "properties": {
+        "choicePolicy": { "enum": ["engineDefault", "firstAvailable", "seededRandom"] }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rendering", "audio", "telemetry", "flushEachRound"],
+      "properties": {
+        "rendering": { "const": false },
+        "audio": { "const": false },
+        "telemetry": { "enum": ["full"] },
+        "flushEachRound": { "const": true }
+      }
+    }
+  }
+}

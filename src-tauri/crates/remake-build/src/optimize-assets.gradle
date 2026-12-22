@@ -1,0 +1,84 @@
+class ConqueringUtf8AssetOutput extends java.io.OutputStream {
+    private final org.gradle.api.logging.Logger logger
+    private final boolean error
+    private final java.io.ByteArrayOutputStream pending = new java.io.ByteArrayOutputStream()
+
+    ConqueringUtf8AssetOutput(org.gradle.api.logging.Logger logger, boolean error) {
+        this.logger = logger
+        this.error = error
+    }
+
+    @Override
+    synchronized void write(int value) {
+        if (value == 10 || value == 13) { emitLine() }
+        else { pending.write(value) }
+    }
+
+    private void emitLine() {
+        if (pending.size() == 0) { return }
+        def line = pending.toString('UTF-8')
+        pending.reset()
+        if (error) { logger.error(line) } else { logger.lifecycle(line) }
+    }
+
+    @Override
+    synchronized void close() { emitLine() }
+}
+
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { project ->
+        if (project.path != ':app' || !project.plugins.hasPlugin('com.android.application')) { return }
+        project.android.applicationVariants.all { variant ->
+            if (!(variant.buildType.name in ['debug', 'slimDebug', 'coexist', 'slimCoexist'])) { return }
+            def cacheRoot = new File(__CONQUERING_ASSET_CACHE__)
+            def optimizer = new File(__CONQUERING_ASSET_OPTIMIZER__)
+            def receipt = new File(cacheRoot, 'apk-assets-' + variant.name + '.json')
+            variant.mergeAssetsProvider.configure { task ->
+                task.inputs.property('conqueringLosslessAssets', __CONQUERING_ASSET_SCHEMA__)
+                task.inputs.property('conqueringAssetPreparation', 'cache-or-original-v1')
+                task.outputs.file(receipt).withPropertyName('conqueringAssetReceipt')
+                task.outputs.doNotCacheIf('Optimized assets retain local incremental outputs') { true }
+                
+                
+                task.doLast {
+                    
+                    
+                    def executable = optimizer.name == 'apk-asset-optimizer.path'
+                        ? new File(optimizer.getText('UTF-8')) : optimizer
+                    
+                    
+                    def output = new ConqueringUtf8AssetOutput(project.logger, false)
+                    def errors = new ConqueringUtf8AssetOutput(project.logger, true)
+                    try {
+                        project.exec {
+                            standardOutput = output
+                            errorOutput = errors
+                            commandLine executable.absolutePath, '--conquering-optimize-apk-assets',
+                                cacheRoot.absolutePath, task.outputDir.get().asFile.absolutePath,
+                                receipt.absolutePath
+                        }
+                    } finally {
+                        output.close()
+                        errors.close()
+                    }
+                }
+            }
+            variant.packageApplicationProvider.configure { task ->
+                
+                
+                
+                task.inputs.property('conqueringOptimizedAssetPayload', project.provider {
+                    def assets = new groovy.json.JsonSlurper().parse(receipt).assets
+                    def digest = java.security.MessageDigest.getInstance('SHA-256')
+                    assets.entrySet().findAll { it.value.source_sha256 != it.value.sha256 }
+                        .sort { a, b -> a.key <=> b.key }.each { entry ->
+                            digest.update(entry.key.getBytes('UTF-8'))
+                            digest.update((byte) 0)
+                            digest.update(entry.value.sha256.getBytes('US-ASCII'))
+                        }
+                    digest.digest().encodeHex().toString()
+                })
+            }
+        }
+    }
+}

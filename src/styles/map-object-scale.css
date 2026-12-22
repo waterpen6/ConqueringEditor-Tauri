@@ -1,0 +1,215 @@
+.map-scale-controls {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.72fr) minmax(340px, 1.28fr);
+  gap: 6px;
+}
+
+.map-object-scale-control {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+
+.map-object-scale-control.is-embedded {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.map-object-scale-toolbar {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  padding: 3px;
+}
+
+.map-object-scale-toggle {
+  min-width: 0;
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 18px minmax(105px, auto) minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.map-object-scale-toggle:hover,
+.map-object-scale-toggle:focus-visible {
+  background: var(--surface-inset);
+  color: var(--text-primary);
+}
+
+.map-object-scale-toggle > svg:first-child {
+  color: var(--accent-metal);
+}
+
+.map-object-scale-toggle > svg:last-child {
+  transition: transform var(--motion-fast) ease;
+}
+
+.map-object-scale-control.is-expanded .map-object-scale-toggle > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.map-object-scale-toggle strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-object-scale-summary {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-object-scale-panel {
+  display: grid;
+  gap: 4px;
+  padding: 4px 8px 8px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-inset);
+}
+
+.map-object-scale-control.is-embedded .map-object-scale-panel {
+  position: absolute;
+  z-index: 14;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, calc(100vw - 48px));
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-floating);
+}
+
+.map-object-scale-control.is-embedded .map-object-scale-panel {
+  border: 0;
+}
+
+.map-object-scale-row {
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(110px, 0.45fr) minmax(182px, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.map-object-scale-label {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 650;
+}
+
+.map-object-scale-label svg {
+  flex: 0 0 auto;
+  color: var(--accent-metal);
+}
+
+.map-object-scale-row .smart-number {
+  min-width: 182px;
+}
+
+.map-object-scale-actions {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.map-object-scale-visibility { display: flex; align-items: flex-start; gap: 8px; color: var(--text-primary); font-size: 0.8rem; }
+.map-object-scale-visibility input { margin-top: 3px; accent-color: var(--accent-strong); }
+.map-object-scale-visibility small { display: block; margin-top: 4px; color: var(--text-muted); line-height: 1.5; }
+
+.map-object-scale-status {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-object-scale-status.is-success {
+  color: var(--success);
+}
+
+.map-object-scale-status.is-error {
+  color: var(--danger);
+}
+
+@container workspace (max-width: 760px) {
+  .map-scale-controls {
+    grid-template-columns: minmax(190px, 0.7fr) minmax(280px, 1.3fr);
+  }
+
+  .map-object-scale-row {
+    grid-template-columns: minmax(88px, 0.4fr) minmax(182px, 1fr);
+  }
+}
+
+@container workspace (max-width: 660px) {
+  .map-scale-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container workspace (max-width: 480px) {
+  .map-scale-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-object-scale-toggle {
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+  }
+
+  .map-object-scale-summary {
+    display: none;
+  }
+
+  .map-object-scale-row {
+    grid-template-columns: minmax(76px, auto) minmax(182px, 1fr);
+    gap: 6px;
+  }
+
+  .map-object-scale-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .map-object-scale-status {
+    white-space: normal;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-object-scale-toggle > svg:last-child {
+    transition: none;
+  }
+}

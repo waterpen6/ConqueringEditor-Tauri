@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/commander-definitions/v1/schema.json",
+  "title": "Canonical commander definition project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "commanders"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "file": { "$ref": "#/$defs/file" },
+    "commanders": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": { "$ref": "#/$defs/commander" }
+    },
+    "extensionsPresent": { "type": "boolean" },
+    "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "initialized": { "const": false },
+        "file": false,
+        "commanders": { "type": "array", "maxItems": 0 }
+      }
+    },
+    {
+      "required": ["file"],
+      "properties": {
+        "initialized": { "const": true },
+        "file": true,
+        "commanders": { "type": "array" }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sourceAttributes": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9_.:-]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 4096,
+        "pattern": "^[^\\u0000-\\u001F\\u007F]*$"
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "byteLength", "sha256"],
+      "properties": {
+        "path": { "const": "commanderdef.xml" },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 4194304 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "commander": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "country",
+        "rank",
+        "infantry",
+        "airForce",
+        "artillery",
+        "armour",
+        "navy",
+        "honour"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "rank": { "type": "integer", "minimum": 0, "maximum": 14 },
+        "infantry": { "$ref": "#/$defs/medalLevel" },
+        "airForce": { "$ref": "#/$defs/medalLevel" },
+        "artillery": { "$ref": "#/$defs/medalLevel" },
+        "armour": { "$ref": "#/$defs/medalLevel" },
+        "navy": { "$ref": "#/$defs/medalLevel" },
+        "honour": { "$ref": "#/$defs/medalLevel" },
+        "extensionsPresent": { "type": "boolean" },
+        "sourceAttributes": { "$ref": "#/$defs/sourceAttributes" }
+      }
+    },
+    "medalLevel": { "type": "integer", "minimum": 0, "maximum": 3 }
+  }
+}

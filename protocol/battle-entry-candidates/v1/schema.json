@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/battle-entry-candidates/v1/schema.json",
+  "title": "ConqueringEditor battle entry candidates v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "button", "titles"],
+  "properties": {
+    "format": { "const": "battle-entry-candidates-v1" },
+    "button": { "$ref": "#/$defs/directFileName" },
+    "titles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zhCn", "default", "zhTw", "ja", "ko", "ru"],
+      "properties": {
+        "zhCn": { "$ref": "#/$defs/directFileName" },
+        "default": { "$ref": "#/$defs/directFileName" },
+        "zhTw": { "$ref": "#/$defs/directFileName" },
+        "ja": { "$ref": "#/$defs/directFileName" },
+        "ko": { "$ref": "#/$defs/directFileName" },
+        "ru": { "$ref": "#/$defs/directFileName" }
+      }
+    }
+  },
+  "$defs": {
+    "directFileName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\.{1,2}$)(?!.*[/\\\\\\u0000])\\S(?:[\\s\\S]*\\S)?$"
+    }
+  }
+}

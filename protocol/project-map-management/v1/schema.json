@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project map management payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rootPath", "action", "mapId", "fingerprint", "confirm"],
+  "properties": {
+    "rootPath": { "type": "string", "minLength": 1 },
+    "action": { "enum": ["add", "rename", "delete", "initialize"] },
+    "mapId": { "type": "integer", "minimum": 0, "maximum": 39999 },
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "importId": { "type": "string", "minLength": 1 },
+    "sourceMapId": { "type": "integer", "minimum": 1, "maximum": 39999 },
+    "confirm": { "type": "boolean" }
+  },
+  "allOf": [
+    { "if": { "properties": { "action": { "const": "add" } } }, "then": { "required": ["importId", "sourceMapId"] } },
+    { "if": { "properties": { "action": { "const": "rename" } } }, "then": { "required": ["name"] } },
+    { "if": { "properties": { "action": { "enum": ["add", "rename", "delete"] } } }, "then": { "properties": { "mapId": { "minimum": 1 } } } }
+  ]
+}

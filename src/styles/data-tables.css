@@ -1,0 +1,84 @@
+table[data-resizable-table] {
+  min-width: max-content;
+  table-layout: fixed;
+}
+
+[data-resizable-table] [data-resizable-table-header] > *,
+table[data-resizable-table] thead th {
+  position: relative;
+}
+
+.data-column-resize {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: -9px;
+  bottom: 0;
+  width: 18px;
+  min-width: 18px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.data-column-resize::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--border-strong);
+  opacity: 0;
+  transition: opacity var(--motion-fast) ease;
+}
+
+.data-column-resize:hover::after,
+.data-column-resize:focus-visible::after,
+.data-column-resize[aria-grabbed="true"]::after {
+  opacity: 1;
+}
+
+.data-column-resize:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -3px;
+}
+
+body.is-resizing-data-column,
+body.is-resizing-data-column * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+.army-matchup-table[data-resizable-table] {
+  overflow-x: auto;
+}
+
+.army-matchup-table[data-resizable-table] .army-matchup-row {
+  grid-template-columns: var(--user-table-columns, minmax(130px, 1.4fr) minmax(110px, 1fr) minmax(110px, 1fr) 56px);
+  min-width: max-content;
+}
+
+@media (pointer: coarse) {
+  .data-column-resize {
+    right: -12px;
+    width: 24px;
+    min-width: 24px;
+  }
+
+  .data-column-resize::after {
+    left: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-column-resize::after {
+    transition: none;
+  }
+}

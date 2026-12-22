@@ -1,0 +1,103 @@
+import {
+  LOCALE_MESSAGE_BUNDLE_API_VERSION,
+  type LocaleMessageBundleContribution
+} from "../contracts";
+
+const zhCN = {
+  "autosave.toolbar.save": "保存",
+  "autosave.module.label": "自动保存",
+  "autosave.module.description": "按工程 revision 建立统一空闲保存点",
+  "autosave.service.label": "自动保存后台服务",
+  "autosave.settings.label": "保存设置",
+  "autosave.mode.label": "保存方式",
+  "autosave.mode.manual": "手动保存",
+  "autosave.mode.auto": "自动保存",
+  "autosave.mode.manual-description": "修改立即回显，编辑草稿暂存内存。点击保存或按 Ctrl+S 保存所有页面的修改。",
+  "autosave.mode.auto-description": "修改立即回显，停止编辑一段时间后自动保存；也可以随时按 Ctrl+S。",
+  "autosave.settings.description": "空闲延迟、保存状态与手动保存点",
+  "autosave.status.label": "自动保存状态",
+  "autosave.enabled.title": "自动保存",
+  "autosave.enabled.description": "为已提交到 Rust 编辑副本的修改建立统一保存点。",
+  "autosave.enabled.on": "已启用",
+  "autosave.enabled.off": "已关闭",
+  "autosave.delay.title": "空闲延迟",
+  "autosave.delay.description": "每次领域 revision 变化后重新计时；编辑器繁忙时等待空闲。",
+  "autosave.delay.label": "保存前等待",
+  "autosave.delay.seconds": "{count} 秒",
+  "autosave.delay.minutes": "{count} 分钟",
+  "autosave.checkpoint.title": "保存点",
+  "autosave.checkpoint.description": "统一保存所有页面的有效草稿。保存失败时保留修改，并提示需要处理的内容。",
+  "autosave.status.disabled": "自动保存已关闭",
+  "autosave.status.unavailable": "仅 Tauri 应用可自动保存",
+  "autosave.status.idle": "自动保存已就绪",
+  "autosave.status.scheduled": "等待空闲保存",
+  "autosave.status.waiting": "后台任务结束后保存",
+  "autosave.status.saving": "正在自动保存",
+  "autosave.status.saved": "保存点已更新",
+  "autosave.status.saved-at": "已保存 {time}",
+  "autosave.status.error": "保存未完成，请检查后重试",
+  "autosave.error.unknown": "保存点未更新，且没有返回具体错误。",
+  "autosave.last-saved": "最近保存：{time}",
+  "autosave.next-attempt": "下次尝试：{time}",
+  "autosave.time.none": "尚无",
+  "autosave.manual.save": "立即保存",
+  "autosave.manual.saving": "正在保存"
+};
+
+const enUS: Record<keyof typeof zhCN, string> = {
+  "autosave.toolbar.save": "Save",
+  "autosave.module.label": "Auto Save",
+  "autosave.module.description": "Create a unified idle checkpoint for each project revision",
+  "autosave.service.label": "Auto-save background service",
+  "autosave.settings.label": "Saving",
+  "autosave.mode.label": "Save mode",
+  "autosave.mode.manual": "Manual save",
+  "autosave.mode.auto": "Auto save",
+  "autosave.mode.manual-description": "Edits appear immediately and remain in memory. Click Save or press Ctrl+S to save changes across all pages.",
+  "autosave.mode.auto-description": "Edits appear immediately and are saved after an idle delay. You can also press Ctrl+S at any time.",
+  "autosave.settings.description": "Idle delay, checkpoint status, and manual save",
+  "autosave.status.label": "Auto-save status",
+  "autosave.enabled.title": "Auto Save",
+  "autosave.enabled.description": "Create one checkpoint for changes already committed to Rust-controlled working copies.",
+  "autosave.enabled.on": "Enabled",
+  "autosave.enabled.off": "Disabled",
+  "autosave.delay.title": "Idle delay",
+  "autosave.delay.description": "Restart the timer after each domain revision and wait while the editor is busy.",
+  "autosave.delay.label": "Wait before saving",
+  "autosave.delay.seconds": "{count} seconds",
+  "autosave.delay.minutes": "{count} minutes",
+  "autosave.checkpoint.title": "Checkpoint",
+  "autosave.checkpoint.description": "Save valid drafts across all pages. Failed saves retain your changes and explain what needs attention.",
+  "autosave.status.disabled": "Auto save is off",
+  "autosave.status.unavailable": "Auto save is available only in the Tauri app",
+  "autosave.status.idle": "Auto save is ready",
+  "autosave.status.scheduled": "Waiting to save while idle",
+  "autosave.status.waiting": "Saving after the background task finishes",
+  "autosave.status.saving": "Auto saving",
+  "autosave.status.saved": "Checkpoint updated",
+  "autosave.status.saved-at": "Saved at {time}",
+  "autosave.status.error": "Save incomplete. Check the error and retry.",
+  "autosave.error.unknown": "The checkpoint was not updated and no specific error was returned.",
+  "autosave.last-saved": "Last saved: {time}",
+  "autosave.next-attempt": "Next attempt: {time}",
+  "autosave.time.none": "None yet",
+  "autosave.manual.save": "Save now",
+  "autosave.manual.saving": "Saving"
+};
+
+export const autoSaveLocaleMessages: readonly LocaleMessageBundleContribution[] = [
+  {
+    apiVersion: LOCALE_MESSAGE_BUNDLE_API_VERSION,
+    id: "autosave-ui",
+    locale: "zh-CN",
+    namespace: "autosave",
+    messages: zhCN
+  },
+  {
+    apiVersion: LOCALE_MESSAGE_BUNDLE_API_VERSION,
+    id: "autosave-ui",
+    locale: "en-US",
+    namespace: "autosave",
+    messages: enUS
+  }
+];

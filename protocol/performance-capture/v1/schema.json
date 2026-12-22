@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/performance-capture/v1/schema.json",
+  "title": "ConqueringEditor Performance Capture v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "captureId",
+    "startedAtUnixMs",
+    "completedAtUnixMs",
+    "warmupDurationMs",
+    "requiredMeasurementDurationMs",
+    "capturedMeasurementDurationMs",
+    "targetP95Ms",
+    "valid",
+    "passed",
+    "autoReductionOccurred",
+    "context",
+    "metrics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "performance-capture/v1" },
+    "captureId": { "type": "string", "pattern": "^[0-9]{1,20}-[1-9][0-9]*$" },
+    "startedAtUnixMs": { "type": "integer", "minimum": 1 },
+    "completedAtUnixMs": { "type": "integer", "minimum": 1 },
+    "warmupDurationMs": { "const": 10000 },
+    "requiredMeasurementDurationMs": { "const": 60000 },
+    "capturedMeasurementDurationMs": { "type": "number", "minimum": 0, "maximum": 86400000 },
+    "targetP95Ms": { "const": 16.7 },
+    "valid": { "type": "boolean" },
+    "passed": { "type": "boolean" },
+    "invalidReason": {
+      "enum": ["visibility-hidden", "suspended-frame", "observer-error"]
+    },
+    "autoReductionOccurred": { "type": "boolean" },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activeModuleId",
+        "projectRevision",
+        "viewportZoom",
+        "visibleChunkCount",
+        "viewportWidth",
+        "viewportHeight",
+        "devicePixelRatio",
+        "userReducedTransparency",
+        "autoReducedTransparency"
+      ],
+      "properties": {
+        "activeModuleId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+        "projectRevision": { "type": ["integer", "null"], "minimum": 0 },
+        "viewportZoom": { "type": "number", "minimum": 0 },
+        "visibleChunkCount": { "type": "integer", "minimum": 0 },
+        "viewportWidth": { "type": "integer", "minimum": 0 },
+        "viewportHeight": { "type": "integer", "minimum": 0 },
+        "devicePixelRatio": { "type": "number", "minimum": 0 },
+        "userReducedTransparency": { "type": "boolean" },
+        "autoReducedTransparency": { "type": "boolean" }
+      }
+    },
+    "metrics": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "sampleCount",
+        "averageMs",
+        "p95Ms",
+        "maximumMs",
+        "estimatedFps",
+        "framesOverBudget",
+        "framesOverBudgetPercent",
+        "longFrames"
+      ],
+      "properties": {
+        "sampleCount": { "type": "integer", "minimum": 1, "maximum": 60000 },
+        "averageMs": { "type": "number", "minimum": 0 },
+        "p95Ms": { "type": "number", "minimum": 0 },
+        "maximumMs": { "type": "number", "minimum": 0 },
+        "estimatedFps": { "type": "number", "minimum": 0 },
+        "framesOverBudget": { "type": "integer", "minimum": 0 },
+        "framesOverBudgetPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "longFrames": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": { "valid": { "const": false } },
+        "required": ["valid"]
+      },
+      "then": {
+        "type": "object",
+        "required": ["invalidReason"],
+        "properties": {
+          "invalidReason": true,
+          "passed": { "const": false }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": { "passed": { "const": true } },
+        "required": ["passed"]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "valid": { "const": true },
+          "capturedMeasurementDurationMs": { "type": "number", "minimum": 60000 },
+          "metrics": {
+            "type": "object",
+            "required": ["p95Ms", "longFrames"],
+            "properties": {
+              "p95Ms": { "type": "number", "maximum": 16.7 },
+              "longFrames": { "type": "integer", "const": 0 }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

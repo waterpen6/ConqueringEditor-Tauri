@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquering-editor.local/protocol/main-menu-backgrounds/v1/schema.json",
+  "title": "Canonical main menu background project v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["initialized", "complete", "backgrounds", "missingSlots"],
+  "properties": {
+    "initialized": { "type": "boolean" },
+    "complete": { "type": "boolean" },
+    "backgrounds": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/background" }
+    },
+    "missingSlots": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slot" }
+    }
+  },
+  "$defs": {
+    "slot": { "enum": ["standard", "wide", "ultraWide", "tablet"] },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "path", "width", "height", "byteLength", "sha256"],
+      "properties": {
+        "slot": { "$ref": "#/$defs/slot" },
+        "path": {
+          "enum": [
+            "mainbg@2x.webp",
+            "mainbg-568h@2x.webp",
+            "mainbg-640h@2x.webp",
+            "mainbg_iPad.webp"
+          ]
+        },
+        "width": { "type": "integer", "minimum": 1, "maximum": 1280 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 768 },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 20971520 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
